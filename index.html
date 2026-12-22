@@ -64,12 +64,13 @@ h1{position:absolute;inset:0;display:grid;place-content:center;text-align:center
 .node{position:absolute;left:0;top:0;width:var(--d,90px);height:var(--d,90px);margin:calc(var(--d,90px)/-2) 0 0 calc(var(--d,90px)/-2);padding:0;border:0;border-radius:50%;background:none;-webkit-tap-highlight-color:transparent}
 .node:focus-visible{border-radius:50%}
 html:not(.gl) .node{background:linear-gradient(180deg,#fff,#aab1b9 45%,#30353b 52%,#8f969e)}html:not(.gl) .node[data-s=slow]{background:radial-gradient(circle,#c2430c,#3a0f03)}html:not(.gl) .node[data-s=failing]{background:radial-gradient(circle,#ffc062,#f2500f 60%,#7a1c04)}html:not(.gl) .node[data-s=off]{background:#1d2023}
-.node span{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:max-content;font-size:15px;line-height:1.25;text-align:center;padding-top:3px;text-shadow:0 0 3px #000,0 0 5px #000,0 0 9px #000}
+.node span{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:max-content;font-size:15px;line-height:1.25;text-align:center;padding:3px 9px 4px;background:radial-gradient(closest-side,rgba(0,0,0,.92) 55%,transparent)}
+.node[data-s=running] small{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .node b{display:block;font-weight:600}.node small{font-size:14px;color:var(--dim)}
 .node[data-s=slow] small{color:#ffb078}.node[data-s=failing] small{color:#ff8646}
-.desk{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(18px,3.4vh,36px);display:flex;align-items:center;justify-content:space-between;gap:12px 28px;min-height:52px}
-.desk p{max-width:56ch}
-.desk output{font:800 clamp(28px,3.2vw,44px)/1 var(--big);letter-spacing:-.05em;margin-right:18px;font-variant-numeric:tabular-nums;vertical-align:-.1em}
+.desk{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(18px,3.4vh,36px);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px 22px}
+
+.desk output{font:800 clamp(30px,3.2vw,46px)/1 var(--big);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 
 main{position:relative;z-index:2;background:#000}
 section{scroll-margin-top:0;padding-block:clamp(72px,11vw,170px)}
@@ -151,8 +152,8 @@ dialog .close{background:#24282d;border:0;border-radius:99px;min-height:44px;pad
   .tiles{grid-template-columns:minmax(0,1fr);gap:30px}
   .tile{display:grid;grid-template-columns:124px minmax(0,1fr);gap:16px;align-items:start}.obj{margin:-12px -8px 0 -14px}
   .tile h3{font-size:18px}.tile p{font-size:16px;line-height:1.5}
-  .node span{font-size:14px}.node small{font-size:13px}
-  .desk{flex-wrap:wrap}.desk p{flex-basis:100%;font-size:16px;line-height:1.4;min-height:2.8em}.desk .btn{min-height:48px}
+  .node span{font-size:14px;padding-inline:4px}.node small{font-size:13px}
+  .desk{grid-template-columns:1fr auto;gap:12px;bottom:16px}.desk p{grid-row:2;grid-column:1/-1;font-size:16px;line-height:1.4;min-height:2.8em}.desk output{font-size:46px}
   .machine{min-height:600px;border-radius:22px}
 }
 @media (max-height:560px) and (min-aspect-ratio:1){
@@ -174,7 +175,7 @@ dialog .close{background:#24282d;border:0;border-radius:99px;min-height:44px;pad
     <div class="intro" id="about"><p>I build AI systems and web apps, then try to break them. Student engineer in Bengaluru.</p><p>Scroll to melt it.</p></div>
     <div class="net" id="net">
       <div id="map" role="group" aria-label="Twelve connected services. Press one to switch it off and see which others fail."></div>
-      <div class="desk" id="desk"><p><output id="health">100%</output><span id="log" role="status">Hit one and watch what fails.</span></p><button class="btn" type="button" id="fix" disabled>Cool it down</button></div>
+      <div class="desk" id="desk"><output id="health">100%</output><p id="log" role="status">Hit one and watch what fails.</p><button class="btn" type="button" id="fix">Break one for me</button></div>
     </div>
   </div>
 </header>
@@ -302,20 +303,20 @@ const E = [['gateway','auth'],['gateway','user'],['gateway','order'],['gateway',
   ['pay','db'],['user','cache'],['user','db'],['search','cache'],['cache','db'],['db','copy'],['queue','notify'],['stock','copy']];
 const LEVEL = { running:1, slow:.6, failing:.3, off:0 };
 const state = Object.fromEntries(Object.keys(N).map(k => [k, 'running'])), nodes = {};
-let job = 0, metal = null; // a newer action cancels the older one
+let job = 0, metal = null, broken = false; // a newer action cancels the older one
 
 for (const k in N) { const b = el('button', 'node'), t = el('span'); b.type = 'button'; t.append(el('b', '', N[k][0]), el('small')); b.append(t); b.onclick = () => press(k); nodes[k] = b; $('map').append(b); }
 function paint() {
   let sum = 0, all = 0;
   for (const k in N) { const s = state[k]; nodes[k].dataset.s = s; nodes[k].querySelector('small').textContent = s; metal?.state(k, s); sum += LEVEL[s] * N[k][1]; all += N[k][1]; }
-  $('health').textContent = Math.round(sum / all * 100) + '%'; $('fix').disabled = sum === all;
+  $('health').textContent = Math.round(sum / all * 100) + '%'; $('fix').textContent = (broken = sum < all) ? 'Cool it down' : 'Break one for me';
 }
 const wait = ms => new Promise(r => setTimeout(r, still.matches ? 0 : ms));
 const say = t => { $('log').textContent = t; };
 async function press(k) {
   const me = ++job;
   if (state[k] === 'off') { say(`${N[k][0]} is already off.`); return; }
-  state[k] = 'off'; paint(); say(`${N[k][0]} is off.`);
+  state[k] = 'off'; paint(); say(`${N[k][0]} is off.`); if (!still.matches) navigator.vibrate?.(35);
   for (;;) { // one step at a time: off makes the next one fail, failing slows the one after
     await wait(650); if (me !== job) return;
     const next = {};
@@ -330,21 +331,27 @@ async function press(k) {
   const lead = off === 1 ? `You switched off ${N[k][0]}.` : `${off} services are off.`;
   say(hit ? `${lead} ${hit} other${hit > 1 ? 's are' : ' is'} failing or slow.` : `${lead} Nothing else depends on it here.`);
 }
-$('fix').onclick = async () => { // same order as the benchmark's simple agent: off first, then failing, then slow
+$('fix').onclick = () => { if (broken) return cool(); const k = Object.keys(N); press(k[Math.floor(Math.random() * k.length)]); };
+async function cool() { // same order as the benchmark's simple agent: off first, then failing, then slow
   const me = ++job, up = { off: 'failing', failing: 'slow', slow: 'running' }; let steps = 0;
   for (const s of ['off', 'failing', 'slow']) for (let k; (k = Object.keys(N).find(n => state[n] === s));) {
     say(`${s === 'off' ? 'Restarting' : 'Cooling'} ${N[k][0]}.`); state[k] = up[s]; steps++; paint();
     await wait(170); if (me !== job) return;
   }
   say(`All 12 are running again. That took ${steps} repairs.`);
-};
+}
 paint();
 
 /* ---- The metal: a name, then a network, then a name again at the end of the page. ---- */
 const X = [-3.7, -1.25, 1.25, 3.7];
 const ORDER = 'gateway auth user cache pay db search order stock queue copy notify'.split(' '); // which letter becomes which service: the shortest trips
-const spot = (id, tall) => { const [, , c, r, z] = N[id]; return tall ? [(r - 2) * .98, 2.78 - c * 1.85, z] : [X[c], 2.05 - r * 1.03, z]; };
-const room = () => [16, $('desk').offsetHeight + parseFloat(getComputedStyle($('desk')).bottom) + (matchMedia('(max-height:560px) and (min-aspect-ratio:1)').matches ? 18 : 80)]; // pixels kept free above and below the network
+const PHONE = { gateway:[0,3.25], auth:[-1.8,1.95], user:[-.66,1.3], search:[.86,1.7], order:[1.9,1.1], cache:[-1.55,-.12], pay:[-.36,-.66], stock:[.84,-.2], queue:[1.9,-.85],
+  db:[-1.25,-2.34], copy:[.46,-2.8], notify:[1.75,-2.5] };
+const spot = (id, tall) => { const [, , c, r, z] = N[id]; return tall ? [...PHONE[id], z] : [X[c], 2.05 - r * 1.03, z]; };
+const room = () => { // pixels to keep free above and below the network, whatever the browser's own bars are doing
+  const beside = matchMedia('(max-height:560px) and (min-aspect-ratio:1)').matches;
+  return [32, $('c').clientHeight - $('desk').offsetTop + (beside ? 10 : 46)];
+};
 const clamp = v => Math.min(1, Math.max(0, v));
 function place() { // where are we on the page?
   const h = innerHeight, y = scrollY, end = $('contact').getBoundingClientRect().top < h * .98, m = end ? 0 : clamp((y / h - .12) / 1.05);
@@ -357,7 +364,7 @@ const play = () => (document.getElementById('shell').close(), scrollTo({ top: in
   if (!gl) return flat();
   try {
     const { createScene } = await import('./scene.js');
-    metal = await createScene($('c'), { ids: ORDER, links: E, spot, room, still: still.matches });
+    metal = await createScene($('c'), { ids: ORDER, links: E, spot, room, weight: id => N[id][1], still: still.matches });
   } catch (e) { console.error(e); return flat(); }
   document.documentElement.classList.add('gl'); $('c').classList.add('on'); paint();
   const by = Object.fromEntries(metal.nodes.map(n => [n.id, n]));
@@ -397,8 +404,8 @@ if (!still.matches) { // a hot spot runs along each heading as you scroll past i
   const sweep = () => { for (const h of hs) { const r = h.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue; const p = 1 - r.top / innerHeight; h.style.setProperty('--x', (p * 1.9 - .45) * r.width + 'px'); h.style.setProperty('--y', r.height * .5 + 'px'); } };
   addEventListener('scroll', sweep, { passive: true });
 }
-const cool = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { cool.unobserve(e.target); setTimeout(() => e.target.classList.add('cool'), still.matches ? 0 : 350 + Math.random() * 500); } }), { threshold: .35 });
-document.querySelectorAll('.tile').forEach(t => cool.observe(t));
+const arrive = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { arrive.unobserve(e.target); setTimeout(() => e.target.classList.add('cool'), still.matches ? 0 : 350 + Math.random() * 500); } }), { threshold: .35 });
+document.querySelectorAll('.tile').forEach(t => arrive.observe(t));
 
 /* ---- Did it work? Chats and records are real output from the demo bots in agent-launch-check. ---- */
 const CASES = [
@@ -456,7 +463,7 @@ const COMMANDS = {
   help: () => print('work, experience, business, contact   go to that part\nbreak <service>   hit one, like: break cache\nrepair            cool everything down\nresume            open my résumé\ngithub            open my GitHub\nclear, exit'),
   work: () => go('work'), experience: () => go('journey'), business: () => go('services'), contact: () => go('contact'),
   resume: () => print(link('Thirth_Patel_Resume.pdf', 'Thirth_Patel_Resume.pdf')), github: () => print(link('https://github.com/thirthpatel2-web', 'github.com/thirthpatel2-web')),
-  repair: () => { play(); if (!$('fix').disabled) $('fix').click(); },
+  repair: () => { play(); if (broken) cool(); },
   break: what => { const k = Object.keys(N).find(n => n === what || N[n][0].toLowerCase() === what);
     if (!k) return print('Services: ' + Object.values(N).map(n => n[0].toLowerCase()).join(', ')); play(); press(k); },
   clear: () => out.replaceChildren(), exit: () => shell.close() };

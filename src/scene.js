@@ -30,7 +30,7 @@ export const metal = u => { const mat = new THREE.MeshStandardMaterial({ color: 
         s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>' + LIQUID)
           .replace('#include <beginnormal_vertex>', `
             float m=smoothstep(0.,1.,clamp(uMorph*1.25-.25*(aDir.x*.5+.5),0.,1.)); vec3 lp=mix(position,aDir*uSize,m); float h; vec3 q=lp*2.2+uSeed; vec3 gr=wave(q,uTime,h);
-            float amp=.012+.16*sin(3.14159*m)*uSize*1.6+uHeat*.018; float md=distance(lp,uMouse); float pull=exp(-md*md*5.)*(1.-m*.6);
+            float amp=.012+.022*m+.16*sin(3.14159*m)*uSize*1.6+uHeat*.018; float md=distance(lp,uMouse); float pull=exp(-md*md*5.)*(1.-m*.6);
             vec3 objectNormal=normalize(mix(normal,aDir,m)); vec3 slope=gr*2.2*amp; slope+=normalize(lp-uMouse+1e-4)*pull*.75*cos(md*13.-uTime*5.);
             float rip=uHit*sin(md*20.-uTime*9.)*.03; vec3 move=objectNormal*(h*amp+pull*.07+rip); objectNormal=normalize(objectNormal-(slope-dot(slope,objectNormal)*objectNormal)); vP=lp;`)
           .replace('#include <begin_vertex>', 'vec3 transformed=lp+move;');
@@ -65,7 +65,7 @@ export function shapes(meta, bin) {
   return geo;
 }
 
-export async function createScene(canvas, { ids, links, spot, room = () => [0, 0], base = '', still = false }) {
+export async function createScene(canvas, { ids, links, spot, weight = () => 1, room = () => [0, 0], base = '', still = false }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000); scene.environment = studio(renderer);
@@ -97,6 +97,12 @@ export async function createScene(canvas, { ids, links, spot, room = () => [0, 0
       vec3 cold=vec3(.15,.165,.18)+vec3(1.3,1.45,1.6)*pulse; vec3 hot=vec3(.95,.13,.012)+vec3(3.2,1.2,.25)*pulse; vec3 c=mix(cold,hot,uHeat)*mix(1.,.12,uDead); gl_FragColor=vec4(c*(uShow>.999?1.:1.+2.*smoothstep(uShow-.08,uShow,vUv.x)),1.);}` });
   const wires = links.map(([a, b]) => { const mesh = new THREE.Mesh(new THREE.BufferGeometry(), lineMat()); mesh.frustumCulled = false; root.add(mesh); return { a: by[a], b: by[b], mesh, u: mesh.material.uniforms }; });
 
+  // A ring of heat that runs outwards from a hit.
+  const ring = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { uAge: { value: 1 } },
+    vertexShader: 'varying vec2 v; void main(){v=position.xy; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: 'varying vec2 v; uniform float uAge; void main(){float d=length(v),r=.12+.86*uAge,w=mix(.02,.10,uAge),a=smoothstep(w,0.,abs(d-r))*pow(1.-uAge,1.8); gl_FragColor=vec4(mix(vec3(1.4,.16,.02),vec3(3.,1.5,.5),a)*a,a);}' }));
+  ring.scale.setScalar(3.4); ring.visible = false; root.add(ring);
+
   // Sparks thrown when something fails.
   const MAX = 700, sp = new Float32Array(MAX * 3), sl = new Float32Array(MAX), sv = new Float32Array(MAX * 3); let si = 0;
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sg.setAttribute('life', new THREE.BufferAttribute(sl, 1));
@@ -110,9 +116,10 @@ export async function createScene(canvas, { ids, links, spot, room = () => [0, 0
   const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .2, .5, 1.6); composer.addPass(bloom); composer.addPass(new OutputPass());
 
   let above = 0, below = 0, W = 1, H = 1, tall = false, want = 0, morph = 0, dpr = Math.min(devicePixelRatio || 1, 1.75);
+  let was = '';
   function resize() {
     W = canvas.clientWidth; H = canvas.clientHeight; tall = W / H < .85;
-    renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); composer.setPixelRatio(dpr); composer.setSize(W, H); sparks.material.uniforms.uPx.value = dpr * H / 900;
+    if (was !== (was = [W, H, dpr].join())) { renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); composer.setPixelRatio(dpr); composer.setSize(W, H); } sparks.material.uniforms.uPx.value = dpr * H / 900;
     camera.aspect = W / H; [above, below] = room(tall); camera.updateProjectionMatrix();
     for (const n of nodes) { const [x, y, z] = spot(n.id, tall); n.to.set(x, y, z); }
     for (const w of wires) {
@@ -122,6 +129,7 @@ export async function createScene(canvas, { ids, links, spot, room = () => [0, 0
   }
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(9, 9), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -.2), inv = new THREE.Matrix4();
   let tx = 0, ty = 0;
+  const touch = matchMedia('(pointer: coarse)').matches;
   const pointer = (x, y) => { ptr.set(x / W * 2 - 1, 1 - y / H * 2); tx = ptr.x; ty = ptr.y; };
   const project = n => { const v = n.mesh.position.clone(); root.localToWorld(v); const far = v.distanceTo(camera.position); v.project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H, n.u.uSize.value * 2 / far / (2 * Math.tan(15 * Math.PI / 180)) * H]; };
 
@@ -130,8 +138,9 @@ export async function createScene(canvas, { ids, links, spot, room = () => [0, 0
     const dt = Math.min(.05, (now - last) / 1000); last = now; if (!still) shared.uTime.value += dt;
     morph += (want - morph) * (still ? 1 : Math.min(1, dt * 6));
     const halfH = Math.tan(15 * Math.PI / 180), fit = (w, h) => Math.max(h / 2 / halfH, w / 2 / halfH / camera.aspect);
-    const e = smooth(morph); camera.position.z = THREE.MathUtils.lerp(fit(tall ? 7.5 : 8.6, 4.4), fit(tall ? 4.75 : 8.9, (tall ? 6.4 : 5.1) * H / Math.max(120, H - above - below)), e);
+    const e = smooth(morph); camera.position.z = THREE.MathUtils.lerp(fit(tall ? 7.5 : 8.6, 4.4), fit(tall ? 5 : 8.9, (tall ? 7.3 : 5.1) * H / Math.max(120, H - above - below)), e);
     camera.setViewOffset(W, H, 0, (below - above) / 2 * e, W, H); // keeps the network clear of the status line
+    if (touch) { tx = Math.sin(shared.uTime.value * .55) * .7; ty = Math.cos(shared.uTime.value * .4) * .6; } // no cursor on a phone, so it drifts by itself
     root.rotation.y += ((still ? 0 : tx * .16) - root.rotation.y) * .06; root.rotation.x += ((still ? 0 : -ty * .1) - root.rotation.x) * .06; root.updateMatrixWorld();
     ray.setFromCamera(ptr, camera); const hit = ray.ray.intersectPlane(plane, mouse) || mouse.set(99, 99, 0); root.worldToLocal(hit);
     let hot = 0;
@@ -141,16 +150,18 @@ export async function createScene(canvas, { ids, links, spot, room = () => [0, 0
       if (!still) { n.mesh.position.y += Math.sin(shared.uTime.value * .8 + n.delay * 20) * .035 * m; n.mesh.rotation.y = Math.sin(m * Math.PI) * 1.2; }
       const target = HEAT[n.state]; n.heat += (target - n.heat) * (still ? 1 : Math.min(1, dt * (target > n.heat ? 3.2 : 2.4))); n.dead += ((n.state === 'off' ? 1 : 0) - n.dead) * (still ? 1 : Math.min(1, dt * 4)); if (n.flash > .01) n.flash *= Math.exp(-dt * 2.4); else n.flash = 0;
       n.u.uHeat.value = Math.min(1.3, n.heat + (n.flash || 0) * .7); n.u.uDead.value = n.dead * (1 - Math.min(1, (n.flash || 0) * 2)); n.u.uHit.value = n.flash || 0; hot += n.heat;
-      n.u.uMouse.value.copy(still ? mouse.set(99, 99, 0) : hit).sub(n.mesh.position); const near = n.over ? 1 : 0; n.grow = (n.grow || 0) + (near - (n.grow || 0)) * .15; n.u.uSize.value = (tall ? .4 : .4) * (1 + n.grow * .14); n.cu.uSize.value = n.u.uSize.value * (m > .985 ? 1 : .985 * smooth((m - .72) / .25)); n.core.visible = m > .73; n.mesh.material.visible = m <= .985;
+      n.u.uMouse.value.copy(still ? mouse.set(99, 99, 0) : hit).sub(n.mesh.position); const near = n.over ? 1 : 0; n.grow = (n.grow || 0) + (near - (n.grow || 0)) * .15; n.u.uSize.value = (.27 + .17 * weight(n.id)) * (tall ? 1 : .92) * (1 + n.grow * .14); n.cu.uSize.value = n.u.uSize.value * (m > .985 ? 1 : .985 * smooth((m - .72) / .25)); n.core.visible = m > .73; n.mesh.material.visible = m <= .985;
       if (n.state === 'failing' && !still && Math.random() < dt * 5) burst(n.mesh.position, 1, 1);
     }
     for (const w of wires) { w.u.uShow.value = smooth((Math.min(w.a.m, w.b.m) - .86) / .14); w.mesh.visible = w.u.uShow.value > .002; const s = w.a.state; w.u.uHeat.value += ((s === 'failing' ? 1 : s === 'slow' ? .25 : 0) - w.u.uHeat.value) * .08; w.u.uDead.value += ((s === 'off' ? 1 : 0) - w.u.uDead.value) * .1; }
     for (let i = 0; i < MAX; i++) if (sl[i] > 0) { sl[i] = Math.max(0, sl[i] - dt * .75); sv[i * 3 + 1] -= dt * 3.4; for (let j = 0; j < 3; j++) sp[i * 3 + j] += sv[i * 3 + j] * dt; }
+    if (ring.visible) { const a = ring.material.uniforms.uAge; a.value += dt / 1.1; ring.visible = a.value < 1; ring.quaternion.copy(root.quaternion).invert(); }
     sg.attributes.position.needsUpdate = sg.attributes.life.needsUpdate = true; bloom.strength = .15 + hot * .012;
     composer.render();
     if (++seen > 20) { slow = slow * .95 + (dt > .03 ? .05 : 0); if (slow > .6 && dpr > .8) { dpr = Math.max(.8, dpr * .75); slow = 0; seen = 0; resize(); } } // weaker computers get fewer pixels, not fewer frames
   }
   resize();
   return { frame, resize, pointer, nodes, project, set morph(v) { want = v; }, get morph() { return morph; },
-    state(id, s) { const n = by[id]; if (n.state === s) return; const worse = s === 'off' || s === 'failing'; n.state = s; if (worse) { n.flash = still ? 0 : s === 'off' ? 1 : .5; burst(n.mesh.position, s === 'off' ? 130 : 34, s === 'off' ? 2.6 : 1.5); } } };
+    state(id, s) { const n = by[id]; if (n.state === s) return; const worse = s === 'off' || s === 'failing'; n.state = s; if (s === 'off' && !still) { ring.position.copy(n.mesh.position); ring.material.uniforms.uAge.value = 0; ring.visible = true; }
+      if (worse) { n.flash = still ? 0 : s === 'off' ? 1 : .5; burst(n.mesh.position, s === 'off' ? 130 : 34, s === 'off' ? 2.6 : 1.5); } } };
 }
