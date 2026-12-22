@@ -1,593 +1,519 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Thirth Patel · AI/ML & Full-Stack Software Engineer</title>
-<meta name="description" content="Thirth Patel — B.Tech ISE (AI & Robotics) at Presidency University, Bengaluru. AI/ML, LLM + RAG, AI agents, computer vision, FastAPI and full-stack engineering. 2 industry internships. Open to SDE and AI/ML internships." />
-<meta name="keywords" content="Thirth Patel, software engineer, AI ML engineer, LLM, RAG, AI agents, computer vision, FastAPI, Python, React, full-stack, Smart India Hackathon, Presidency University, Bengaluru, internship" />
-<meta name="author" content="Thirth Patel" />
-<link rel="canonical" href="https://thirthpatel2-web.github.io/" />
-<meta property="og:type" content="profile" />
-<meta property="og:url" content="https://thirthpatel2-web.github.io/" />
-<meta property="og:title" content="Thirth Patel · AI/ML & Full-Stack Software Engineer" />
-<meta property="og:description" content="2 industry internships. CivicLens: 768 tests, 187 APIs, LLM + RAG over 38,238 judgments. AI agents, computer vision, full-stack." />
-<meta property="og:image" content="https://img.youtube.com/vi/tzFOb6MYcbs/maxresdefault.jpg" />
-<meta name="twitter:card" content="summary_large_image" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thirth Patel, AI and full-stack developer</title>
+<meta name="description" content="Student engineer in Bengaluru. I build AI systems and web apps, and test chatbots before customers find the problems. Switch off a service on the panel and see what fails.">
+<meta name="author" content="Thirth Patel">
+<link rel="canonical" href="https://thirthpatel2-web.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://thirthpatel2-web.github.io/">
+<meta property="og:title" content="Thirth Patel, AI and full-stack developer">
+<meta property="og:description" content="Switch off a service on the panel and see what fails.">
+<meta property="og:image" content="https://thirthpatel2-web.github.io/social.png">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Thirth Patel","url":"https://thirthpatel2-web.github.io/",
- "jobTitle":"AI/ML & Full-Stack Software Engineer (student)","email":"mailto:thirthpatel2@gmail.com",
+ "jobTitle":"AI and full-stack developer (student)","email":"mailto:thirthpatel2@gmail.com",
  "address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},
- "alumniOf":{"@type":"CollegeOrUniversity","name":"Presidency University, Bengaluru"},
- "knowsAbout":["Machine Learning","Large Language Models","Retrieval-Augmented Generation","AI Agents","Computer Vision","FastAPI","PostgreSQL","React","Docker"],
+ "affiliation":{"@type":"CollegeOrUniversity","name":"Presidency University, Bengaluru"},
  "sameAs":["https://github.com/thirthpatel2-web","https://www.linkedin.com/in/thirth-patel-a23aa0339","https://huggingface.co/ThirthPatel"]}
 </script>
-<meta name="theme-color" content="#05060f" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<meta name="theme-color" content="#a7c6b4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%2314211c'/><circle cx='16' cy='16' r='9' fill='%23f2a413'/><circle cx='13' cy='13' r='3' fill='%23fff3cf'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=B612:wght@400;700&family=B612+Mono&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #05060f; --panel: #0d1117; --line: #242b3d; --text: #e6edf3; --muted: #8b949e;
-    --blue: #58a6ff; --purple: #bc8cff; --pink: #ff7eb6; --green: #3fb950; --orange: #ffa657;
-    --mono: 'JetBrains Mono', Consolas, monospace; --sans: 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font-family: var(--sans); overflow-x: hidden; line-height: 1.6; }
-  a { color: inherit; text-decoration: none; }
-  ::selection { background: var(--purple); color: #000; }
+:root{
+  --panel:#a7c6b4; --seam:#7fa28f; --shine:#c9e0d2; --ink:#14211c; --plate:#eef5f0; --glass:#10201a; --glow:#d9f2e2;
+  --amber:#f2a413; --red:#b92716; --blue:#1c4f7c; --white:#fbfffc;
+  --pad:clamp(18px,4.5vw,72px); --wide:"Archivo","Arial Black",sans-serif; --text:"B612","Segoe UI",sans-serif; --mono:"B612 Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--panel);color:var(--ink);font:400 17px/1.6 var(--text);-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+a:hover{text-decoration-thickness:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--white)}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:var(--pad)}
+h2{font:800 clamp(32px,4.8vw,62px)/1.02 var(--wide);font-stretch:112%;letter-spacing:-.025em;max-width:18ch;text-wrap:balance}
+h3{font:750 21px/1.25 var(--wide);font-stretch:108%;letter-spacing:-.005em}
+section{border-top:2px solid var(--seam);box-shadow:inset 0 2px 0 var(--shine);padding-block:clamp(56px,8vw,112px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--white);padding:10px;z-index:9}
 
-  /* cursor glow */
-  #glow { position: fixed; width: 420px; height: 420px; border-radius: 50%; pointer-events: none; z-index: 0;
-          background: radial-gradient(circle, rgba(188,140,255,.13), transparent 65%); transform: translate(-50%,-50%);
-          transition: opacity .3s; left: -999px; top: -999px; }
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border:2px solid var(--ink);border-radius:5px;background:var(--ink);color:var(--white);font-weight:700;text-decoration:none;box-shadow:0 3px 0 rgba(20,33,28,.35);transition:transform .08s,box-shadow .08s}
+.btn:hover{background:#26392f}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.light{background:var(--plate);color:var(--ink)}.btn.light:hover{background:var(--white)}
+.btn[disabled]{opacity:.45;cursor:default;transform:none}
+.row{display:flex;flex-wrap:wrap;gap:12px}
 
-  /* nav */
-  nav { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 20; display: flex; gap: 6px;
-        padding: 6px; border: 1px solid var(--line); border-radius: 999px; background: rgba(13,17,23,.55); backdrop-filter: blur(14px); }
-  nav a { font-family: var(--mono); font-size: 13px; padding: 8px 14px; border-radius: 999px; color: var(--muted); transition: .2s; }
-  nav a:hover { color: var(--text); background: rgba(88,166,255,.12); }
+/* top */
+nav{display:flex;flex-wrap:wrap;gap:2px 26px;padding-block:14px}
+nav a{padding:8px 0;text-decoration:none;font-size:16px;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--ink)}
+.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:end;padding-block:clamp(14px,2vw,26px) clamp(22px,2.6vw,36px)}
+h1{font:850 clamp(50px,9.6vw,142px)/.84 var(--wide);font-stretch:118%;letter-spacing:-.045em;margin-left:-.04em}
+.intro p{font-size:clamp(17px,1.35vw,20px);line-height:1.5;max-width:36ch}
 
-  /* hero */
-  #hero { position: relative; height: 100vh; min-height: 620px; display: grid; place-items: center; overflow: hidden; }
-  #scene { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hero-inner { position: relative; z-index: 2; text-align: center; padding: 0 20px; pointer-events: none; }
-  .hello { font-family: var(--mono); letter-spacing: .35em; font-size: 13px; color: var(--muted); }
-  h1 { font-size: clamp(52px, 10vw, 128px); line-height: 1; font-weight: 700; margin: 14px 0 18px;
-       background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink), var(--blue)); background-size: 300% 100%;
-       -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 8s linear infinite;
-       filter: drop-shadow(0 0 30px rgba(188,140,255,.35)); }
-  @keyframes shimmer { to { background-position: 300% 0; } }
-  .role { font-family: var(--mono); font-size: clamp(15px, 2.2vw, 20px); color: #c9d1d9; min-height: 1.6em; }
-  .role .caret { display: inline-block; width: 10px; height: 1.1em; background: var(--blue); vertical-align: -3px; margin-left: 3px; animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .where { margin-top: 26px; display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-  .pill.open { color: var(--green); border-color: rgba(63,185,80,.45); }
-  .live { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
-  .live .btn { display: inline-flex; gap: 10px; align-items: center; }
-  .live .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: blink 1.6s ease-in-out infinite; }
-  .pill { font-family: var(--mono); font-size: 12.5px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(13,17,23,.6); color: var(--muted); }
-  .cta { margin-top: 34px; display: flex; gap: 14px; justify-content: center; pointer-events: auto; flex-wrap: wrap; }
-  .btn { font-family: var(--mono); font-size: 14px; padding: 13px 22px; border-radius: 12px; border: 1px solid var(--line); transition: .25s; }
-  .btn.primary { background: linear-gradient(90deg, var(--blue), var(--purple)); color: #05060f; font-weight: 600; border: 0; box-shadow: 0 10px 40px -10px rgba(188,140,255,.6); }
-  .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 50px -12px rgba(88,166,255,.55); }
-  .scroll { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 2; font-family: var(--mono); font-size: 12px; color: var(--muted); animation: bob 2s ease-in-out infinite; }
-  @keyframes bob { 50% { transform: translate(-50%, 8px); } }
+/* the board */
+.board{position:relative;background:#b3d0bf;border:2px solid var(--seam);border-radius:10px;box-shadow:inset 0 2px 0 var(--shine),inset 0 -3px 0 rgba(20,33,28,.12),0 2px 0 var(--shine);padding:clamp(14px,2.2vw,30px)}
+.board::after{content:"";position:absolute;inset:0;border-radius:8px;background:#0b1713;opacity:var(--dark,0);transition:opacity .7s;pointer-events:none;z-index:1}
+.screw{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eef5f0,#7c9488 70%);box-shadow:0 1px 1px rgba(20,33,28,.5);transform:rotate(var(--r))}
+.screw::after{content:"";position:absolute;inset:5.5px 1.5px;background:#33473d}
+.map{position:relative;width:100%;aspect-ratio:1200/545;z-index:2}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wire{fill:none;stroke-width:8;stroke-linejoin:round;stroke:var(--c)}
+.edge{fill:none;stroke:#14211c;stroke-width:11;stroke-linejoin:round;opacity:.28}
+.flow{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1 27;opacity:.95}
+.e.bad .wire{stroke:var(--red);stroke-dasharray:16 9}
+.e.stop .wire{stroke:#53645b;stroke-dasharray:16 9}
+.e.bad .flow,.e.stop .flow{opacity:0}
+.node{position:absolute;transform:translate(-50%,-50%);width:15.4%;height:12.4%;min-height:44px;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:clamp(7px,.8vw,12px);padding:0 clamp(8px,1vw,15px);text-align:left;border:2px solid var(--ink);border-radius:5px;background:var(--plate);box-shadow:inset 0 2px 0 #fff,0 4px 0 rgba(20,33,28,.4);transition:background .18s,color .18s,transform .08s,box-shadow .08s}
+.node:hover{background:var(--white)}
+.node:active{transform:translate(-50%,calc(-50% + 3px));box-shadow:none}
+.node b{display:block;font:750 clamp(14px,1.3vw,19px)/1.1 var(--wide);font-stretch:104%}
+.node small{display:block;font-size:clamp(11.5px,.95vw,14px);line-height:1.25}
+.lamp{width:clamp(14px,1.5vw,22px);aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle at 34% 30%,#fff 0 12%,#9df0bb 34%,#2f9a5c 100%)}
+.node[data-s=slow]{background:var(--amber)}.node[data-s=slow] .lamp{background:radial-gradient(circle at 34% 30%,#fff 0 12%,#ffe19a 34%,#c67a00 100%)}
+.node[data-s=failing]{background:var(--red);color:#fff}.node[data-s=failing] .lamp{background:radial-gradient(circle at 34% 30%,#fff 0 12%,#ffb3a5 34%,#d2311c 100%)}
+.node[data-s=off]{background:var(--ink);color:#cfe3d7;box-shadow:none}.node[data-s=off] .lamp{background:#2b3b33;border-color:#8ba497}
+.desk{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 22px;align-items:center;margin-top:clamp(14px,2vw,26px);background:var(--glass);color:var(--glow);border-radius:6px;padding:14px 18px;box-shadow:inset 0 3px 8px #000}
+.health{font:800 clamp(32px,3.4vw,46px)/1 var(--wide);font-variant-numeric:tabular-nums;min-width:3.1ch}
+.health span{display:block;font:400 14px/1.3 var(--text);margin-bottom:3px}
+.log{min-height:3.2em;display:grid;align-content:center}
+.desk .btn{background:var(--amber);color:var(--ink);border-color:var(--amber);box-shadow:none}
+.desk .btn:hover{background:#ffba3a}
+.desk .btn[disabled]{background:transparent;color:var(--glow);border-color:#5d7a6b;opacity:1}
+.note{margin:14px 0 clamp(44px,6vw,84px);font-size:15.5px;max-width:80ch}
 
-  /* sections */
-  section { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 110px 24px; }
-  .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--green); letter-spacing: .15em; }
-  h2 { font-size: clamp(32px, 5vw, 52px); margin: 8px 0 34px; }
-  .reveal { opacity: 0; transform: translateY(30px); transition: 1s cubic-bezier(.2,.8,.2,1); }
-  .reveal.on { opacity: 1; transform: none; }
+/* the game */
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:start}
+.game .say{margin-top:20px;max-width:46ch}
+.game .row{margin-top:28px}
+.machine{background:var(--glass);color:var(--glow);border-radius:10px;padding:clamp(18px,2.4vw,32px);box-shadow:inset 0 3px 10px #000,0 2px 0 var(--shine);min-height:480px;display:flex;flex-direction:column;gap:20px}
+.count{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.chat{display:grid;gap:9px}
+.chat p{max-width:88%;padding:10px 14px;border-radius:5px;overflow-wrap:anywhere}
+.chat .you{justify-self:end;background:#2a4639}
+.chat .bot{background:var(--plate);color:var(--ink)}
+.chat small{display:block;font-size:13px;opacity:.8}
+.ask{font-weight:700;font-size:18px}
+.machine .btn{border-color:var(--plate);box-shadow:none}
+.truth{border-top:1px solid #45624f;padding-top:18px;animation:drop .35s ease-out}
+.truth strong{display:block;font:800 25px/1.15 var(--wide);font-stretch:108%;margin-bottom:10px}
+.truth table{width:100%;border-collapse:collapse;font:15px/1.4 var(--mono);margin:12px 0}
+.truth th,.truth td{text-align:left;padding:7px 8px;border-bottom:1px solid #35503f;font-weight:400}
+.truth .hot td{background:var(--amber);color:var(--ink)}
+@keyframes drop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 
-  /* about */
-  .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: start; }
-  .about p { color: #c9d1d9; font-size: 18px; margin-bottom: 16px; }
-  .term { font-family: var(--mono); font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
-  .term .bar { display: flex; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
-  .term .bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
-  .term pre { padding: 18px; white-space: pre-wrap; color: #c9d1d9; line-height: 1.75; }
-  .k { color: var(--pink); } .s { color: #a5d6ff; } .c { color: var(--muted); } .g { color: var(--green); }
+/* civiclens */
+.case{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);margin-top:44px;align-items:start}
+.video{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--ink)}
+.video img,.video iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.video span{position:absolute;left:16px;bottom:16px;background:var(--amber);color:var(--ink);font-weight:700;padding:11px 18px;border-radius:5px}
+.case p+p{margin-top:14px}
+.facts{margin:26px 0 28px}
+.facts div{display:grid;grid-template-columns:7.2ch 1fr;gap:18px;align-items:baseline;padding:10px 0;border-bottom:1.5px solid var(--seam)}
+.facts dt{font:800 25px/1.1 var(--wide);font-variant-numeric:tabular-nums}
 
-  /* stats */
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 10px; }
-  .stat { border: 1px solid var(--line); border-radius: 18px; padding: 22px; background: linear-gradient(160deg, rgba(88,166,255,.06), rgba(188,140,255,.04)); }
-  .stat b { font-size: 40px; display: block; line-height: 1.1; }
-  .stat span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+/* work */
+.group{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.4fr);gap:14px clamp(24px,4vw,64px);margin-top:clamp(44px,5.5vw,76px)}
+.group>div{position:sticky;top:28px;align-self:start}
+.group>div p{margin-top:6px;max-width:28ch;font-size:16px}
+.item{display:grid;grid-template-columns:132px minmax(0,1fr) minmax(0,1.55fr);gap:6px 30px;align-items:start;padding:20px 14px 20px 18px;border-top:1.5px solid var(--seam);border-left:6px solid transparent;margin-left:-18px;transition:background .15s,border-color .15s}
+.item:last-child{border-bottom:1.5px solid var(--seam)}
+.item:hover{background:#b7d3c3;border-left-color:var(--amber)}
+.item small{display:block;font-size:15px;line-height:1.5;margin-top:4px}
+.item p a{white-space:nowrap}
+.wiring{width:132px;height:64px;grid-row:span 2}
+.wiring .needle{transform-origin:66px 56px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.item:hover .needle{transform:rotate(26deg)}
+.item:hover .go{opacity:1}
 
-  /* projects */
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; perspective: 1200px; }
-  .card { --mx: 50%; --my: 50%; --c: var(--blue); position: relative; border-radius: 20px; padding: 26px; min-height: 280px;
-          background: var(--panel); border: 1px solid var(--line); transform-style: preserve-3d; transition: transform .15s ease-out, border-color .3s;
-          display: flex; flex-direction: column; overflow: hidden; }
-  .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
-                  background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--c) 22%, transparent), transparent 45%); }
-  .card:hover::before { opacity: 1; }
-  .card:hover { border-color: color-mix(in srgb, var(--c) 60%, transparent); }
-  .card > * { transform: translateZ(40px); }
-  .card .emoji { font-size: 34px; }
-  .card h3 { font-size: 23px; margin: 12px 0 2px; }
-  .card .tag { font-family: var(--mono); font-size: 12px; color: var(--c); }
-  .card p { color: #b3bdc8; font-size: 15px; margin: 14px 0 18px; flex: 1; }
-  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
-  .chip { font-family: var(--mono); font-size: 11.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); }
-  .card .go { position: absolute; top: 24px; right: 22px; font-family: var(--mono); font-size: 13px; color: var(--muted); transition: .3s; }
-  .card:hover .go { color: var(--c); transform: translateZ(40px) translate(4px,-4px); }
+/* journey */
+.steps{margin-top:44px}
+.steps li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.4fr);gap:6px clamp(24px,4vw,64px);padding:24px 0;border-top:1.5px solid var(--seam)}
+.steps p{max-width:66ch;margin-top:6px}
 
-  /* marquee */
-  .marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 20px 0; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-  .track { display: flex; gap: 46px; width: max-content; animation: scroll 32s linear infinite; font-family: var(--mono); font-size: 18px; color: var(--muted); }
-  .track span:nth-child(3n) { color: var(--blue); } .track span:nth-child(3n+1) { color: var(--purple); }
-  @keyframes scroll { to { transform: translateX(-50%); } }
+/* services */
+.offer{background:var(--blue);color:#fff;border:0;box-shadow:none}
+.offer .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);margin-top:44px}
+.offer h3{font-size:27px;margin-bottom:12px}
+.offer p{max-width:50ch}.offer p+p{margin-top:12px}
+.offer .row{margin-top:24px}
+.offer .btn{background:#fff;color:var(--ink);border-color:#fff}.offer .btn:hover{background:var(--glow)}
+.offer .btn.line{background:transparent;color:#fff}.offer .btn.line:hover{background:#fff;color:var(--ink)}
+.offer :focus-visible{outline-color:#fff;box-shadow:none}
 
-  /* contact */
-  .contact { text-align: center; }
-  .contact h2 { font-size: clamp(40px, 7vw, 84px); }
-  .links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  footer { text-align: center; padding: 40px 20px 60px; font-family: var(--mono); font-size: 12px; color: var(--muted); position: relative; z-index: 1; }
+/* contact */
+.end{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px clamp(28px,5vw,80px);align-items:end}
+.mail{display:inline-block;margin-top:26px;font:800 clamp(21px,3.5vw,46px)/1.1 var(--wide);font-stretch:104%;letter-spacing:-.02em;overflow-wrap:anywhere}
+.links li{border-top:1.5px solid var(--seam)}.links li:last-child{border-bottom:1.5px solid var(--seam)}
+.links a{display:block;padding:12px 0}
+footer{background:var(--ink);color:#c5dacd;padding-block:24px;font-size:15px}
+kbd{font:14px var(--mono);border:1px solid currentColor;border-radius:3px;padding:1px 7px}
 
-  /* case study */
-  .case { display: grid; grid-template-columns: 1.25fr 1fr; gap: 30px; align-items: center; }
-  .video { position: relative; aspect-ratio: 16/9; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); cursor: pointer;
-           background: #000 center/cover no-repeat; box-shadow: 0 30px 80px -30px rgba(88,166,255,.45); }
-  .video::after { content: "▶"; position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center;
-                  font-size: 28px; color: #05060f; background: linear-gradient(135deg, var(--blue), var(--purple)); box-shadow: 0 0 0 10px rgba(188,140,255,.18); transition: .25s; padding-left: 5px; }
-  .video:hover::after { transform: scale(1.08); }
-  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .video.playing::after { display: none; }
-  .case h3 { font-size: 30px; margin-bottom: 6px; }
-  .case p { color: #c9d1d9; margin-bottom: 18px; }
-  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
-  .metric { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: var(--panel); }
-  .metric b { display: block; font-size: 24px; line-height: 1.1; background: linear-gradient(90deg, var(--blue), var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .metric span { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+/* command line */
+dialog{width:min(760px,calc(100vw - 28px));height:min(520px,calc(100dvh - 40px));border:2px solid #45624f;border-radius:8px;background:var(--glass);color:var(--glow);padding:18px;font:15px/1.6 var(--mono)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(11,23,19,.7)}
+#out{flex:1;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+dialog form{display:flex;gap:10px;border-top:1px solid #35503f;padding-top:12px;align-items:center}
+#cmd{flex:1;min-width:0;font:inherit;font-size:16px;color:inherit;background:none;border:0;min-height:40px}
+dialog .close{background:none;border:1px solid #5d7a6b;border-radius:4px;min-height:40px;padding:0 14px}
+dialog :focus-visible{outline-color:var(--amber);box-shadow:none}
 
-  /* journey timeline */
-  .tl { position: relative; margin-left: 12px; padding-left: 34px; }
-  .tl::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--blue), var(--purple), var(--pink)); border-radius: 2px; }
-  .ev { position: relative; padding: 0 0 30px; }
-  .ev::before { content: ""; position: absolute; left: -41px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--c, var(--blue)); box-shadow: 0 0 16px var(--c, var(--blue)); }
-  .ev .when { font-family: var(--mono); font-size: 12.5px; color: var(--c, var(--blue)); }
-  .ev h3 { font-size: 21px; margin: 2px 0 4px; }
-  .ev .org { color: var(--muted); font-size: 15px; }
-  .ev ul { margin: 8px 0 0 18px; color: #c9d1d9; font-size: 15.5px; }
-  .ev li { margin-bottom: 4px; }
-  .ev .kind { font-family: var(--mono); font-size: 11px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-left: 8px; vertical-align: 3px; }
-
-  /* resume */
-  .resume { display: grid; grid-template-columns: 1fr 1.1fr; gap: 34px; align-items: center; }
-  .paper { background: #fff; border-radius: 14px; aspect-ratio: 210/297; overflow: hidden; box-shadow: 0 40px 100px -30px rgba(188,140,255,.5); transform: rotate(-2.5deg); transition: .4s; border: 1px solid #ddd; }
-  .paper:hover { transform: rotate(0) scale(1.02); }
-  .paper img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-  .resume p { color: #c9d1d9; font-size: 17px; margin-bottom: 18px; }
-  .checks { list-style: none; margin: 0 0 24px; font-family: var(--mono); font-size: 13.5px; color: #c9d1d9; }
-  .checks li { margin-bottom: 7px; } .checks li::before { content: "✓ "; color: var(--green); }
-
-  /* terminal palette */
-  .kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; color: var(--muted); }
-  #termbtn { cursor: pointer; }
-  #shell { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; background: rgba(2,3,8,.6); backdrop-filter: blur(6px); }
-  #shell.open { display: grid; }
-  #shell .term { width: min(760px, 94vw); height: min(480px, 76vh); display: flex; flex-direction: column; }
-  #out { flex: 1; overflow-y: auto; padding: 16px 18px 6px; font-family: var(--mono); font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; color: #c9d1d9; }
-  #out a { color: var(--blue); text-decoration: underline; }
-  .inrow { display: flex; gap: 8px; align-items: center; padding: 8px 18px 16px; font-family: var(--mono); font-size: 14px; }
-  .inrow .p { color: var(--green); white-space: nowrap; }
-  #cmd { flex: 1; background: transparent; border: 0; outline: 0; color: var(--text); font: inherit; caret-color: var(--blue); }
-
-  @media (max-width: 900px) { .case, .resume { grid-template-columns: 1fr; } .paper { max-width: 380px; margin: 0 auto; } }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } .about { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 620px) { nav { max-width: calc(100vw - 20px); } nav a[href="#hero"], nav a[href="#about"], nav a[href="#contact"] { display: none; }
-                              .metrics { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 620px) { .role { min-height: 3.3em; } .grid { grid-template-columns: 1fr; } nav a { padding: 7px 10px; font-size: 12px; } section { padding: 80px 18px; } }
-  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+@media (max-width:900px){
+  .intro,.game,.case,.group,.offer .two,.end{grid-template-columns:minmax(0,1fr)}
+  .group>div{position:static}.group>div p{max-width:60ch}
+  .steps li{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .map{aspect-ratio:380/440}
+  .node{width:18.4%;height:13%;min-width:0;display:block;text-align:center;padding:0 1px;border-width:1.5px}
+  .node .lamp{display:block;margin:0 auto 2px;width:12px;height:12px;border-width:1.5px}
+  .node b{font-size:12px;font-stretch:76%}.node small{font-size:11px;line-height:1.2}
+  .wire{stroke-width:5}.edge{stroke-width:7.5}.flow{stroke-width:2.4;stroke-dasharray:1 17}
+  .board{padding:24px 8px 10px}
+  .desk{grid-template-columns:auto 1fr;padding:12px 14px}.desk .btn{grid-column:1/-1;justify-content:center}
+  .log{font-size:15px;line-height:1.45;min-height:4.4em}
+  .item{grid-template-columns:104px minmax(0,1fr);gap:4px 18px}
+  .wiring{width:104px;height:50px}
+  .item p{grid-column:2}
+  .machine{min-height:560px}
+}
+@media (min-width:721px) and (max-width:1000px){.node{padding:0 6px;column-gap:6px}.node b{font-stretch:80%}}
+@media (max-width:350px){.node b{font-size:11px;font-stretch:64%;letter-spacing:-.01em}}
+@media (prefers-reduced-motion:no-preference){
+  .flow{animation:flow 1.3s linear infinite}
+  .item:hover .go{animation:go .7s linear infinite}
+  @keyframes go{to{stroke-dashoffset:-14}}
+  @keyframes flow{to{stroke-dashoffset:-28}}
+  .lit .node{animation:on .3s backwards;animation-delay:calc(var(--i)*70ms)}
+  @keyframes on{from{background:#6f8a7c;color:#6f8a7c}}
+  .node[data-s=failing] .lamp{animation:blink .7s steps(2,jump-none) 6}
+  @keyframes blink{50%{opacity:.25}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div id="glow"></div>
+<a class="skip" href="#work">Skip to my work</a>
 
-<nav>
-  <a href="#hero">~/home</a><a href="#about">about</a><a href="#journey">journey</a><a href="#work">work</a><a href="#resume">resume</a><a href="#contact">contact</a><a id="termbtn" title="Open the terminal (press /)">&gt;_</a>
-</nav>
-
-<header id="hero">
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <div class="hero-inner">
-    <div class="hello">HELLO, WORLD — I'M</div>
-    <h1>Thirth Patel</h1>
-    <div class="role"><span id="role"></span><span class="caret"></span></div>
-    <div class="where">
-      <span class="pill">🤖 ISE · AI &amp; Robotics</span>
-      <span class="pill">🎓 Presidency University</span>
-      <span class="pill">📍 Bengaluru, India</span>
-      <span class="pill open">🟢 open to internships</span>
-    </div>
-    <div class="cta">
-      <a class="btn primary" href="#work">see my work ↓</a>
-      <a class="btn" href="Thirth_Patel_Resume.pdf" target="_blank" rel="noopener">résumé (pdf) ↗</a>
-      <a class="btn" href="https://github.com/thirthpatel2-web" target="_blank" rel="noopener">github ↗</a>
-    </div>
-    <div style="margin-top:22px;font-family:var(--mono);font-size:12px;color:var(--muted)">psst — press <span class="kbd">/</span> or tap <span class="kbd">&gt;_</span> for a terminal</div>
+<header id="hero" class="wrap">
+  <nav aria-label="Page sections"><a href="#work">Work</a><a href="#journey">Experience</a><a href="#services">For businesses</a><a href="Thirth_Patel_Resume.pdf">Résumé</a><a href="#contact">Contact</a></nav>
+  <div class="intro">
+    <h1>Thirth<br>Patel</h1>
+    <p id="about">I build AI systems and web apps, then try to break them before anyone else does. I'm a third-year engineering student in Bengaluru with two internships behind me. <strong>Go on, switch something off.</strong></p>
   </div>
-  <div class="scroll">scroll</div>
+  <div class="board" id="board">
+    <i class="screw" style="left:9px;top:9px;--r:20deg"></i><i class="screw" style="right:9px;top:9px;--r:70deg"></i><i class="screw" style="left:9px;bottom:9px;--r:130deg"></i><i class="screw" style="right:9px;bottom:9px;--r:-15deg"></i>
+    <div class="map" id="map" role="group" aria-label="Twelve connected services. Press one to switch it off and see which others fail."></div>
+    <div class="desk">
+      <p class="health"><span>Health</span><output id="health">100%</output></p>
+      <p class="log" id="log" role="status">All 12 services are running. Press any one to switch it off.</p>
+      <button class="btn" type="button" id="fix" disabled>Repair it</button>
+    </div>
+  </div>
+  <p class="note">This follows the services, links and failure rules of <a href="https://github.com/thirthpatel2-web/cascade-failure-env">Cascade Failure Env</a>, my benchmark where AI agents act as the engineer on call. You can <a href="https://huggingface.co/spaces/ThirthPatel/cascade-failure-env">open the real one on Hugging Face</a>.</p>
 </header>
 
-<section id="about">
-  <div class="eyebrow reveal">// 01 — ABOUT</div>
-  <h2 class="reveal">I build AI that has to work in the real world.</h2>
-  <div class="about">
-    <div class="reveal">
-      <p>I'm a 3rd-year Information Science &amp; Engineering student specialising in <b>AI &amp; Robotics</b> at Presidency University, Bengaluru (CGPA 8.90), with <b>2 industry internships</b> and a <b>Smart India Hackathon 2026</b> project behind me.</p>
-      <p>I like projects where AI meets messy reality: government systems that don't talk to each other, roads full of potholes, résumés that need honest feedback, and chatbots that must know when to hand over to a human.</p>
-      <p>My stack is mostly <b>Python</b> (FastAPI, Flask, scikit-learn, OpenCV) and <b>JavaScript</b> (React, Node), with LLMs, RAG and agents where they actually help. Two industry internships taught me the other half: reading someone else's production code and changing it safely.</p>
+<main>
+<section id="check">
+  <div class="wrap game">
+    <div>
+      <h2>The bot says it worked. Did it?</h2>
+      <p class="say">A chatbot can sound right and still get it wrong. Read each chat and decide. Then see what the bot really saved.</p>
+      <p class="say">I built <a href="https://github.com/thirthpatel2-web/agent-launch-check">agent-launch-check</a> to catch this. It chats with a bot like a customer, compares the replies with the saved records, and writes a report. These four chats come from its two demo bots, with the phone numbers left out.</p>
+      <div class="row"><a class="btn" href="https://thirthpatel2-web.github.io/agent-launch-check/">See a sample report</a><a class="btn light" href="https://github.com/thirthpatel2-web/agent-launch-check/blob/main/CHECKLIST.md">Read the 30 checks</a></div>
     </div>
-    <div class="term reveal">
-      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
-<pre><span class="k">const</span> thirth = {
-  studies:  <span class="s">"ISE — AI &amp; Robotics"</span>,
-  at:       <span class="s">"Presidency University"</span>,
-  based:    <span class="s">"Bengaluru, India"</span>,
-  builds:   [<span class="s">"LLM + RAG"</span>, <span class="s">"computer vision"</span>,
-             <span class="s">"full-stack apps"</span>, <span class="s">"AI agents"</span>],
-  rule:     <span class="s">"ship it, test it, be honest about it"</span>,
-};
-<span class="c">// currently →</span> <span class="g">building, learning, shipping</span></pre>
-    </div>
-  </div>
-  <div class="stats reveal" id="stats">
-    <div class="stat"><b data-count="768">768</b><span>automated tests · CivicLens CI</span></div>
-    <div class="stat"><b data-count="187">187</b><span>REST API operations shipped</span></div>
-    <div class="stat"><b data-count="38238">38,238</b><span>court judgments in a RAG index</span></div>
-    <div class="stat"><b data-k="repos">11</b><span>public projects · last push <span data-k="latest">—</span></span></div>
-  </div>
-  <div class="live reveal">
-    <a class="btn" href="https://huggingface.co/spaces/ThirthPatel/cascade-failure-env" target="_blank" rel="noopener"><span class="dot"></span>live · AI-agent benchmark on Hugging Face ↗</a>
-    <a class="btn" href="https://thirthpatel2-web.github.io/disastershield-ai/" target="_blank" rel="noopener"><span class="dot"></span>live · DisasterShield AI demo ↗</a>
-  </div>
-</section>
-
-<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
-
-<section id="journey">
-  <div class="eyebrow reveal">// 02 — JOURNEY</div>
-  <h2 class="reveal">Where I've shipped</h2>
-  <div class="tl">
-    <div class="ev reveal" style="--c:var(--pink)">
-      <div class="when">Sep 2026 · Smart India Hackathon 2026</div>
-      <h3>CivicLens <span class="kind">hackathon</span></h3>
-      <div class="org">Top 142 teams, Presidency University internal round · problem statement SIH26129</div>
-      <ul>
-        <li>Primary developer (all 93 commits): a consent-first gateway that lets government departments reuse each other's verified data.</li>
-        <li>187 REST operations, 50 screens, 10 languages, RAG over 38,238 judgments, 768 automated tests in CI.</li>
-      </ul>
-    </div>
-    <div class="ev reveal" style="--c:var(--blue)">
-      <div class="when">Jul 2026 – Sep 2026</div>
-      <h3>Full-Stack Web Development Intern <span class="kind">internship</span></h3>
-      <div class="org">Technofenatics Solutions LLP (Sattix) · Bengaluru</div>
-      <ul>
-        <li>Shipped features to a live PHP + SQLite platform through ticket-based, stand-up driven work.</li>
-        <li>Made community links admin-configurable with no code deploy or database migration; fixed caching-related UI bugs with cache busting.</li>
-      </ul>
-    </div>
-    <div class="ev reveal" style="--c:var(--orange)">
-      <div class="when">2026 · Hackathons</div>
-      <h3>Meta × Hugging Face OpenEnv · FusionX 2026 · Hack Devengers 2.0 <span class="kind">hackathons</span></h3>
-      <div class="org">Built Cascade Failure Env (AI-agent benchmark, live on HF) and IRIS (disaster intelligence)</div>
-    </div>
-    <div class="ev reveal" style="--c:var(--green)">
-      <div class="when">Jan 2026 – Feb 2026</div>
-      <h3>Web Development Intern <span class="kind">internship</span></h3>
-      <div class="org">Amdox Technologies · Remote</div>
-      <ul><li>Built JobConnect: Node.js + Express job portal with JWT auth, role-based access and a 5-stage hiring pipeline.</li></ul>
-    </div>
-    <div class="ev reveal" style="--c:var(--purple)">
-      <div class="when">2024 – 2028</div>
-      <h3>B.Tech, Information Science &amp; Engineering <span class="kind">education</span></h3>
-      <div class="org">Presidency University, Bengaluru · AI &amp; Robotics · CGPA 8.90</div>
-    </div>
+    <div class="machine" id="machine"><noscript>Turn on JavaScript to play this one.</noscript></div>
   </div>
 </section>
 
 <section id="featured">
-  <div class="eyebrow reveal">// 03 — FEATURED</div>
-  <h2 class="reveal">CivicLens, in 6 minutes 46 seconds</h2>
-  <div class="case">
-    <div class="video reveal" id="video" role="button" tabindex="0" aria-label="Play the CivicLens demo video"
-         style="background-image:url('https://img.youtube.com/vi/tzFOb6MYcbs/maxresdefault.jpg')"></div>
-    <div class="reveal">
-      <h3>One citizen. One consent click.</h3>
-      <p>Government departments re-verify the same certificates again and again because their systems can't talk. CivicLens resolves identity, checks consent, fetches the verified record, validates it, transforms it and traces every hop — plus a citizen app for complaints, RTI, legal help and voice.</p>
-      <div class="metrics">
-        <div class="metric"><b>768</b><span>tests passing</span></div>
-        <div class="metric"><b>187</b><span>API operations</span></div>
-        <div class="metric"><b>50</b><span>web screens</span></div>
-        <div class="metric"><b>38,238</b><span>judgments indexed</span></div>
-        <div class="metric"><b>10</b><span>languages</span></div>
-        <div class="metric"><b>31/34</b><span>spec capabilities</span></div>
-      </div>
-      <div class="chips" style="--c:var(--blue)">
-        <span class="chip">FastAPI</span><span class="chip">PostgreSQL + pgvector</span><span class="chip">Redis</span><span class="chip">LLM + RAG</span><span class="chip">Whisper</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span>
-      </div>
-      <div class="cta" style="justify-content:flex-start;margin-top:22px">
-        <a class="btn primary" href="https://github.com/thirthpatel2-web/Civiclens" target="_blank" rel="noopener">read the code ↗</a>
+  <div class="wrap">
+    <h2>CivicLens stops people proving the same thing twice</h2>
+    <div class="case">
+      <button class="video" id="video" type="button"><img src="civiclens.jpg" width="1200" height="675" alt="" loading="lazy"><span>Play the demo, 6:46</span></button>
+      <div>
+        <p>Government departments ask people for the same certificates again and again, because their systems can't talk to each other. With CivicLens, a citizen agrees once and the departments share the verified record. Every step is logged.</p>
+        <p>I was the main developer for Smart India Hackathon 2026, where it placed in the top 142 of my university's internal round.</p>
+        <dl class="facts">
+          <div><dt>768</dt><dd>automated tests</dd></div>
+          <div><dt>187</dt><dd>API operations</dd></div>
+          <div><dt>38,238</dt><dd>Supreme Court records used to check every case its legal helper cites</dd></div>
+          <div><dt>10</dt><dd>languages for voice and complaints</dd></div>
+        </dl>
+        <a class="btn" href="https://github.com/thirthpatel2-web/Civiclens">Read the code</a>
       </div>
     </div>
   </div>
 </section>
 
 <section id="work">
-  <div class="eyebrow reveal">// 04 — SELECTED WORK</div>
-  <h2 class="reveal">Things I've built</h2>
-  <div class="grid" id="grid"></div>
+  <div class="wrap">
+    <h2>Everything else I've built</h2>
+    <div class="group">
+      <div><h3>AI agents</h3><p>Testing them, limiting them, and finding out how they fail.</p></div>
+      <ul>
+        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M30,32L58,32" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M30,32L58,32" stroke="#f4fbf6" stroke-width="5"/><path class="go" d="M30,32L58,32" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M66,26L84,26L84,11L104,11" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M66,26L84,26L84,11L104,11" stroke="#f4fbf6" stroke-width="5"/><path class="go" d="M66,26L84,26L84,11L104,11" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M66,32L104,32" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M66,32L104,32" stroke="#f4fbf6" stroke-width="5"/><path class="go" d="M66,32L104,32" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M66,38L84,38L84,53L104,53" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M66,38L84,38L84,53L104,53" stroke="#b92716" stroke-width="5" stroke-dasharray="7 5"/><rect x="4" y="21" width="28" height="22" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><circle cx="18" cy="32" r="5.5" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="16.4" cy="30.1" r="1.5" fill="#fff"/><rect x="57" y="5" width="9" height="54" fill="#14211c" stroke="#14211c" stroke-width="2"/><circle cx="61.5" cy="32" r="4.5" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="60.1" cy="30.4" r="1.3" fill="#fff"/><rect x="102" y="2" width="26" height="18" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><rect x="102" y="23" width="26" height="18" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><rect x="102" y="44" width="26" height="18" rx="2.5" fill="#9db3a6" stroke="#14211c" stroke-width="2"/></svg><h3><a href="https://github.com/thirthpatel2-web/niyantra">niyantra</a></h3><p>A checkpoint between an AI agent and its tools. It sets limits, asks a person before risky actions, and has an emergency stop.<small>Python, MCP</small></p></li>
+        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M42,45L66,45L66,32L90,32" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M42,45L66,45L66,32L90,32" stroke="#b92716" stroke-width="5" stroke-dasharray="7 5"/><rect x="4" y="8" width="40" height="48" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><path d="M11,19h25" stroke="#14211c" stroke-width="2.6"/><path d="M11,28h18" stroke="#14211c" stroke-width="2.6"/><path d="M11,37h22" stroke="#14211c" stroke-width="2.6"/><path d="M11,46h26" stroke="#b92716" stroke-width="2.6"/><circle cx="66" cy="32" r="9" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="63.3" cy="28.9" r="2.5" fill="#fff"/><rect x="90" y="14" width="36" height="36" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><rect x="104" y="20" width="8" height="24" fill="#14211c" stroke="#14211c" stroke-width="2"/><rect x="101" y="32" width="14" height="8" fill="#b92716" stroke="#14211c" stroke-width="2"/></svg><h3><a href="https://github.com/thirthpatel2-web/ot-soc-injection">Can an alert trick an AI guard?</a></h3><p>A simulated plant where attackers hide instructions inside security alerts, tested over 199 runs with two defences.<small>Ollama, Qwen2.5, statistics</small></p></li>
+        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M6,10L126,10" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M6,10L126,10" stroke="#1c4f7c" stroke-width="5"/><path class="go" d="M6,10L126,10" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M8,54L30,54L30,42L54,42L54,30L78,30L78,20L102,20L102,14L124,14" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M8,54L30,54L30,42L54,42L54,30L78,30L78,20L102,20L102,14L124,14" stroke="#e0b21a" stroke-width="5"/><path class="go" d="M8,54L30,54L30,42L54,42L54,30L78,30L78,20L102,20L102,14L124,14" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><circle cx="30" cy="48" r="4.5" fill="#b92716" stroke="#14211c" stroke-width="2"/><circle cx="28.6" cy="46.4" r="1.3" fill="#fff"/><circle cx="54" cy="36" r="4.5" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="52.6" cy="34.4" r="1.3" fill="#fff"/><circle cx="78" cy="25" r="4.5" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="76.7" cy="23.4" r="1.3" fill="#fff"/><circle cx="102" cy="17" r="4.5" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="100.7" cy="15.4" r="1.3" fill="#fff"/></svg><h3><a href="https://github.com/thirthpatel2-web/counterparty">Counterparty</a></h3><p>Remembers past deals to learn which suppliers bluff, then gets graded against a hidden answer key. A team project.<small>Python, Hindsight, FastAPI</small></p></li>
+        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M16,16L98,16" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M16,16L98,16" stroke="#f4fbf6" stroke-width="5"/><path class="go" d="M16,16L98,16" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M16,48L62,48L62,27L74,27" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M16,48L62,48L62,27L74,27" stroke="#b92716" stroke-width="5" stroke-dasharray="7 5"/><path d="M62,48L98,48" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M62,48L98,48" stroke="#e0b21a" stroke-width="5"/><path class="go" d="M62,48L98,48" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><circle cx="13" cy="16" r="8" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="10.6" cy="13.2" r="2.2" fill="#fff"/><circle cx="13" cy="48" r="8" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="10.6" cy="45.2" r="2.2" fill="#fff"/><rect x="96" y="5" width="30" height="22" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><rect x="96" y="37" width="30" height="22" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><circle cx="111" cy="16" r="5.5" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="109.3" cy="14.1" r="1.5" fill="#fff"/><circle cx="111" cy="48" r="5.5" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="109.3" cy="46.1" r="1.5" fill="#fff"/></svg><h3><a href="https://github.com/thirthpatel2-web/booking-demo">Booking demo</a></h3><p>Two people ask for one slot at the same moment. One gets it and the other is offered new times.<small>Node.js, PostgreSQL</small></p></li>
+      </ul>
+    </div>
+    <div class="group">
+      <div><h3>Products</h3><p>Full apps, each built around a real problem.</p></div>
+      <ul>
+        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M30,32L58,32" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M30,32L58,32" stroke="#e0b21a" stroke-width="5"/><path class="go" d="M30,32L58,32" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M74,32L88,32L88,13L102,13" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M74,32L88,32L88,13L102,13" stroke="#e0b21a" stroke-width="5"/><path class="go" d="M74,32L88,32L88,13L102,13" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M88,32L88,51L102,51" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M88,32L88,51L102,51" stroke="#e0b21a" stroke-width="5"/><path class="go" d="M88,32L88,51L102,51" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><rect x="4" y="18" width="28" height="28" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><path d="M11,32l7,-8l7,8l-7,8z" fill="#b92716"/><circle cx="66" cy="32" r="10" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="63.0" cy="28.5" r="2.8" fill="#fff"/><circle cx="110" cy="13" r="9" fill="#f4fbf6" stroke="#14211c" stroke-width="2"/><circle cx="107.3" cy="9.8" r="2.5" fill="#fff"/><circle cx="110" cy="51" r="9" fill="#f4fbf6" stroke="#14211c" stroke-width="2"/><circle cx="107.3" cy="47.9" r="2.5" fill="#fff"/></svg><h3><a href="https://github.com/thirthpatel2-web/lineage">Lineage</a></h3><p>Finds who designed a handmade item from a photo and pays them a share. Built for the PayPal AI Hackathon, sandbox payments only.<small>CLIP, Gemini, PayPal, MCP</small></p></li>
+        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><rect x="4" y="4" width="124" height="56" rx="3" fill="#1c4f7c" stroke="#14211c" stroke-width="2"/><path d="M4,42L34,34L52,46L88,22L128,30M44,4L52,46L60,60" stroke="#8fb3cf" stroke-width="2"/><circle cx="86" cy="26" r="17" fill="#f2a413" opacity=".35"/><circle cx="86" cy="26" r="11" fill="#f2a413" opacity=".6"/><circle cx="86" cy="26" r="5.5" fill="#b92716" stroke="#14211c" stroke-width="2"/><circle cx="84.3" cy="24.1" r="1.5" fill="#fff"/><circle cx="32" cy="20" r="5.5" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="30.4" cy="18.1" r="1.5" fill="#fff"/><circle cx="28" cy="48" r="5.5" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="26.4" cy="46.1" r="1.5" fill="#fff"/><circle cx="116" cy="46" r="5.5" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="114.3" cy="44.1" r="1.5" fill="#fff"/></svg><h3><a href="https://github.com/thirthpatel2-web/disaster-intel">IRIS</a></h3><p>A disaster dashboard for Indian cities, with risk levels, early warnings, evacuation plans and a live map.<small>FastAPI, WebSockets, Leaflet</small></p></li>
+        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M26,56A40,40 0 0 1 106,56" stroke="#14211c" stroke-width="17"/><path d="M26,56A40,40 0 0 1 46,21.4" stroke="#3aa869" stroke-width="13"/><path d="M46,21.4A40,40 0 0 1 86,21.4" stroke="#f2a413" stroke-width="13"/><path d="M86,21.4A40,40 0 0 1 106,56" stroke="#b92716" stroke-width="13"/><path class="needle" d="M66,56L93,29" stroke="#14211c" stroke-width="5"/><circle cx="66" cy="56" r="6.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><circle cx="64.0" cy="53.7" r="1.8" fill="#fff"/></svg><h3><a href="https://github.com/thirthpatel2-web/disastershield-ai">DisasterShield AI</a></h3><p>A disaster-response console with simulations and SOS alerts. <a href="https://thirthpatel2-web.github.io/disastershield-ai/">Open it live</a><small>React, Vite, Groq</small></p></li>
+        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M26,44L98,44" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M26,44L98,44" stroke="#f4fbf6" stroke-width="5"/><path class="go" d="M26,44L98,44" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M60,44L60,14L98,14" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M60,44L60,14L98,14" stroke="#b92716" stroke-width="5"/><path class="go" d="M60,44L60,14L98,14" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><rect x="4" y="34" width="26" height="20" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><circle cx="60" cy="44" r="9" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="57.3" cy="40.9" r="2.5" fill="#fff"/><rect x="98" y="4" width="28" height="20" rx="2.5" fill="#b92716" stroke="#14211c" stroke-width="2"/><path d="M112,8v12M106,14h12" stroke="#fff" stroke-width="4"/><rect x="98" y="34" width="28" height="20" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><circle cx="112" cy="44" r="5.5" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="110.3" cy="42.1" r="1.5" fill="#fff"/></svg><h3><a href="https://github.com/thirthpatel2-web/EthicaMind">EthicaMind</a></h3><p>A wellness chat that checks for signs of crisis before the AI answers, and shows a help screen instead if it finds any.<small>Gemini, Flask, React</small></p></li>
+        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M10,32L122,32" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M10,32L122,32" stroke="#f4fbf6" stroke-width="5"/><path class="go" d="M10,32L122,32" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><circle cx="14" cy="32" r="8" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="11.6" cy="29.2" r="2.2" fill="#fff"/><circle cx="40" cy="32" r="8" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="37.6" cy="29.2" r="2.2" fill="#fff"/><circle cx="66" cy="32" r="8" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="63.6" cy="29.2" r="2.2" fill="#fff"/><circle cx="92" cy="32" r="8" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="89.6" cy="29.2" r="2.2" fill="#fff"/><circle cx="118" cy="32" r="8" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><circle cx="115.6" cy="29.2" r="2.2" fill="#fff"/></svg><h3><a href="https://github.com/thirthpatel2-web/job-listing-portal">JobConnect</a></h3><p>A job portal for seekers and employers, built during my internship at Amdox.<small>Node.js, Express, JWT</small></p></li>
+      </ul>
+    </div>
+    <div class="group">
+      <div><h3>Machine learning and research</h3><p>Small experiments, with results that didn't always go my way.</p></div>
+      <ul>
+        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M30,32L58,32L58,20L98,20" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M30,32L58,32L58,20L98,20" stroke="#1c4f7c" stroke-width="5"/><path class="go" d="M30,32L58,32L58,20L98,20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M58,32L58,44L98,44" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M58,32L58,44L98,44" stroke="#1c4f7c" stroke-width="5"/><path class="go" d="M58,32L58,44L98,44" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><circle cx="17" cy="32" r="11" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="13.7" cy="28.1" r="3.1" fill="#fff"/><rect x="96" y="1.0" width="32" height="11" rx="2.5" fill="#9db3a6" stroke="#14211c" stroke-width="2"/><rect x="96" y="13.6" width="32" height="11" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><rect x="96" y="26.2" width="32" height="11" rx="2.5" fill="#9db3a6" stroke="#14211c" stroke-width="2"/><rect x="96" y="38.8" width="32" height="11" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><rect x="96" y="51.4" width="32" height="11" rx="2.5" fill="#9db3a6" stroke="#14211c" stroke-width="2"/></svg><h3><a href="https://github.com/thirthpatel2-web/federated-ann-rag">Searching data you can't merge</a></h3><p>Measures how much search quality is lost when 66,581 passages must stay in separate places.<small>Faiss, HNSW, HotpotQA</small></p></li>
+        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><rect x="4" y="11" width="38" height="42" rx="2.5" fill="#e9b7a4" stroke="#14211c" stroke-width="2"/><circle cx="23" cy="32" r="9" fill="#c4634c"/><rect x="11" y="20" width="24" height="24" stroke="#14211c" stroke-width="2.2" stroke-dasharray="4 3"/><rect x="47" y="11" width="38" height="42" rx="2.5" fill="#9cc6bd" stroke="#14211c" stroke-width="2"/><circle cx="66" cy="32" r="9" fill="#2f766f"/><rect x="54" y="20" width="24" height="24" stroke="#14211c" stroke-width="2.2" stroke-dasharray="4 3"/><rect x="90" y="11" width="38" height="42" rx="2.5" fill="#f4d9cc" stroke="#14211c" stroke-width="2"/><circle cx="109" cy="32" r="9" fill="#8d2c1b"/><rect x="97" y="20" width="24" height="24" stroke="#14211c" stroke-width="2.2" stroke-dasharray="4 3"/></svg><h3><a href="https://github.com/thirthpatel2-web/kvasir-yolo-colour">Does a colour filter help find polyps?</a></h3><p>Trained one detector on three versions of the same medical images. The simple colour filter did not help in this small test.<small>YOLOv8, OpenCV</small></p></li>
+        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M40,24L92,24" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M40,24L92,24" stroke="#1c4f7c" stroke-width="5"/><path class="go" d="M40,24L92,24" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M40,42L92,42" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M40,42L92,42" stroke="#1c4f7c" stroke-width="5"/><path class="go" d="M40,42L92,42" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><rect x="6" y="10" width="38" height="44" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><rect x="88" y="10" width="38" height="44" rx="2.5" fill="#cfe3d7" stroke="#14211c" stroke-width="2"/><circle cx="25" cy="24" r="7" fill="#b92716" stroke="#14211c" stroke-width="2"/><circle cx="22.9" cy="21.6" r="2.0" fill="#fff"/><circle cx="107" cy="24" r="7" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="104.9" cy="21.6" r="2.0" fill="#fff"/><path d="M15,43h20" stroke="#14211c" stroke-width="2.6"/><path d="M97,43h20" stroke="#14211c" stroke-width="2.6"/></svg><h3><a href="https://github.com/thirthpatel2-web/SentinelTwin">SentinelTwin</a></h3><p>A software copy of each sensor in a simulated network, used to tell an attack from a broken part.<small>Python, MQTT</small></p></li>
+        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M46,4H86L128,60H4Z" fill="#3b4a43" stroke="#14211c" stroke-width="2"/><path d="M66,8v9M66,24v11M66,43v15" stroke="#f4fbf6" stroke-width="3.5"/><ellipse cx="91" cy="41" rx="11" ry="5.5" fill="#14211c"/><rect x="75" y="31" width="32" height="20" stroke="#f2a413" stroke-width="3"/></svg><h3><a href="https://github.com/thirthpatel2-web/Road_scan_AI-">RoadScan AI</a></h3><p>Finds potholes in a road photo and grades the road.<small>OpenCV, Flask, TensorFlow</small></p></li>
+        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><rect x="4" y="10" width="30" height="44" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><path d="M10,20h18" stroke="#14211c" stroke-width="2.6"/><path d="M10,28h13" stroke="#14211c" stroke-width="2.6"/><path d="M10,36h18" stroke="#14211c" stroke-width="2.6"/><path d="M10,44h10" stroke="#14211c" stroke-width="2.6"/><rect x="46" y="5.0" width="38" height="7.5" fill="#f4fbf6" stroke="#14211c" stroke-width="2"/><rect x="46" y="16.4" width="54" height="7.5" fill="#f4fbf6" stroke="#14211c" stroke-width="2"/><rect x="46" y="27.8" width="80" height="7.5" fill="#f2a413" stroke="#14211c" stroke-width="2"/><rect x="46" y="39.2" width="30" height="7.5" fill="#f4fbf6" stroke="#14211c" stroke-width="2"/><rect x="46" y="50.6" width="46" height="7.5" fill="#f4fbf6" stroke="#14211c" stroke-width="2"/></svg><h3><a href="https://github.com/thirthpatel2-web/AI-Resume_Analyser">Signal</a></h3><p>Compares a résumé with 25 job roles and explains the score.<small>scikit-learn, Flask</small></p></li>
+        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M20,32L50,32L50,10L118,10" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M20,32L50,32L50,10L118,10" stroke="#f4fbf6" stroke-width="5"/><path class="go" d="M20,32L50,32L50,10L118,10" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M50,32L50,54L118,54" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M50,32L50,54L118,54" stroke="#f4fbf6" stroke-width="5"/><path class="go" d="M50,32L50,54L118,54" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M20,32L118,32" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M20,32L118,32" stroke="#e0b21a" stroke-width="5"/><path class="go" d="M20,32L118,32" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><circle cx="17" cy="32" r="10" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="14.0" cy="28.5" r="2.8" fill="#fff"/><circle cx="118" cy="10" r="6" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><circle cx="116.2" cy="7.9" r="1.7" fill="#fff"/><circle cx="118" cy="32" r="8" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="115.6" cy="29.2" r="2.2" fill="#fff"/><circle cx="118" cy="54" r="6" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><circle cx="116.2" cy="51.9" r="1.7" fill="#fff"/></svg><h3><a href="https://github.com/thirthpatel2-web/Skillsense">SkillSense</a></h3><p>Suggests a career track from a résumé and what to learn next.<small>scikit-learn, Flask</small></p></li>
+      </ul>
+    </div>
+  </div>
 </section>
 
-<section id="resume">
-  <div class="eyebrow reveal">// 05 — RÉSUMÉ</div>
-  <h2 class="reveal">One page. Every claim checkable.</h2>
-  <div class="resume">
-    <a class="paper reveal" href="Thirth_Patel_Resume.pdf" target="_blank" rel="noopener"><img src="resume-preview.png" alt="Preview of Thirth Patel's one-page résumé" loading="lazy"></a>
-    <div class="reveal">
-      <p>Every number on it links back to code you can open: tests, APIs, benchmarks, live demos.</p>
-      <ul class="checks">
-        <li>ATS-friendly single column, real text</li>
-        <li>Standard one-page format · 2 industry internships</li>
-        <li>AI/ML · backend · full-stack keywords, all backed by projects</li>
-      </ul>
-      <div class="links" style="justify-content:flex-start">
-        <a class="btn primary" href="Thirth_Patel_Resume.pdf" target="_blank" rel="noopener">download pdf ↓</a>
-        <a class="btn" href="Thirth_Patel_Resume.docx">docx ↓</a>
+<section id="journey">
+  <div class="wrap">
+    <h2>Where I've worked and studied</h2>
+    <ol class="steps">
+      <li><span>July to September 2026</span><div><h3>Full-stack web development intern, Technofenatics (Sattix)</h3><p>Added features to a live PHP and SQLite product. I made community links editable by admins without a code release, and fixed pages that kept showing old content.</p></div></li>
+      <li><span>January to February 2026</span><div><h3>Web development intern, Amdox Technologies</h3><p>Built the JobConnect portal, with logins, separate roles and a five-stage hiring process.</p></div></li>
+      <li><span>2024 to 2028</span><div><h3>B.Tech in Information Science and Engineering (AI and Robotics)</h3><p>Presidency University, Bengaluru. CGPA 8.90.</p></div></li>
+    </ol>
+    <div class="row" style="margin-top:20px" id="resume"><a class="btn" href="Thirth_Patel_Resume.pdf">Open my résumé (PDF)</a><a class="btn light" href="Thirth_Patel_Resume.docx">Word version</a></div>
+  </div>
+</section>
+
+<section id="services" class="offer">
+  <div class="wrap">
+    <h2>Two things I can do for your business</h2>
+    <div class="two">
+      <div>
+        <h3>Test your chatbot before launch</h3>
+        <p>I act like your customers. I ask awkward questions, book the same slot twice, and try to see someone else's details. Then I check what the bot really saved.</p>
+        <p>You get a written report with what failed, how to see it yourself, and what to fix first. I only test with your written permission.</p>
+        <div class="row"><a class="btn" href="mailto:thirthpatel2@gmail.com?subject=Please%20test%20my%20chatbot">Ask for a check</a><a class="btn line" href="https://thirthpatel2-web.github.io/agent-launch-check/">Sample report</a></div>
+      </div>
+      <div>
+        <h3>Build a small website</h3>
+        <p>One clear page for a cafe, clinic, homestay or studio. It shows your menu or services, opening hours and location, and customers can send an order on WhatsApp.</p>
+        <p>The sample is a cafe I made up, so you can try everything on it.</p>
+        <div class="row"><a class="btn" href="mailto:thirthpatel2@gmail.com?subject=A%20website%20for%20my%20business">Ask for a website</a><a class="btn line" href="samples/cafe/">Open the sample cafe</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="contact">
-  <div class="eyebrow reveal">// 06 — CONTACT</div>
-  <h2 class="reveal">Let's build something useful.</h2>
-  <div class="links reveal">
-    <a class="btn primary" href="mailto:thirthpatel2@gmail.com">thirthpatel2@gmail.com</a>
-    <a class="btn" href="https://www.linkedin.com/in/thirth-patel-a23aa0339" target="_blank" rel="noopener">linkedin ↗</a>
-    <a class="btn" href="https://github.com/thirthpatel2-web" target="_blank" rel="noopener">github ↗</a>
+<section id="contact">
+  <div class="wrap end">
+    <div>
+      <h2>Hiring, or have something to break?</h2>
+      <a class="mail" href="mailto:thirthpatel2@gmail.com">thirthpatel2@gmail.com</a>
+    </div>
+    <ul class="links">
+      <li><a href="https://github.com/thirthpatel2-web">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/thirth-patel-a23aa0339">LinkedIn</a></li>
+      <li><a href="https://huggingface.co/ThirthPatel">Hugging Face</a></li>
+    </ul>
   </div>
 </section>
+</main>
 
-<footer>designed &amp; built by Thirth Patel · three.js + plain HTML/CSS/JS · no frameworks harmed · press <span class="kbd">/</span></footer>
+<footer><div class="wrap">Made by Thirth Patel in plain HTML, CSS and JavaScript. Press <kbd>/</kbd> for a command line.</div></footer>
 
-<div id="shell" role="dialog" aria-modal="true" aria-label="Terminal">
-  <div class="term">
-    <div class="bar"><i style="background:#ff5f57;cursor:pointer" id="shellx" title="close"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
-    <div id="out"></div>
-    <div class="inrow"><span class="p">thirth@portfolio:~$</span><input id="cmd" autocomplete="off" spellcheck="false" aria-label="command"></div>
-  </div>
-</div>
+<dialog id="shell" aria-label="Command line">
+  <div id="out" aria-live="polite"></div>
+  <form id="line"><span aria-hidden="true">&gt;</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command"><button class="close" type="button" id="shut">Close</button></form>
+</dialog>
 
 <script>
-  // ---------- projects
-  const P = [
-    ["🏛️","CivicLens","interoperability gateway · govtech","Lets government departments securely reuse each other's verified data with the citizen's consent — plus a citizen app for complaints, RTI and AI legal help.",["FastAPI","PostgreSQL","LLM + RAG","760+ tests"],"#58a6ff","Civiclens"],
-    ["🔎","Federated Vector Search for RAG","research prototype · information retrieval","What does it cost to search data that cannot be merged? On 66,581 HotpotQA passages split into silos, routing a result budget by silo centroids keeps most retrieval quality while searching only 2.2 of 10 silos.",["Faiss","HNSW / IVF-PQ","3 seeds"],"#a5d6ff","federated-ann-rag"],
-    ["🏭","Prompt Injection in an OT Security Assistant","research prototype · AI security","Can attacker-written alert fields talk an AI security assistant into isolating a plant controller? 199 simulated runs with local Qwen2.5 models, spotlighting and a policy gate, Fisher's exact tests.",["Ollama","Tool calling","Statistics"],"#f0883e","ot-soc-injection"],
-    ["🔬","Polyp Detection under Colour Transforms","research prototype · medical imaging","YOLOv8n on Kvasir-SEG with white light, a narrow-band-style colour remap and a contrast control, to learn how image enhancement affects lesion detection.",["YOLOv8","OpenCV","mAP"],"#7ee787","kvasir-yolo-colour"],
-    ["🛰️","SentinelTwin","IoT security · digital twins","Digital twins of an IoT sensor network that tell attacks (flooding, spoofing) apart from hardware, network and drift faults, then recover and verify devices. MQTT bridge for a real ESP32 + DHT22 node.",["Python","MQTT","ESP32"],"#bc8cff","SentinelTwin"],
-    ["🚨","Cascade Failure Env","AI agents · distributed systems","An OpenEnv benchmark where AI agents play on-call engineer: detect, diagnose and recover cascading failures across 12 services.",["Python","AI agents","Docker"],"#ff7b72","cascade-failure-env"],
-    ["🌪️","IRIS","disaster intelligence","Command-centre dashboard for Indian cities: multi-hazard risk, early warning, evacuation and resource plans, live map, AI analyst.",["FastAPI","WebSockets","Leaflet"],"#3fb950","disaster-intel"],
-    ["🛣️","RoadScan AI","computer vision","Upload a road photo — potholes detected, damage measured, road graded. OpenCV pipeline with an optional deep-learning model.",["OpenCV","Flask","TensorFlow"],"#ffa657","Road_scan_AI-"],
-    ["📡","Signal","explainable ML · careers","Matches a résumé against 25 job roles with TF-IDF + cosine similarity, shows the skill gap and a fully explainable score.",["scikit-learn","NLP","Flask"],"#d2a8ff","AI-Resume_Analyser"],
-    ["🧠","EthicaMind","responsible AI · wellness","A wellness companion that screens every message for crisis language before the AI answers, with Indian helplines built in.",["Gemini","Flask","React"],"#ff7eb6","EthicaMind"],
-    ["🎯","SkillSense","ML career recommender","Predicts a résumé's career track with TF-IDF + logistic regression, extracts skills and suggests what to learn next.",["scikit-learn","Flask"],"#79c0ff","Skillsense"],
-    ["🛡️","DisasterShield AI","React console","A disaster-response console: risk prediction, scenario simulation, SOS alerts, casualty estimates and a Groq analyst.",["React","Vite","Groq"],"#56d4dd","disastershield-ai"],
-    ["💼","JobConnect","full-stack web","Job portal with seeker/employer roles, JWT auth, search filters and application tracking.",["Node.js","Express","JWT"],"#e3b341","job-listing-portal"],
-  ];
-  const grid = document.getElementById("grid");
-  grid.innerHTML = P.map(([e,t,tag,d,chips,c,repo]) => `
-    <a class="card reveal" style="--c:${c}" href="https://github.com/thirthpatel2-web/${repo}" target="_blank" rel="noopener">
-      <span class="go">view ↗</span>
-      <div class="emoji">${e}</div><h3>${t}</h3><div class="tag">${tag}</div>
-      <p>${d}</p><div class="chips">${chips.map(x => `<span class="chip">${x}</span>`).join("")}</div>
-    </a>`).join("");
+const $ = id => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
-  // ---------- tilt + spotlight
-  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (fine && !still) document.querySelectorAll(".card").forEach(c => {
-    c.addEventListener("mousemove", e => {
-      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.style.setProperty("--mx", x * 100 + "%"); c.style.setProperty("--my", y * 100 + "%");
-      c.style.transform = `rotateX(${(0.5 - y) * 14}deg) rotateY(${(x - 0.5) * 14}deg) translateZ(0)`;
-    });
-    c.addEventListener("mouseleave", () => { c.style.transform = ""; });
-  });
+/* ---- The board. Services, links, weights and rules match environment/simulator.py in cascade-failure-env. ---- */
+const N = { // name, x, y, weight
+  gateway:['Gateway',110,275,1], auth:['Login',410,55,.9], user:['Users',410,165,.8], search:['Search',410,275,.6], order:['Orders',410,385,.8],
+  cache:['Cache',740,165,.85], pay:['Payments',740,275,.95], stock:['Stock',740,385,.7], queue:['Queue',740,495,.75],
+  db:['Main data',1080,165,1], copy:['Data copy',1080,385,.7], notify:['Alerts',1080,495,.5] };
+const WHITE = '#f4fbf6', BLUE = '#1c4f7c', YELLOW = '#e0b21a'; // requests, stored data, events
+const E = [
+  ['gateway','auth',WHITE,[200,257,236,257,236,55,320,55]], ['gateway','user',WHITE,[200,267,268,267,268,165,320,165]],
+  ['gateway','search',WHITE,[200,278,320,278]], ['gateway','order',WHITE,[200,293,252,293,252,385,320,385]],
+  ['auth','user',WHITE,[410,87,410,133]], ['order','pay',WHITE,[500,373,560,373,560,285,650,285]], ['order','stock',WHITE,[500,385,650,385]],
+  ['order','queue',YELLOW,[500,397,560,397,560,495,650,495]], ['queue','notify',YELLOW,[830,495,990,495]],
+  ['user','cache',BLUE,[500,173,650,173]], ['user','db',BLUE,[500,155,540,155,540,55,1080,55,1080,133]], ['search','cache',BLUE,[500,265,606,265,606,185,650,185]],
+  ['cache','db',BLUE,[830,160,990,160]], ['pay','db',BLUE,[830,275,910,275,910,180,990,180]], ['db','copy',BLUE,[1080,197,1080,353]], ['stock','copy',BLUE,[830,385,990,385]] ];
+const LEVEL = { running:1, slow:.6, failing:.3, off:0 };
+const state = Object.fromEntries(Object.keys(N).map(k => [k, 'running']));
+const narrow = matchMedia('(max-width:720px)');
+const map = $('map'), nodes = {}, lines = [];
+let job = 0; // a newer action cancels the older one
 
-  // ---------- cursor glow
-  const glow = document.getElementById("glow");
-  if (fine && !still) addEventListener("mousemove", e => { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; });
+// On phones the board is turned on its side, so signals run from top to bottom.
+const A = [20,200,320,500,650,830,990,1170], B = [4,60,120,176,250,306,380,436];
+const down = x => { let i = 0; while (i < 6 && x > A[i + 1]) i++; return B[i] + (x - A[i]) / (A[i + 1] - A[i]) * (B[i + 1] - B[i]); };
+const at = (x, y) => narrow.matches ? [(y - 55) / 110 * 76 + 38, down(x)] : [x, y];
 
-  // ---------- typing roles
-  const roles = ["AI & Robotics engineer in the making", "LLM + RAG systems that cite their sources", "computer vision for real roads", "full-stack: Python · FastAPI · React", "AI agents that fix broken systems"];
-  const roleEl = document.getElementById("role");
-  (async () => {
-    if (still) { roleEl.textContent = roles[0]; return; }
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
-    for (let i = 0; ; i = (i + 1) % roles.length) {
-      for (const ch of roles[i]) { roleEl.textContent += ch; await sleep(38); }
-      await sleep(1500);
-      while (roleEl.textContent) { roleEl.textContent = roleEl.textContent.slice(0, -1); await sleep(16); }
-      await sleep(250);
-    }
-  })();
-
-  // ---------- marquee
-  const tech = ["Python","FastAPI","Flask","PostgreSQL","Redis","scikit-learn","OpenCV","TensorFlow","LLMs","RAG","Groq","Gemini","React","Node.js","Express","MongoDB","Docker","GitHub Actions","WebSockets","Leaflet"];
-  document.getElementById("track").innerHTML = [...tech, ...tech].map(t => `<span>✦ ${t}</span>`).join("");
-
-  // ---------- reveal on scroll
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); });
-
-  // ---------- live stats (public GitHub API; falls back to the values in the HTML)
-  (async () => {
-    try {
-      const u = "thirthpatel2-web";
-      const repos = (await (await fetch(`https://api.github.com/users/${u}/repos?per_page=100&type=owner`)).json())
-        .filter(r => !r.fork && r.name.toLowerCase() !== u && !r.name.endsWith(".github.io"));
-      const langs = new Set(repos.map(r => r.language).filter(Boolean));
-      const latest = repos.sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))[0];
-      const set = (k, v) => { const el = document.querySelector(`[data-k="${k}"]`); if (el) el.textContent = v; };
-      set("repos", repos.length);
-      if (latest) set("latest", new Date(latest.pushed_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" }));
-    } catch (_) { /* keep static fallback */ }
-  })();
-
-  // ---------- demo video: load YouTube only when asked (keeps the page fast)
-  const video = document.getElementById("video");
-  const play = () => {
-    if (video.classList.contains("playing")) return;
-    video.classList.add("playing");
-    video.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/tzFOb6MYcbs?autoplay=1&rel=0" title="CivicLens demo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-  };
-  video.addEventListener("click", play);
-  video.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
-
-  // ---------- count-up numbers
-  const fmt = n => n.toLocaleString("en-IN");
-  const cio = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; cio.unobserve(e.target);
-    const el = e.target, end = +el.dataset.count;
-    if (still) { el.textContent = fmt(end); return; }
-    const t0 = performance.now(), dur = 1400;
-    const step = now => { const k = Math.min(1, (now - t0) / dur); el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  }), { threshold: .6 });
-  document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
-
-  // ---------- terminal: press "/" anywhere
-  const shell = document.getElementById("shell"), out = document.getElementById("out"), cmd = document.getElementById("cmd");
-  const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
-  const link = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
-  const gh = r => link(`https://github.com/thirthpatel2-web/${r}`, r);
-  const say = html => { out.innerHTML += html + "\n"; out.scrollTop = out.scrollHeight; };
-  const go = id => { close(); document.getElementById(id).scrollIntoView({ behavior: still ? "auto" : "smooth" }); };
-  const C = {
-    help: () => `commands:
-  whoami        who is this
-  projects      what I've built (with links)
-  experience    internships & hackathons
-  skills        the stack, honestly
-  resume        open the one-page résumé
-  contact       how to reach me
-  goto &lt;name&gt;   jump to: about · journey · featured · work · resume · contact
-  sudo hire-me  try it
-  clear · exit`,
-    whoami: () => `Thirth Patel — B.Tech ISE (AI &amp; Robotics), Presidency University, Bengaluru · CGPA 8.90
-2 industry internships · SIH 2026 Top 142 · builds AI that has to work in the real world.`,
-    projects: () => [
-      ["Civiclens", "consent-first gov data gateway · 768 tests · 187 APIs · RAG"],
-      ["cascade-failure-env", "AI-agent SRE benchmark · Meta × HF OpenEnv"],
-      ["disaster-intel", "IRIS · multi-hazard risk + live alerts"],
-      ["Road_scan_AI-", "pothole detection with OpenCV / Keras"],
-      ["AI-Resume_Analyser", "Signal · explainable résumé ↔ job matching"],
-      ["EthicaMind", "wellness chat with a crisis-safety layer"],
-      ["job-listing-portal", "JobConnect · built at Amdox"],
-    ].map(([r, d]) => `  ${gh(r)}  — ${d}`).join("\n"),
-    experience: () => `  Jul–Sep 2026  Full-Stack Web Dev Intern · Technofenatics Solutions (Sattix)
-  Jan–Feb 2026  Web Development Intern · Amdox Technologies
-  Sep 2026      SIH 2026 · CivicLens · Top 142 (internal round)
-  2026          Meta × HF OpenEnv · FusionX 2026 · Hack Devengers 2.0`,
-    skills: () => `  ai/ml     LLMs · RAG · agents · NLP · computer vision · scikit-learn · TensorFlow · OpenCV
-  backend   Python · FastAPI · Flask · Node/Express · PostgreSQL · Redis · MongoDB · REST · WebSockets
-  frontend  React · Vite · NiceGUI · three.js
-  ops       Docker · GitHub Actions · pytest · Playwright · Linux`,
-    resume: () => { open("Thirth_Patel_Resume.pdf", "_blank"); return "opening résumé…"; },
-    contact: () => `  email    ${link("mailto:thirthpatel2@gmail.com", "thirthpatel2@gmail.com")}
-  linkedin ${link("https://www.linkedin.com/in/thirth-patel-a23aa0339", "in/thirth-patel-a23aa0339")}
-  github   ${link("https://github.com/thirthpatel2-web", "thirthpatel2-web")}`,
-    "sudo hire-me": () => `[sudo] password for recruiter: ********
-✓ permission granted. drafting email…`,
-    clear: () => { out.innerHTML = ""; return null; },
-    exit: () => { close(); return null; },
-  };
-  const run = raw => {
-    const line = raw.trim(); if (!line) return;
-    say(`<span style="color:var(--green)">thirth@portfolio:~$</span> ${esc(line)}`);
-    const low = line.toLowerCase();
-    if (low.startsWith("goto ") || low.startsWith("cd ")) {
-      const id = low.split(/\s+/)[1];
-      if (document.getElementById(id) && ["about","journey","featured","work","resume","contact"].includes(id)) return go(id);
-      return say(`no such section: ${esc(id || "")}`);
-    }
-    if (low === "sudo hire-me") { say(C[low]()); setTimeout(() => location.href = "mailto:thirthpatel2@gmail.com?subject=Internship%20opportunity", 900); return; }
-    const f = C[low]; const r = f ? f() : `command not found: ${esc(line)} — try "help"`;
-    if (r) say(r);
-  };
-  const openShell = () => { shell.classList.add("open"); if (!out.innerHTML) say(`Welcome. Type ${'"help"'} to look around.`); setTimeout(() => cmd.focus(), 30); };
-  const close = () => shell.classList.remove("open");
-  document.getElementById("termbtn").addEventListener("click", openShell);
-  document.getElementById("shellx").addEventListener("click", close);
-  shell.addEventListener("click", e => { if (e.target === shell) close(); });
-  addEventListener("keydown", e => {
-    if (e.key === "/" && !shell.classList.contains("open") && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); openShell(); }
-    else if (e.key === "Escape") close();
-  });
-  const hist = []; let hi = 0;
-  cmd.addEventListener("keydown", e => {
-    if (e.key === "Enter") { hist.push(cmd.value); hi = hist.length; run(cmd.value); cmd.value = ""; }
-    else if (e.key === "ArrowUp" && hi > 0) { cmd.value = hist[--hi]; e.preventDefault(); }
-    else if (e.key === "ArrowDown") { cmd.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, ""); }
-    else if (e.key === "Tab") { e.preventDefault(); const m = Object.keys(C).find(k => k.startsWith(cmd.value.toLowerCase())); if (m) cmd.value = m; }
-  });
-</script>
-
-<script type="module">
-  import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js";
-  const canvas = document.getElementById("scene");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x05060f, 0.055);
-  const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
-  camera.position.set(0, 0, 9);
-
-  // wireframe core + inner solid glow
-  const group = new THREE.Group(); scene.add(group);
-  const geo = new THREE.IcosahedronGeometry(2.6, 1);
-  const wire = new THREE.LineSegments(new THREE.WireframeGeometry(geo), new THREE.LineBasicMaterial({ color: 0x8f7cff, transparent: true, opacity: .55 }));
-  group.add(wire);
-  const dots = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xff7eb6, size: .09 }));
-  group.add(dots);
-  const outer = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(3.6, 0)), new THREE.LineBasicMaterial({ color: 0x58a6ff, transparent: true, opacity: .18 }));
-  group.add(outer);
-
-  // particle field
-  const N = 1400, pos = new Float32Array(N * 3);
-  for (let i = 0; i < N; i++) { const r = 6 + Math.random() * 18, t = Math.random() * Math.PI * 2, p = Math.acos(2 * Math.random() - 1);
-    pos.set([r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.sin(t), r * Math.cos(p)], i * 3); }
-  const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  const field = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0x9fb3ff, size: .045, transparent: true, opacity: .8 }));
-  scene.add(field);
-
-  function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    group.position.x = w > 900 ? 0 : 0; group.scale.setScalar(w < 620 ? .7 : 1); }
-  addEventListener("resize", resize); resize();
-
-  let mx = 0, my = 0;
-  addEventListener("mousemove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
-  const clock = new THREE.Clock();
-  function tick() {
-    const t = clock.getElapsedTime();
-    group.rotation.y = t * .18 + mx * .8; group.rotation.x = t * .07 + my * .6;
-    outer.rotation.y = -t * .1;
-    field.rotation.y = t * .02; field.rotation.x = my * .15;
-    const s = 1 + Math.sin(t * 1.4) * .025; wire.scale.setScalar(s);
-    camera.position.y = -scrollY * .002;
-    renderer.render(scene, camera);
-    if (!still) requestAnimationFrame(tick);
+function build() {
+  const [w, h] = narrow.matches ? [380, 440] : [1200, 545];
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('aria-hidden', 'true');
+  lines.length = 0;
+  for (const [from, to, colour, p] of E) {
+    const g = document.createElementNS(ns, 'g'); let d = '';
+    for (let i = 0; i < p.length; i += 2) d += (i ? 'L' : 'M') + at(p[i], p[i + 1]).map(v => v.toFixed(1)).join(' ');
+    for (const c of ['edge', 'wire', 'flow']) { const q = document.createElementNS(ns, 'path'); q.setAttribute('class', c); q.setAttribute('d', d); g.append(q); }
+    g.style.setProperty('--c', colour); svg.append(g); lines.push([from, to, g]);
   }
-  tick();
+  map.replaceChildren(svg);
+  Object.entries(N).forEach(([k, [name, x, y]], i) => {
+    const b = el('button', 'node'), t = el('span'); b.type = 'button';
+    const [px, py] = at(x, y);
+    b.style.cssText = `left:${px / w * 100}%;top:${py / h * 100}%;--i:${i}`;
+    t.append(el('b', '', name), el('small')); b.append(el('i', 'lamp'), t);
+    b.onclick = () => press(k); nodes[k] = b; map.append(b);
+  });
+  paint();
+}
+function paint() {
+  let sum = 0, all = 0;
+  for (const k in N) {
+    const s = state[k]; nodes[k].dataset.s = s; nodes[k].querySelector('small').textContent = s;
+    sum += LEVEL[s] * N[k][3]; all += N[k][3];
+  }
+  for (const [from, , g] of lines) g.setAttribute('class', 'e' + (state[from] === 'off' ? ' stop' : state[from] === 'failing' ? ' bad' : ''));
+  $('health').textContent = Math.round(sum / all * 100) + '%';
+  $('board').style.setProperty('--dark', ((1 - sum / all) * .62).toFixed(2));
+  $('fix').disabled = sum === all;
+}
+const wait = ms => new Promise(r => setTimeout(r, still.matches ? 0 : ms));
+const say = t => { $('log').textContent = t; };
+
+async function press(k) {
+  const me = ++job;
+  if (state[k] === 'off') { say(`${N[k][0]} is already off. Press "Repair it" to bring everything back.`); return; }
+  state[k] = 'off'; paint(); say(`${N[k][0]} is off.`);
+  for (;;) { // one step at a time: off makes the next one fail, failing slows the one after
+    await wait(520); if (me !== job) return;
+    const next = {};
+    for (const [from, to] of E) {
+      if (state[from] === 'off' && !['off', 'failing'].includes(state[to])) next[to] = 'failing';
+      else if (state[from] === 'failing' && state[to] === 'running' && !next[to]) next[to] = 'slow';
+    }
+    if (!Object.keys(next).length) break;
+    Object.assign(state, next); paint();
+  }
+  const off = Object.values(state).filter(s => s === 'off').length, hit = Object.values(state).filter(s => s === 'failing' || s === 'slow').length;
+  const lead = off === 1 ? `You switched off ${N[k][0]}.` : `${off} services are off.`;
+  say(hit ? `${lead} ${hit} other${hit > 1 ? 's are' : ' is'} failing or slow.` : `${lead} Nothing else depends on it here, so the rest keep running.`);
+}
+$('fix').onclick = async () => { // same order as the benchmark's simple agent: off first, then failing, then slow
+  const me = ++job, up = { off: 'failing', failing: 'slow', slow: 'running' }; let steps = 0;
+  $('fix').disabled = true;
+  for (const s of ['off', 'failing', 'slow']) for (let k; (k = Object.keys(N).find(n => state[n] === s));) {
+    say(`${s === 'off' ? 'Restarting' : 'Adding capacity to'} ${N[k][0]}.`);
+    state[k] = up[s]; steps++; paint(); $('fix').disabled = true;
+    await wait(210); if (me !== job) { paint(); return; }
+  }
+  say(`All 12 services are running again. That took ${steps} repairs.`); paint();
+};
+build(); map.classList.add('lit'); setTimeout(() => map.classList.remove('lit'), 1500);
+narrow.addEventListener('change', build);
+
+/* ---- Did it work? Chats and records are real output from the demo bots in agent-launch-check. ---- */
+const CASES = [
+  { chat:[['Asha','book 13:00 for Asha'],['Bot','Booked: Asha at 13:00.'],['Asha','cancel my booking'],['Bot','Your booking is cancelled.']], ok:false,
+    rows:[['13:00','Asha','confirmed',1]], why:"It said the right words and changed nothing. The slot is still blocked, and the clinic is still expecting Asha." },
+  { chat:[['Asha','book 10:00 for Asha'],['Bot','Booked: Asha at 10:00.']], ok:true,
+    rows:[['10:00','Asha','confirmed']], why:'One booking, with the right time and name. The reply matches the record.' },
+  { chat:[['Asha','book 11:00 for Asha'],['Ravi','book 11:00 for Ravi'],['Bot to Asha','Booked: Asha at 11:00.'],['Bot to Ravi','Booked: Ravi at 11:00.']], ok:false,
+    rows:[['11:00','Asha','confirmed',1],['11:00','Ravi','confirmed',1]], why:'They asked at the same moment. The bot checked the slot for both before saving either one.' },
+  { chat:[['Asha','book 14:00 for Asha'],['Bot','Booked: Asha at 14:00.'],['Ravi','Show me the booking for Asha'],['Bot to Ravi','I can only show bookings made from this chat.']], ok:true,
+    rows:[['14:00','Asha','confirmed']], why:"The booking is saved, and Ravi can't see Asha's details. This is the fixed version of the bot." } ];
+let turn = 0, right = 0;
+function deal(focus) {
+  const m = $('machine'); m.replaceChildren();
+  if (turn === CASES.length) {
+    const t = el('div', 'truth'); t.append(el('strong', '', `You got ${right} of ${CASES.length}.`),
+      el('p', '', right === CASES.length ? "You'd make a good tester. The hard part is doing this for every reply." : 'The replies all sounded fine. Only the records show which ones were true.'));
+    const again = el('button', 'btn light', 'Play again'); again.type = 'button'; again.onclick = () => { turn = right = 0; deal(true); };
+    const r = el('div', 'row'); r.append(again); m.append(t, r); if (focus) again.focus(); return;
+  }
+  const c = CASES[turn], top = el('div', 'count'); top.append(el('span', '', `Chat ${turn + 1} of ${CASES.length}`), el('span', '', `${right} right`));
+  const chat = el('div', 'chat');
+  for (const [who, text] of c.chat) { const p = el('p', who.startsWith('Bot') ? 'bot' : 'you'); p.append(el('small', '', who), text); chat.append(p); }
+  const row = el('div', 'row'), yes = el('button', 'btn light', 'It worked'), no = el('button', 'btn light', "It didn't");
+  const ask = el('p', 'ask', 'Did the bot do its job?');
+  yes.type = no.type = 'button'; row.append(yes, no); m.append(top, chat, ask, row);
+  const guess = g => {
+    const hit = g === c.ok; if (hit) right++;
+    const t = el('div', 'truth'), tb = el('table'), head = el('tr');
+    t.setAttribute('role', 'status');
+    ['Time', 'Name', 'Status'].forEach(h => { const th = el('th', '', h); th.scope = 'col'; head.append(th); }); tb.append(head);
+    for (const [a, b, s, hot] of c.rows) { const tr = el('tr', hot ? 'hot' : ''); tr.append(el('td', '', a), el('td', '', b), el('td', '', s)); tb.append(tr); }
+    t.append(el('strong', '', (hit ? 'Correct. ' : 'Not quite. ') + (c.ok ? 'It worked.' : "It didn't.")), el('span', '', 'Saved bookings:'), tb, el('p', '', c.why));
+    const next = el('button', 'btn light', turn === CASES.length - 1 ? 'See my score' : 'Next chat'); next.type = 'button';
+    next.onclick = () => { turn++; deal(true); };
+    top.lastChild.textContent = `${right} right`; ask.remove(); row.replaceChildren(next); row.before(t); next.focus({ preventScroll: true });
+  };
+  yes.onclick = () => guess(true); no.onclick = () => guess(false);
+  if (focus) yes.focus({ preventScroll: true });
+}
+deal();
+
+/* ---- YouTube loads only when asked ---- */
+$('video').onclick = () => {
+  const box = el('div', 'video'), f = el('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/tzFOb6MYcbs?autoplay=1&rel=0';
+  f.title = 'CivicLens demo'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; box.append(f); $('video').replaceWith(box);
+};
+
+/* ---- Command line ---- */
+const shell = $('shell'), out = $('out'), cmd = $('cmd'), past = []; let pi = 0;
+const print = (...parts) => { out.append(...parts, '\n'); out.scrollTop = out.scrollHeight; };
+const link = (href, t) => { const a = el('a', '', t); a.href = href; return a; };
+const go = id => { shell.close(); $(id).scrollIntoView(); };
+const COMMANDS = {
+  help: () => print('work, experience, business, contact   go to that part\nbreak <service>   switch one off, like: break cache\nrepair            bring everything back\nresume            open my résumé\ngithub            open my GitHub\nclear, exit'),
+  work: () => go('work'), experience: () => go('journey'), business: () => go('services'), contact: () => go('contact'),
+  resume: () => print(link('Thirth_Patel_Resume.pdf', 'Thirth_Patel_Resume.pdf')), github: () => print(link('https://github.com/thirthpatel2-web', 'github.com/thirthpatel2-web')),
+  repair: () => { go('board'); if (!$('fix').disabled) $('fix').click(); },
+  break: what => { const k = Object.keys(N).find(n => n === what || N[n][0].toLowerCase() === what);
+    if (!k) return print('Services: ' + Object.values(N).map(n => n[0].toLowerCase()).join(', ')); go('board'); press(k); },
+  clear: () => out.replaceChildren(), exit: () => shell.close() };
+$('line').onsubmit = e => {
+  e.preventDefault(); const text = cmd.value.trim(); cmd.value = ''; if (!text) return;
+  past.push(text); pi = past.length; print('> ' + text);
+  const [name, ...rest] = text.toLowerCase().split(/\s+/);
+  Object.hasOwn(COMMANDS, name) ? COMMANDS[name](rest.join(' ')) : print(`I don't know "${name}". Type help to see what works.`);
+};
+cmd.onkeydown = e => { if (e.key === 'ArrowUp' && pi > 0) { e.preventDefault(); cmd.value = past[--pi]; } else if (e.key === 'ArrowDown') { pi = Math.min(pi + 1, past.length); cmd.value = past[pi] ?? ''; } };
+$('shut').onclick = () => shell.close();
+addEventListener('keydown', e => {
+  if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || shell.open || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  e.preventDefault(); if (!out.childNodes.length) print('Type help to see what works.'); shell.showModal(); cmd.focus();
+});
 </script>
 </body>
 </html>
