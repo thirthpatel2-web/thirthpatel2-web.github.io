@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hittalu Cafe (sample page)</title>
+<meta name="description" content="Sample one-page website for a made-up cafe, by Thirth Patel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --leaf:#0f3b2e; --leaf-2:#17513f; --mint:#d5e8dc; --paper:#f3f8f4;
+  --oxide:#a5281c; --oxide-dark:#84200f; --marigold:#f5b82e; --ink:#10261e; --soft:#43594f; --line:#b9d0c2;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 "Anek Kannada","Nirmala UI","Segoe UI",sans-serif}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(34px,5vw,54px);line-height:1.05;font-weight:750;font-stretch:112%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+
+.sample{background:var(--marigold);color:#2b1d00;font-size:15px;line-height:1.4;padding:9px var(--pad);text-align:center}
+
+/* top */
+.top{background:var(--leaf);color:#fff;overflow:hidden}
+nav{display:flex;justify-content:flex-end;gap:4px 28px;flex-wrap:wrap;padding-block:18px}
+nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--marigold)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero-text{padding-block:clamp(16px,4vw,56px) clamp(40px,6vw,88px)}
+h1{font-size:clamp(68px,11.5vw,158px);line-height:.86;font-weight:800;font-stretch:105%;letter-spacing:-.02em}
+.kn{display:block;font-size:.3em;line-height:1.3;letter-spacing:0;font-weight:600;color:var(--marigold);margin-bottom:.55em}
+.lead{font-size:clamp(20px,2vw,24px);line-height:1.4;max-width:28ch;margin-top:24px}
+.status{margin-top:22px;font-weight:650;display:flex;gap:10px;align-items:center}
+.status::before{content:"";width:12px;height:12px;border-radius:50%;background:#8aa99b;flex:none;margin-top:-5px}
+.status.open::before{background:var(--marigold)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;font:inherit;font-weight:650;text-decoration:none;text-align:center;border:0;border-radius:6px;padding:17px 22px 11px;cursor:pointer;background:var(--oxide);color:#fff}
+.btn:hover{background:var(--oxide-dark)}
+.btn.plain{background:transparent;box-shadow:inset 0 0 0 2px #fff}
+.btn.plain:hover{background:#fff;color:var(--leaf)}
+.scene{display:block;width:100%;height:auto;align-self:end;overflow:visible}
+.floor{height:18px;background:var(--oxide)}
+
+/* menu */
+.menu{padding-block:clamp(56px,8vw,104px)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,4vw,60px);margin-top:36px}
+.menu h3{font-size:23px;font-weight:700;padding-bottom:10px;border-bottom:3px solid var(--leaf)}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.menu li b{font-weight:600}
+.menu li span{font-variant-numeric:tabular-nums;font-weight:600}
+.menu li small{grid-column:1/-1;font-size:16px;color:var(--soft)}
+
+/* cake order */
+.cake{background:var(--mint)}
+.cake-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);padding-block:clamp(56px,8vw,104px)}
+.cake p.intro{margin-top:16px;max-width:44ch}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+label{display:grid;gap:6px;font-weight:600;font-size:17px;align-content:start}
+.wide{grid-column:1/-1}
+input,select{font:inherit;font-weight:400;width:100%;min-height:50px;padding:10px 12px;border:1.5px solid #5b7a6b;border-radius:6px;background:#fff;color:var(--ink)}
+.err{grid-column:1/-1;color:var(--oxide-dark);font-weight:600;min-height:1.5em}
+.phone{align-self:center;background:#fff;border-radius:14px;padding:22px;max-width:440px;width:100%;justify-self:center}
+.phone h3{font-size:18px;font-weight:650;margin-bottom:14px}
+.bubble{background:#dcf5d3;border-radius:10px 10px 2px 10px;padding:14px 16px;white-space:pre-line;overflow-wrap:anywhere;min-height:180px}
+.phone .btn{width:100%;margin-top:16px;background:var(--leaf)}
+.phone .btn:hover{background:var(--leaf-2)}
+.hint{font-size:15px;line-height:1.45;color:var(--soft);margin-top:12px}
+
+/* visit */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);padding-block:clamp(56px,8vw,104px)}
+table{border-collapse:collapse;width:100%;margin-top:26px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-weight:400}
+td{text-align:right;font-variant-numeric:tabular-nums}
+tr.today th,tr.today td{font-weight:700;background:var(--mint)}
+.addr{margin-top:24px}
+.map{width:100%;height:auto;display:block;border-radius:10px}
+footer{background:var(--leaf);color:#fff;padding-block:28px;font-size:16px}
+
+@media (max-width:900px){
+  .hero,.cake-grid,.visit{grid-template-columns:minmax(0,1fr)}
+  .menu-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-text{padding-bottom:0}
+  nav{justify-content:flex-start}
+  .scene{max-width:560px;margin-inline:auto}
+}
+@media (max-width:460px){form{grid-template-columns:1fr}.actions .btn{flex:1 1 100%}.status{font-size:16px}}
+@media (prefers-reduced-motion:no-preference){
+  .steam path{animation:steam 4s ease-in-out infinite}
+  .steam path:nth-child(2){animation-delay:-2s}
+  @keyframes steam{0%,100%{opacity:.25;transform:translateY(4px)}50%{opacity:.9;transform:translateY(-4px)}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="sample">Sample page by Thirth Patel. Hittalu is a made-up cafe, and its menu, prices and address are examples.</p>
+
+<header class="top">
+  <div class="wrap">
+    <nav aria-label="Page sections"><a href="#menu">Menu</a><a href="#cake">Order a cake</a><a href="#visit">Hours and location</a></nav>
+    <div class="hero">
+      <div class="hero-text">
+        <h1><span class="kn" lang="kn">ಹಿತ್ತಲು</span>Hittalu</h1>
+        <p class="lead">Filter coffee, hot snacks and whole cakes, served in the backyard.</p>
+        <p class="status" id="status">Open Tuesday to Sunday</p>
+        <div class="actions"><a class="btn" href="#cake">Order a cake</a><a class="btn plain" href="#menu">See the menu</a></div>
+      </div>
+      <svg class="scene" viewBox="0 0 600 560" role="img" aria-label="Drawing of a backyard table with a steel tumbler of filter coffee and a slice of cake, in front of a patterned block wall and banana plants">
+        <defs>
+          <pattern id="jali" width="75" height="75" patternUnits="userSpaceOnUse">
+            <rect width="75" height="75" fill="#d5e8dc"/>
+            <path d="M37.5 7C45 22 53 30 68 37.5 53 45 45 53 37.5 68 30 53 22 45 7 37.5 22 30 30 22 37.5 7Z" fill="#17513f"/>
+            <path d="M0 0H15A15 15 0 0 1 0 15ZM75 0V15A15 15 0 0 1 60 0ZM0 75V60A15 15 0 0 1 15 75ZM75 75H60A15 15 0 0 1 75 60Z" fill="#17513f"/>
+            <path d="M0 0H75V75H0Z" fill="none" stroke="#a9c8b6" stroke-width="2"/>
+          </pattern>
+          <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#8fa09a"/><stop offset=".3" stop-color="#f2f6f4"/><stop offset=".62" stop-color="#b4c2bc"/><stop offset="1" stop-color="#71827b"/></linearGradient>
+        </defs>
+        <rect x="0" y="110" width="600" height="450" fill="url(#jali)"/>
+        <rect x="0" y="92" width="600" height="20" fill="#f3f8f4"/>
+        <!-- banana plant -->
+        <g>
+          <path d="M508 560C512 440 506 330 488 240" stroke="#7fae4f" stroke-width="26" fill="none" stroke-linecap="round"/>
+          <path d="M490 250C430 190 380 170 312 190 350 240 420 272 490 250Z" fill="#4f9a45"/>
+          <path d="M490 250C430 222 375 200 312 190" stroke="#a9d07a" stroke-width="4" fill="none"/>
+          <path d="M488 246C452 150 450 70 486 0 530 70 532 160 488 246Z" fill="#62ad4d"/>
+          <path d="M488 246C486 160 484 80 486 0" stroke="#bfe08f" stroke-width="4" fill="none"/>
+          <path d="M490 250C530 180 570 150 640 150 630 220 570 262 490 250Z" fill="#3f8a3f"/>
+          <path d="M490 250C540 214 590 180 640 150" stroke="#a9d07a" stroke-width="4" fill="none"/>
+          <path d="M496 300C540 300 590 330 610 392 556 392 512 356 496 300Z" fill="#569f48"/>
+        </g>
+        <!-- table -->
+        <rect x="60" y="452" width="400" height="22" rx="6" fill="#a5281c"/>
+        <path d="M104 474 88 560M416 474 432 560" stroke="#84200f" stroke-width="14"/>
+        <!-- dabara and tumbler -->
+        <ellipse cx="180" cy="450" rx="82" ry="10" fill="#0f3b2e" opacity=".25"/>
+        <path d="M100 404H260L246 442Q244 450 234 450H126Q116 450 114 442Z" fill="url(#steel)"/>
+        <rect x="92" y="396" width="176" height="11" rx="5.5" fill="#eef3f0"/>
+        <path d="M132 292H228L216 398H144Z" fill="url(#steel)"/>
+        <ellipse cx="180" cy="292" rx="52" ry="11" fill="#eef3f0"/>
+        <ellipse cx="180" cy="292" rx="43" ry="7.5" fill="#8a4b22"/>
+        <ellipse cx="172" cy="291" rx="25" ry="4" fill="#d9a873"/>
+        <g class="steam" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M164 268C150 246 178 232 164 206"/><path d="M196 268C182 246 210 232 196 206"/></g>
+        <!-- cake -->
+        <ellipse cx="362" cy="446" rx="84" ry="9" fill="#fff"/>
+        <path d="M304 440V372L420 392V440Z" fill="#f3d08a"/>
+        <path d="M304 372 420 392V404L304 386Z" fill="#fff"/>
+        <path d="M304 404 420 419V428L304 415Z" fill="#a5281c"/>
+        <path d="M304 372C330 350 380 350 420 392Z" fill="#fffdf6"/>
+        <circle cx="352" cy="358" r="11" fill="#a5281c"/>
+      </svg>
+    </div>
+  </div>
+  <div class="floor"></div>
+</header>
+
+<main>
+<section class="menu wrap" id="menu">
+  <h2>Menu</h2>
+  <div class="menu-grid">
+    <div><h3>Coffee and drinks</h3><ul>
+      <li><b>Filter coffee</b><span>₹60</span><small>In a steel tumbler</small></li>
+      <li><b>Iced filter coffee</b><span>₹110</span><small>With jaggery</small></li>
+      <li><b>Ginger tea</b><span>₹50</span></li>
+      <li><b>Lime and mint soda</b><span>₹80</span></li>
+    </ul></div>
+    <div><h3>Hot snacks</h3><ul>
+      <li><b>Cheese chilli toast</b><span>₹140</span></li>
+      <li><b>Masala bun</b><span>₹90</span><small>Baked every morning</small></li>
+      <li><b>Mushroom puff</b><span>₹85</span></li>
+      <li><b>Tomato soup and toast</b><span>₹160</span></li>
+    </ul></div>
+    <div><h3>Cake by the slice</h3><ul>
+      <li><b>Coffee walnut</b><span>₹150</span></li>
+      <li><b>Dark chocolate</b><span>₹160</span><small>No egg</small></li>
+      <li><b>Lemon and coconut</b><span>₹140</span></li>
+      <li><b>Banana bread</b><span>₹100</span><small>No egg</small></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="cake" id="cake">
+  <div class="cake-grid wrap">
+    <div>
+      <h2>Order a whole cake</h2>
+      <p class="intro">Choose a cake and a pickup day, then send the order on WhatsApp. We need two days to bake it, and we're closed on Mondays.</p>
+      <form id="order" novalidate>
+        <label class="wide">Cake
+          <select id="flavour">
+            <option>Coffee walnut</option><option>Dark chocolate (no egg)</option><option>Lemon and coconut</option>
+          </select></label>
+        <label>Size
+          <select id="size"><option value="900">Half kilo, ₹900</option><option value="1700">One kilo, ₹1,700</option></select></label>
+        <label>Pickup day <input type="date" id="day" aria-describedby="err"></label>
+        <label class="wide">Your name <input id="name" autocomplete="name" maxlength="60" aria-describedby="err"></label>
+        <label class="wide">Message on the cake (optional) <input id="msg" maxlength="40"></label>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+    </div>
+    <div class="phone">
+      <h3>Your WhatsApp message</h3>
+      <p class="bubble" id="bubble"></p>
+      <button class="btn" type="button" id="send">Open in WhatsApp</button>
+      <p class="hint">In this sample, WhatsApp asks you to pick a contact. On a real page, the message goes to the cafe's number.</p>
+    </div>
+  </div>
+</section>
+
+<section class="visit wrap" id="visit">
+  <div>
+    <h2>Hours and location</h2>
+    <table id="hours"><tbody>
+      <tr data-day="1"><th scope="row">Monday</th><td>Closed</td></tr>
+      <tr data-day="2" data-open="08:30" data-close="20:30"><th scope="row">Tuesday</th><td>8:30 am to 8:30 pm</td></tr>
+      <tr data-day="3" data-open="08:30" data-close="20:30"><th scope="row">Wednesday</th><td>8:30 am to 8:30 pm</td></tr>
+      <tr data-day="4" data-open="08:30" data-close="20:30"><th scope="row">Thursday</th><td>8:30 am to 8:30 pm</td></tr>
+      <tr data-day="5" data-open="08:30" data-close="20:30"><th scope="row">Friday</th><td>8:30 am to 8:30 pm</td></tr>
+      <tr data-day="6" data-open="08:00" data-close="21:30"><th scope="row">Saturday</th><td>8:00 am to 9:30 pm</td></tr>
+      <tr data-day="0" data-open="08:00" data-close="21:30"><th scope="row">Sunday</th><td>8:00 am to 9:30 pm</td></tr>
+    </tbody></table>
+    <p class="addr"><b>Hittalu Cafe</b><br>Example address, Bengaluru<br>Enter through the green side gate.</p>
+  </div>
+  <div>
+    <svg class="map" viewBox="0 0 640 460" role="img" aria-label="Example map: the cafe is on a side street, just past the park">
+      <rect width="640" height="460" fill="#d5e8dc"/>
+      <rect x="36" y="36" width="220" height="150" rx="8" fill="#8fc07a"/><text x="146" y="118" text-anchor="middle" font-size="22" font-weight="600" fill="#0f3b2e">Park</text>
+      <g fill="#bcd6c6"><rect x="330" y="36" width="120" height="68" rx="6"/><rect x="466" y="36" width="138" height="68" rx="6"/><rect x="36" y="318" width="100" height="108" rx="6"/><rect x="152" y="318" width="104" height="108" rx="6"/><rect x="330" y="318" width="274" height="108" rx="6"/><rect x="484" y="120" width="120" height="68" rx="6"/></g>
+      <path d="M0 252H640M293 0V460" stroke="#fff" stroke-width="54"/>
+      <text x="60" y="259" font-size="20" fill="#43594f">Main road</text>
+      <text transform="translate(300 440) rotate(-90)" font-size="20" fill="#43594f">Side street</text>
+      <rect x="330" y="120" width="140" height="68" rx="6" fill="#a5281c"/><text x="400" y="161" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">Hittalu</text>
+      <circle cx="330" cy="154" r="10" fill="#f5b82e" stroke="#0f3b2e" stroke-width="3"/>
+    </svg>
+    <p class="hint">Example map. A real page would link to the cafe's Google Maps location for directions.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Hittalu Cafe is not a real business. Page designed as a sample by Thirth Patel, Bengaluru.</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const NOTICE_DAYS = 2, CLOSED_DAY = 1;
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+// India time, whatever the visitor's own clock says. Read it with the UTC getters.
+const india = () => new Date(Date.now() + 5.5 * 3600e3);
+const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const clock = t => { const [h, m] = t.split(':').map(Number); return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
+const row = d => document.querySelector(`#hours tr[data-day="${d}"]`);
+
+function showStatus() {
+  const now = india(), d = now.getUTCDay(), m = now.getUTCHours() * 60 + now.getUTCMinutes();
+  document.querySelectorAll('#hours tr').forEach(r => r.classList.toggle('today', r === row(d)));
+  const t = row(d).dataset, s = $('status');
+  const isOpen = !!t.open && m >= mins(t.open) && m < mins(t.close);
+  s.classList.toggle('open', isOpen);
+  if (isOpen) { s.textContent = `Open now, until ${clock(t.close)}`; return; }
+  if (t.open && m < mins(t.open)) { s.textContent = `Closed now, opens today at ${clock(t.open)}`; return; }
+  for (let i = 1; i <= 7; i++) {
+    const n = (d + i) % 7, r = row(n).dataset;
+    if (r.open) { s.textContent = `Closed now, opens ${i === 1 ? 'tomorrow' : DAYS[n]} at ${clock(r.open)}`; return; }
+  }
+}
+
+const iso = d => d.toISOString().slice(0, 10);
+const earliest = () => {
+  const d = india(); d.setUTCDate(d.getUTCDate() + NOTICE_DAYS);
+  if (d.getUTCDay() === CLOSED_DAY) d.setUTCDate(d.getUTCDate() + 1);
+  return iso(d);
+};
+const nice = v => new Date(v + 'T00:00:00Z').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+function message() {
+  const text = $('msg').value.trim();
+  const lines = ['Hello Hittalu, I would like to order a cake.', '',
+    `Cake: ${$('flavour').value}`,
+    `Size: ${$('size').selectedOptions[0].textContent}`,
+    `Pickup: ${$('day').value ? nice($('day').value) : '(choose a day)'}`];
+  if (text) lines.push(`Message on cake: ${text}`);
+  lines.push(`Name: ${$('name').value.trim() || '(your name)'}`);
+  return lines.join('\n');
+}
+function problem() {
+  const v = $('day').value;
+  if (!v) return ['day', 'Choose a pickup day.'];
+  if (v < earliest()) return ['day', `The earliest pickup is ${nice(earliest())}.`];
+  if (new Date(v + 'T00:00:00Z').getUTCDay() === CLOSED_DAY) return ['day', "We're closed on Mondays. Choose another day."];
+  if (!$('name').value.trim()) return ['name', 'Add your name so we know whose cake it is.'];
+  return null;
+}
+const refresh = () => { $('bubble').textContent = message(); $('err').textContent = ''; };
+
+$('day').min = $('day').value = earliest();
+$('order').addEventListener('input', refresh);
+$('order').addEventListener('submit', e => { e.preventDefault(); $('send').click(); });
+$('send').addEventListener('click', () => {
+  const p = problem();
+  if (p) { $('err').textContent = p[1]; $(p[0]).focus(); return; }
+  // Real page: https://wa.me/<number>?text=...
+  window.open('https://wa.me/?text=' + encodeURIComponent(message()), '_blank', 'noopener');
+});
+refresh(); showStatus(); setInterval(showStatus, 60000);
+</script>
+</body>
+</html>
