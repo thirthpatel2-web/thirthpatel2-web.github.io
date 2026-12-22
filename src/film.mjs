@@ -1,0 +1,7 @@
+import {spawn} from 'node:child_process';import fs from 'node:fs';const [,,port,url,dir]=process.argv;fs.mkdirSync(dir,{recursive:true});
+const c=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new',`--remote-debugging-port=${port}`,`--user-data-dir=${process.cwd()}/s${port}`,'--no-first-run','--window-size=1100,600','about:blank'],{stdio:'ignore'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));let t;for(let i=0;i<40&&!t;i++){await sleep(250);try{t=(await(await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x=>x.type==='page')}catch{}}
+const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let id=0;const q={};ws.onmessage=m=>{const d=JSON.parse(m.data);if(d.id)q[d.id](d)};
+const cmd=(method,params={})=>new Promise(r=>{q[++id]=r;ws.send(JSON.stringify({id,method,params}))}),ev=async e=>(await cmd('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true})).result.result?.value;
+await cmd('Emulation.setDeviceMetricsOverride',{width:1100,height:600,deviceScaleFactor:1.5,mobile:false});await cmd('Page.navigate',{url});for(let i=0;i<60&&!(await ev('window.ready'));i++)await sleep(250);console.log(await ev('window.err||window.count'));
+const n=await ev('window.count');for(let i=0;i<n;i++)fs.writeFileSync(`${dir}/${String(i).padStart(3,'0')}.webp`,Buffer.from((await ev('shot()')).split(',')[1],'base64'));c.kill();process.exit(0);

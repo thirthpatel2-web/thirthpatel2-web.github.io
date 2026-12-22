@@ -1,0 +1,16 @@
+import * as THREE from 'three'; import { metal, shapes, studio } from './scene.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js'; import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'; import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'; import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+const C=[['agent-launch-check','agentcheck','agent-launch-check','Chats with a bot like a customer,','then checks what it really saved.'],['civiclens','civiclens','CivicLens','Departments share verified records','after the citizen agrees once.'],['cascade-failure-env','cascade','Cascade Failure Env','One service goes down and others','follow. Can an AI fix it?'],['niyantra','niyantra','niyantra','Limits, approvals and a stop button','between an AI agent and its tools.'],['booking-demo','booking','Booking demo','Two people want one slot. One gets','it, the other gets new times.'],['lineage','lineage','Lineage','Finds who designed a handmade item','and pays them a share.']];
+const W=820,H=300,F=56;
+export async function start(){
+  const [m,b]=await Promise.all([fetch('icons.json').then(r=>r.json()),fetch('icons.bin').then(r=>r.arrayBuffer())]),geo=shapes(m.filter(x=>C.some(c=>c[1]===x.ch)),b);
+  const cv=document.createElement('canvas'),px=600,re=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});re.setSize(px,px,false);re.toneMapping=THREE.ACESFilmicToneMapping;re.toneMappingExposure=1.05;
+  const sc=new THREE.Scene();sc.background=new THREE.Color(0);sc.environment=studio(re);const cam=new THREE.PerspectiveCamera(24,1,.1,50);cam.position.z=5.5;
+  const co=new EffectComposer(re,new THREE.WebGLRenderTarget(px,px,{type:THREE.HalfFloatType,samples:4}));co.addPass(new RenderPass(sc,cam));const bl=new UnrealBloomPass(new THREE.Vector2(px,px),.04,.5,1.6);co.addPass(bl);co.addPass(new OutputPass());
+  await document.fonts.load('400 25px "Golos Text"');await document.fonts.load('800 34px Unbounded');
+  const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');let i=0;window.count=C.length*F;window.names=C.map(c=>c[0]);
+  let mesh,u;window.shot=async()=>{const k=Math.floor(i/F),f=i%F,a=f/F*Math.PI*2,c=C[k],v=x=>({value:x});
+    if(!f){if(mesh)sc.remove(mesh);u={uTime:v(0),uMorph:v(0),uSize:v(.4),uSeed:v(k*1.3),uHeat:v(0),uHit:v(0),uDead:v(0),uMouse:{value:new THREE.Vector3(99,99,0)}};mesh=new THREE.Mesh(geo[c[1]],metal(u));sc.add(mesh)}
+    const h=Math.pow(.5-.5*Math.cos(a),1.5);u.uHeat.value=h*.85;u.uTime.value=2+k+.7*Math.sin(a);mesh.rotation.set(.14,-.45+.5*Math.sin(a),.03);bl.strength=.03+h*.18;co.render();
+    g.clearRect(0,0,W,H);g.save();g.beginPath();g.roundRect(0,0,W,H,26);g.clip();g.fillStyle='#000';g.fillRect(0,0,W,H);g.drawImage(cv,-8,-8,316,316);
+    g.fillStyle='#f1f3f5';g.font='800 34px Unbounded';g.letterSpacing='-1.6px';let s=34;while(g.measureText(c[2]).width>W-330){s--;g.font=`800 ${s}px Unbounded`}g.fillText(c[2],304,118);g.letterSpacing='0px';g.font='400 27px "Golos Text"';g.fillStyle='#c4cad1';g.fillText(c[3],304,168);g.fillText(c[4],304,204);g.restore();i++;return o.toDataURL('image/webp',.95)};window.ready=1}
