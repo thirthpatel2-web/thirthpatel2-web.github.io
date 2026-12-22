@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thirth Patel, AI and full-stack developer</title>
-<meta name="description" content="Student engineer in Bengaluru. I build AI systems and web apps, and test chatbots before customers find the problems. Switch off a service on the panel and see what fails.">
+<meta name="description" content="Student engineer in Bengaluru. I build AI systems and web apps, then try to break them. Hit one of the 12 services and watch the failure spread.">
 <meta name="author" content="Thirth Patel">
 <link rel="canonical" href="https://thirthpatel2-web.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://thirthpatel2-web.github.io/">
 <meta property="og:title" content="Thirth Patel, AI and full-stack developer">
-<meta property="og:description" content="Switch off a service on the panel and see what fails.">
+<meta property="og:description" content="I build AI systems and web apps, then try to break them.">
 <meta property="og:image" content="https://thirthpatel2-web.github.io/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -20,218 +20,181 @@
  "affiliation":{"@type":"CollegeOrUniversity","name":"Presidency University, Bengaluru"},
  "sameAs":["https://github.com/thirthpatel2-web","https://www.linkedin.com/in/thirth-patel-a23aa0339","https://huggingface.co/ThirthPatel"]}
 </script>
-<meta name="theme-color" content="#a7c6b4">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%2314211c'/><circle cx='16' cy='16' r='9' fill='%23f2a413'/><circle cx='13' cy='13' r='3' fill='%23fff3cf'/></svg>">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=B612:wght@400;700&family=B612+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<link rel="preload" href="letters.bin" as="fetch" crossorigin>
 <style>
-:root{
-  --panel:#a7c6b4; --seam:#7fa28f; --shine:#c9e0d2; --ink:#14211c; --plate:#eef5f0; --glass:#10201a; --glow:#d9f2e2;
-  --amber:#f2a413; --red:#b92716; --blue:#1c4f7c; --white:#fbfffc;
-  --pad:clamp(18px,4.5vw,72px); --wide:"Archivo","Arial Black",sans-serif; --text:"B612","Segoe UI",sans-serif; --mono:"B612 Mono",Consolas,monospace;
-}
+:root{--ink:#f1f3f5;--dim:#a3a9b1;--line:#24272b;--hot:#ff6a24;--pad:clamp(20px,5vw,80px);--big:"Unbounded","Arial Black",sans-serif;--x:-999px;--y:-999px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--panel);color:var(--ink);font:400 17px/1.6 var(--text);-webkit-text-size-adjust:100%}
-h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
-ul,ol{list-style:none}
-a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1.5px}
-a:hover{text-decoration-thickness:3px}
+html{background:#000;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 18px/1.6 "Golos Text","Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit;text-underline-offset:.22em;text-decoration-color:#666d75;text-decoration-thickness:1.5px;transition:color .2s,text-decoration-color .2s}
+a:hover{color:var(--hot);text-decoration-color:currentColor}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--white)}
-.wrap{max-width:1360px;margin:0 auto;padding-inline:var(--pad)}
-h2{font:800 clamp(32px,4.8vw,62px)/1.02 var(--wide);font-stretch:112%;letter-spacing:-.025em;max-width:18ch;text-wrap:balance}
-h3{font:750 21px/1.25 var(--wide);font-stretch:108%;letter-spacing:-.005em}
-section{border-top:2px solid var(--seam);box-shadow:inset 0 2px 0 var(--shine);padding-block:clamp(56px,8vw,112px)}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--white);padding:10px;z-index:9}
+:focus-visible{outline:3px solid var(--hot);outline-offset:4px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#000;padding:10px;z-index:9}
+.wrap{max-width:1400px;margin:0 auto;padding-inline:var(--pad)}
+h2{font:800 clamp(32px,6vw,88px)/1.04 var(--big);letter-spacing:-.045em;text-wrap:balance;width:fit-content;max-width:100%;padding-bottom:.08em;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:radial-gradient(circle clamp(120px,17vw,260px) at var(--x) var(--y),#fff2cc 0,#ffb03b 18%,#ff5a16 42%,#a81f05 68%,rgba(120,20,5,0) 100%),linear-gradient(var(--ink),var(--ink))}
+h3{font:500 20px/1.3 var(--big);letter-spacing:-.03em}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 26px;border:0;border-radius:99px;font-weight:600;text-decoration:none;color:#0a0b0c;background:linear-gradient(180deg,#fff 0,#cfd4da 46%,#8f969e 52%,#e8ebee 100%);transition:filter .2s,background .2s,box-shadow .3s}
+.btn:hover{color:#1a0500;background:linear-gradient(180deg,#ffd9a0 0,#ff9038 46%,#f2500f 52%,#ffa552 100%);box-shadow:0 0 44px rgba(255,90,22,.45)}
+.btn:active{filter:brightness(.85)}
+.btn[disabled]{opacity:0;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:34px}
+.row a:not(.btn){padding:12px 0}
 
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border:2px solid var(--ink);border-radius:5px;background:var(--ink);color:var(--white);font-weight:700;text-decoration:none;box-shadow:0 3px 0 rgba(20,33,28,.35);transition:transform .08s,box-shadow .08s}
-.btn:hover{background:#26392f}
-.btn:active{transform:translateY(3px);box-shadow:none}
-.btn.light{background:var(--plate);color:var(--ink)}.btn.light:hover{background:var(--white)}
-.btn[disabled]{opacity:.45;cursor:default;transform:none}
-.row{display:flex;flex-wrap:wrap;gap:12px}
+/* the metal */
+#c{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;opacity:0;transition:opacity 1.2s;touch-action:pan-y}
+.gl #c.on{opacity:1}
+nav{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:center;gap:2px clamp(18px,3vw,44px);padding:20px var(--pad)}
+nav a{text-decoration:none;padding:8px 0;font-size:16px}
+#hero{height:330vh;position:relative}
+.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+h1{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:800 clamp(46px,13vw,200px)/1 var(--big);letter-spacing:-.05em}
+.gl h1{opacity:0;pointer-events:none}
+.intro{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,6vh,64px);display:flex;justify-content:space-between;align-items:end;gap:24px;font-size:clamp(18px,1.7vw,24px);line-height:1.45;opacity:var(--in,1)}
+.intro p{max-width:31ch}
+.net{position:absolute;inset:0;opacity:var(--net,0);visibility:hidden}
+.net.live{visibility:visible}
+.node{position:absolute;left:0;top:0;width:var(--d,90px);height:var(--d,90px);margin:calc(var(--d,90px)/-2) 0 0 calc(var(--d,90px)/-2);padding:0;border:0;border-radius:50%;background:none;-webkit-tap-highlight-color:transparent}
+.node:focus-visible{border-radius:50%}
+html:not(.gl) .node{background:linear-gradient(180deg,#fff,#aab1b9 45%,#30353b 52%,#8f969e)}html:not(.gl) .node[data-s=slow]{background:radial-gradient(circle,#c2430c,#3a0f03)}html:not(.gl) .node[data-s=failing]{background:radial-gradient(circle,#ffc062,#f2500f 60%,#7a1c04)}html:not(.gl) .node[data-s=off]{background:#1d2023}
+.node span{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:max-content;font-size:15px;line-height:1.25;text-align:center;padding-top:3px;text-shadow:0 0 3px #000,0 0 5px #000,0 0 9px #000}
+.node b{display:block;font-weight:600}.node small{font-size:14px;color:var(--dim)}
+.node[data-s=slow] small{color:#ffb078}.node[data-s=failing] small{color:#ff8646}
+.desk{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(18px,3.4vh,36px);display:flex;align-items:center;justify-content:space-between;gap:12px 28px;min-height:52px}
+.desk p{max-width:56ch}
+.desk output{font:800 clamp(28px,3.2vw,44px)/1 var(--big);letter-spacing:-.05em;margin-right:18px;font-variant-numeric:tabular-nums;vertical-align:-.1em}
 
-/* top */
-nav{display:flex;flex-wrap:wrap;gap:2px 26px;padding-block:14px}
-nav a{padding:8px 0;text-decoration:none;font-size:16px;border-bottom:2px solid transparent}
-nav a:hover{border-color:var(--ink)}
-.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:end;padding-block:clamp(14px,2vw,26px) clamp(22px,2.6vw,36px)}
-h1{font:850 clamp(50px,9.6vw,142px)/.84 var(--wide);font-stretch:118%;letter-spacing:-.045em;margin-left:-.04em}
-.intro p{font-size:clamp(17px,1.35vw,20px);line-height:1.5;max-width:36ch}
+main{position:relative;z-index:2;background:#000}
+section{scroll-margin-top:0;padding-block:clamp(72px,11vw,170px)}
+.lead{font-size:clamp(19px,1.6vw,23px);line-height:1.5;max-width:46ch;margin-top:26px;color:#d5d9de}
+.lead+.lead{margin-top:14px}
 
-/* the board */
-.board{position:relative;background:#b3d0bf;border:2px solid var(--seam);border-radius:10px;box-shadow:inset 0 2px 0 var(--shine),inset 0 -3px 0 rgba(20,33,28,.12),0 2px 0 var(--shine);padding:clamp(14px,2.2vw,30px)}
-.board::after{content:"";position:absolute;inset:0;border-radius:8px;background:#0b1713;opacity:var(--dark,0);transition:opacity .7s;pointer-events:none;z-index:1}
-.screw{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eef5f0,#7c9488 70%);box-shadow:0 1px 1px rgba(20,33,28,.5);transform:rotate(var(--r))}
-.screw::after{content:"";position:absolute;inset:5.5px 1.5px;background:#33473d}
-.map{position:relative;width:100%;aspect-ratio:1200/545;z-index:2}
-.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.wire{fill:none;stroke-width:8;stroke-linejoin:round;stroke:var(--c)}
-.edge{fill:none;stroke:#14211c;stroke-width:11;stroke-linejoin:round;opacity:.28}
-.flow{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1 27;opacity:.95}
-.e.bad .wire{stroke:var(--red);stroke-dasharray:16 9}
-.e.stop .wire{stroke:#53645b;stroke-dasharray:16 9}
-.e.bad .flow,.e.stop .flow{opacity:0}
-.node{position:absolute;transform:translate(-50%,-50%);width:15.4%;height:12.4%;min-height:44px;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:clamp(7px,.8vw,12px);padding:0 clamp(8px,1vw,15px);text-align:left;border:2px solid var(--ink);border-radius:5px;background:var(--plate);box-shadow:inset 0 2px 0 #fff,0 4px 0 rgba(20,33,28,.4);transition:background .18s,color .18s,transform .08s,box-shadow .08s}
-.node:hover{background:var(--white)}
-.node:active{transform:translate(-50%,calc(-50% + 3px));box-shadow:none}
-.node b{display:block;font:750 clamp(14px,1.3vw,19px)/1.1 var(--wide);font-stretch:104%}
-.node small{display:block;font-size:clamp(11.5px,.95vw,14px);line-height:1.25}
-.lamp{width:clamp(14px,1.5vw,22px);aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle at 34% 30%,#fff 0 12%,#9df0bb 34%,#2f9a5c 100%)}
-.node[data-s=slow]{background:var(--amber)}.node[data-s=slow] .lamp{background:radial-gradient(circle at 34% 30%,#fff 0 12%,#ffe19a 34%,#c67a00 100%)}
-.node[data-s=failing]{background:var(--red);color:#fff}.node[data-s=failing] .lamp{background:radial-gradient(circle at 34% 30%,#fff 0 12%,#ffb3a5 34%,#d2311c 100%)}
-.node[data-s=off]{background:var(--ink);color:#cfe3d7;box-shadow:none}.node[data-s=off] .lamp{background:#2b3b33;border-color:#8ba497}
-.desk{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 22px;align-items:center;margin-top:clamp(14px,2vw,26px);background:var(--glass);color:var(--glow);border-radius:6px;padding:14px 18px;box-shadow:inset 0 3px 8px #000}
-.health{font:800 clamp(32px,3.4vw,46px)/1 var(--wide);font-variant-numeric:tabular-nums;min-width:3.1ch}
-.health span{display:block;font:400 14px/1.3 var(--text);margin-bottom:3px}
-.log{min-height:3.2em;display:grid;align-content:center}
-.desk .btn{background:var(--amber);color:var(--ink);border-color:var(--amber);box-shadow:none}
-.desk .btn:hover{background:#ffba3a}
-.desk .btn[disabled]{background:transparent;color:var(--glow);border-color:#5d7a6b;opacity:1}
-.note{margin:14px 0 clamp(44px,6vw,84px);font-size:15.5px;max-width:80ch}
+section:first-child{padding-bottom:0}.bench{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center}.bench .obj{margin:0}
 
 /* the game */
-.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:start}
-.game .say{margin-top:20px;max-width:46ch}
-.game .row{margin-top:28px}
-.machine{background:var(--glass);color:var(--glow);border-radius:10px;padding:clamp(18px,2.4vw,32px);box-shadow:inset 0 3px 10px #000,0 2px 0 var(--shine);min-height:480px;display:flex;flex-direction:column;gap:20px}
-.count{display:flex;justify-content:space-between;gap:12px;font-size:15px}
-.chat{display:grid;gap:9px}
-.chat p{max-width:88%;padding:10px 14px;border-radius:5px;overflow-wrap:anywhere}
-.chat .you{justify-self:end;background:#2a4639}
-.chat .bot{background:var(--plate);color:var(--ink)}
-.chat small{display:block;font-size:13px;opacity:.8}
-.ask{font-weight:700;font-size:18px}
-.machine .btn{border-color:var(--plate);box-shadow:none}
-.truth{border-top:1px solid #45624f;padding-top:18px;animation:drop .35s ease-out}
-.truth strong{display:block;font:800 25px/1.15 var(--wide);font-stretch:108%;margin-bottom:10px}
-.truth table{width:100%;border-collapse:collapse;font:15px/1.4 var(--mono);margin:12px 0}
-.truth th,.truth td{text-align:left;padding:7px 8px;border-bottom:1px solid #35503f;font-weight:400}
-.truth .hot td{background:var(--amber);color:var(--ink)}
-@keyframes drop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.game{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(36px,6vw,110px);align-items:start}
+.machine{border-radius:28px;padding:clamp(20px,2.6vw,38px);background:#0c0d0f;min-height:540px;display:flex;flex-direction:column;gap:22px}
+.count{display:flex;justify-content:space-between;font-size:16px;color:var(--dim)}
+.chat{display:grid;gap:10px}
+.chat p{max-width:86%;padding:11px 18px;border-radius:22px;overflow-wrap:anywhere;justify-self:start}
+.chat .you{justify-self:end;background:#24282d}
+.chat .bot{color:#0a0b0c;background:linear-gradient(170deg,#fff,#c3c9d0)}
+.chat small{display:block;font-size:14px;opacity:.75}
+.ask{font-size:20px;font-weight:600}
+.machine .row{margin-top:0}
+.truth{animation:pour .5s cubic-bezier(.2,.8,.2,1)}
+.truth strong{display:block;font:800 clamp(24px,2.3vw,32px)/1.15 var(--big);letter-spacing:-.04em;margin-bottom:12px}
+.truth table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-variant-numeric:tabular-nums}
+.truth th,.truth td{text-align:left;padding:9px 12px;font-weight:400;border-bottom:1px solid var(--line)}
+.truth th{color:var(--dim);font-size:15px}
+.truth .hot td{color:#1a0500;background:linear-gradient(180deg,#ffb35c,#ff6a1c);border-color:#ff6a1c}
+@keyframes pour{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 
 /* civiclens */
-.case{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4.5vw,72px);margin-top:44px;align-items:start}
-.video{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--ink)}
-.video img,.video iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
-.video span{position:absolute;left:16px;bottom:16px;background:var(--amber);color:var(--ink);font-weight:700;padding:11px 18px;border-radius:5px}
-.case p+p{margin-top:14px}
-.facts{margin:26px 0 28px}
-.facts div{display:grid;grid-template-columns:7.2ch 1fr;gap:18px;align-items:baseline;padding:10px 0;border-bottom:1.5px solid var(--seam)}
-.facts dt{font:800 25px/1.1 var(--wide);font-variant-numeric:tabular-nums}
+.case{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,90px);margin-top:clamp(36px,5vw,72px);align-items:start}
+.video{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:22px;overflow:hidden;background:#0c0d0f}
+.video img,.video iframe{width:100%;height:100%;object-fit:cover;border:0;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}
+.video:hover img{transform:scale(1.03);filter:brightness(.7)}
+.video .btn{position:absolute;left:22px;bottom:22px}.video:hover .btn{background:linear-gradient(180deg,#ffd9a0 0,#ff9038 46%,#f2500f 52%,#ffa552 100%)}
+.case p+p{margin-top:16px}
+.facts{margin:32px 0 6px;display:grid;gap:18px}
+.facts dt{font:800 clamp(30px,3.2vw,46px)/1 var(--big);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.facts dd{color:var(--dim);margin-top:4px}
 
 /* work */
-.group{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.4fr);gap:14px clamp(24px,4vw,64px);margin-top:clamp(44px,5.5vw,76px)}
-.group>div{position:sticky;top:28px;align-self:start}
-.group>div p{margin-top:6px;max-width:28ch;font-size:16px}
-.item{display:grid;grid-template-columns:132px minmax(0,1fr) minmax(0,1.55fr);gap:6px 30px;align-items:start;padding:20px 14px 20px 18px;border-top:1.5px solid var(--seam);border-left:6px solid transparent;margin-left:-18px;transition:background .15s,border-color .15s}
-.item:last-child{border-bottom:1.5px solid var(--seam)}
-.item:hover{background:#b7d3c3;border-left-color:var(--amber)}
-.item small{display:block;font-size:15px;line-height:1.5;margin-top:4px}
-.item p a{white-space:nowrap}
-.wiring{width:132px;height:64px;grid-row:span 2}
-.wiring .needle{transform-origin:66px 56px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
-.item:hover .needle{transform:rotate(26deg)}
-.item:hover .go{opacity:1}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5vw,84px) clamp(24px,4vw,64px);margin-top:clamp(20px,3vw,40px)}
+.tile{position:relative}
+.obj{position:relative;margin:0 -6% 0;perspective:900px}
+.obj img{display:block;width:100%;height:auto;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out,opacity .5s}
+.obj .hot{position:absolute;inset:0;opacity:0;transition:transform .35s ease-out,opacity .9s ease-out}
+.js .tile:not(.cool) .hot,.tile:hover .hot,.tile:focus-within .hot{opacity:1}
+.tile:hover .hot,.tile:focus-within .hot{transition-duration:.35s,.25s}
+.js .tile:not(.cool) .obj>img:first-child{opacity:0}
+.js .tile .hot{transition-duration:.35s,1.5s}
+.tile p{color:#c9ced4;margin:10px 0 8px}.tile small{font-size:15px;color:var(--dim)}
+.tile h3 a{text-decoration:none}.tile h3 a::after{content:"";position:absolute;inset:0}
+.tile p a{position:relative;z-index:1}
 
-/* journey */
-.steps{margin-top:44px}
-.steps li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.4fr);gap:6px clamp(24px,4vw,64px);padding:24px 0;border-top:1.5px solid var(--seam)}
-.steps p{max-width:66ch;margin-top:6px}
+.steps{margin-top:clamp(36px,5vw,72px)}
+.steps li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:6px clamp(24px,4vw,64px);padding:30px 0;border-top:1px solid var(--line)}
+.steps span{color:var(--dim)}.steps p{color:#c9ced4;max-width:62ch;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,8vw,140px);margin-top:clamp(36px,5vw,72px)}
+.two h3{font-size:clamp(23px,2.2vw,32px);margin-bottom:16px}
+.two p{color:#d5d9de;max-width:48ch}.two p+p{margin-top:12px}
 
-/* services */
-.offer{background:var(--blue);color:#fff;border:0;box-shadow:none}
-.offer .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);margin-top:44px}
-.offer h3{font-size:27px;margin-bottom:12px}
-.offer p{max-width:50ch}.offer p+p{margin-top:12px}
-.offer .row{margin-top:24px}
-.offer .btn{background:#fff;color:var(--ink);border-color:#fff}.offer .btn:hover{background:var(--glow)}
-.offer .btn.line{background:transparent;color:#fff}.offer .btn.line:hover{background:#fff;color:var(--ink)}
-.offer :focus-visible{outline-color:#fff;box-shadow:none}
-
-/* contact */
-.end{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px clamp(28px,5vw,80px);align-items:end}
-.mail{display:inline-block;margin-top:26px;font:800 clamp(21px,3.5vw,46px)/1.1 var(--wide);font-stretch:104%;letter-spacing:-.02em;overflow-wrap:anywhere}
-.links li{border-top:1.5px solid var(--seam)}.links li:last-child{border-bottom:1.5px solid var(--seam)}
-.links a{display:block;padding:12px 0}
-footer{background:var(--ink);color:#c5dacd;padding-block:24px;font-size:15px}
-kbd{font:14px var(--mono);border:1px solid currentColor;border-radius:3px;padding:1px 7px}
-
-/* command line */
-dialog{width:min(760px,calc(100vw - 28px));height:min(520px,calc(100dvh - 40px));border:2px solid #45624f;border-radius:8px;background:var(--glass);color:var(--glow);padding:18px;font:15px/1.6 var(--mono)}
-dialog[open]{display:flex;flex-direction:column}
-dialog::backdrop{background:rgba(11,23,19,.7)}
+#contact{position:relative;height:100vh;height:100svh;min-height:560px;padding:0}
+.bye{position:absolute;left:0;right:0;bottom:clamp(24px,5vh,56px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
+.mail{font:500 clamp(18px,2.7vw,38px)/1.2 var(--big);letter-spacing:-.045em;display:block;margin-top:6px}
+.links{display:flex;flex-wrap:wrap;gap:4px 28px}.links a{display:block;padding:10px 0}
+.fine{flex-basis:100%;font-size:15px;color:var(--dim)}
+kbd{font:inherit;border:1px solid #555b62;border-radius:5px;padding:0 8px}
+dialog{width:min(780px,calc(100vw - 28px));height:min(520px,calc(100dvh - 40px));border:0;border-radius:24px;background:#0c0d0f;color:var(--ink);padding:24px;font:16px/1.6 ui-monospace,Consolas,monospace;box-shadow:0 0 0 1px #2c3036,0 40px 120px #000}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(8px)}
 #out{flex:1;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
-dialog form{display:flex;gap:10px;border-top:1px solid #35503f;padding-top:12px;align-items:center}
-#cmd{flex:1;min-width:0;font:inherit;font-size:16px;color:inherit;background:none;border:0;min-height:40px}
-dialog .close{background:none;border:1px solid #5d7a6b;border-radius:4px;min-height:40px;padding:0 14px}
-dialog :focus-visible{outline-color:var(--amber);box-shadow:none}
+dialog form{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+#cmd{flex:1;min-width:0;font:inherit;color:inherit;background:none;border:0;min-height:44px}
+dialog .close{background:#24282d;border:0;border-radius:99px;min-height:44px;padding:0 18px}
 
-@media (max-width:900px){
-  .intro,.game,.case,.group,.offer .two,.end{grid-template-columns:minmax(0,1fr)}
-  .group>div{position:static}.group>div p{max-width:60ch}
-  .steps li{grid-template-columns:minmax(0,1fr)}
-}
+@media (max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.game,.case{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){
-  .map{aspect-ratio:380/440}
-  .node{width:18.4%;height:13%;min-width:0;display:block;text-align:center;padding:0 1px;border-width:1.5px}
-  .node .lamp{display:block;margin:0 auto 2px;width:12px;height:12px;border-width:1.5px}
-  .node b{font-size:12px;font-stretch:76%}.node small{font-size:11px;line-height:1.2}
-  .wire{stroke-width:5}.edge{stroke-width:7.5}.flow{stroke-width:2.4;stroke-dasharray:1 17}
-  .board{padding:24px 8px 10px}
-  .desk{grid-template-columns:auto 1fr;padding:12px 14px}.desk .btn{grid-column:1/-1;justify-content:center}
-  .log{font-size:15px;line-height:1.45;min-height:4.4em}
-  .item{grid-template-columns:104px minmax(0,1fr);gap:4px 18px}
-  .wiring{width:104px;height:50px}
-  .item p{grid-column:2}
-  .machine{min-height:560px}
+  .bench{grid-template-columns:minmax(0,1fr)}.bench .tile{display:block;width:72%;margin:-10px auto 0}
+  body{font-size:17px}nav{justify-content:flex-start;padding-top:12px;gap:0 20px}
+  .intro{flex-direction:column;align-items:start;gap:6px}
+  .two,.steps li{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:minmax(0,1fr);gap:30px}
+  .tile{display:grid;grid-template-columns:124px minmax(0,1fr);gap:16px;align-items:start}.obj{margin:-12px -8px 0 -14px}
+  .tile h3{font-size:18px}.tile p{font-size:16px;line-height:1.5}
+  .node span{font-size:14px}.node small{font-size:13px}
+  .desk{flex-wrap:wrap}.desk p{flex-basis:100%;font-size:16px;line-height:1.4;min-height:2.8em}.desk .btn{min-height:48px}
+  .machine{min-height:600px;border-radius:22px}
 }
-@media (min-width:721px) and (max-width:1000px){.node{padding:0 6px;column-gap:6px}.node b{font-stretch:80%}}
-@media (max-width:350px){.node b{font-size:11px;font-stretch:64%;letter-spacing:-.01em}}
-@media (prefers-reduced-motion:no-preference){
-  .flow{animation:flow 1.3s linear infinite}
-  .item:hover .go{animation:go .7s linear infinite}
-  @keyframes go{to{stroke-dashoffset:-14}}
-  @keyframes flow{to{stroke-dashoffset:-28}}
-  .lit .node{animation:on .3s backwards;animation-delay:calc(var(--i)*70ms)}
-  @keyframes on{from{background:#6f8a7c;color:#6f8a7c}}
-  .node[data-s=failing] .lamp{animation:blink .7s steps(2,jump-none) 6}
-  @keyframes blink{50%{opacity:.25}}
+@media (max-height:560px) and (min-aspect-ratio:1){
+  .node span{top:50%;left:100%;transform:translateY(-50%);text-align:left;font-size:13px;line-height:1.15;padding:0 0 0 5px}.node small{font-size:13px}
+  .desk{bottom:8px}nav{padding-top:8px}.intro{bottom:14px;font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#work">Skip to my work</a>
+<canvas id="c" aria-hidden="true"></canvas>
+<nav aria-label="Page sections"><a href="#work">Work</a><a href="#journey">Experience</a><a href="#services">For businesses</a><a href="Thirth_Patel_Resume.pdf">Résumé</a><a href="#contact">Contact</a></nav>
 
-<header id="hero" class="wrap">
-  <nav aria-label="Page sections"><a href="#work">Work</a><a href="#journey">Experience</a><a href="#services">For businesses</a><a href="Thirth_Patel_Resume.pdf">Résumé</a><a href="#contact">Contact</a></nav>
-  <div class="intro">
-    <h1>Thirth<br>Patel</h1>
-    <p id="about">I build AI systems and web apps, then try to break them before anyone else does. I'm a third-year engineering student in Bengaluru with two internships behind me. <strong>Go on, switch something off.</strong></p>
-  </div>
-  <div class="board" id="board">
-    <i class="screw" style="left:9px;top:9px;--r:20deg"></i><i class="screw" style="right:9px;top:9px;--r:70deg"></i><i class="screw" style="left:9px;bottom:9px;--r:130deg"></i><i class="screw" style="right:9px;bottom:9px;--r:-15deg"></i>
-    <div class="map" id="map" role="group" aria-label="Twelve connected services. Press one to switch it off and see which others fail."></div>
-    <div class="desk">
-      <p class="health"><span>Health</span><output id="health">100%</output></p>
-      <p class="log" id="log" role="status">All 12 services are running. Press any one to switch it off.</p>
-      <button class="btn" type="button" id="fix" disabled>Repair it</button>
+<header id="hero">
+  <div class="view" id="view">
+    <h1>Thirth<br>Patel.</h1>
+    <div class="intro" id="about"><p>I build AI systems and web apps, then try to break them. Student engineer in Bengaluru.</p><p>Scroll to melt it.</p></div>
+    <div class="net" id="net">
+      <div id="map" role="group" aria-label="Twelve connected services. Press one to switch it off and see which others fail."></div>
+      <div class="desk" id="desk"><p><output id="health">100%</output><span id="log" role="status">Hit one and watch what fails.</span></p><button class="btn" type="button" id="fix" disabled>Cool it down</button></div>
     </div>
   </div>
-  <p class="note">This follows the services, links and failure rules of <a href="https://github.com/thirthpatel2-web/cascade-failure-env">Cascade Failure Env</a>, my benchmark where AI agents act as the engineer on call. You can <a href="https://huggingface.co/spaces/ThirthPatel/cascade-failure-env">open the real one on Hugging Face</a>.</p>
 </header>
 
 <main>
+<section>
+  <div class="wrap bench">
+    <div><h2>That was a real benchmark</h2>
+    <p class="lead">Those 12 services, their links and the way failure spreads come from <a href="https://github.com/thirthpatel2-web/cascade-failure-env">Cascade Failure Env</a>. I built it to test whether AI agents can act as the engineer on call. You can <a href="https://huggingface.co/spaces/ThirthPatel/cascade-failure-env">run it on Hugging Face</a>.</p></div>
+    <div class="tile"><div class="obj"><img src="metal/cascade.webp" width="560" height="560" alt="" loading="lazy"><img class="hot" src="metal/cascade-hot.webp" width="560" height="560" alt="" loading="lazy"></div></div>
+  </div>
+</section>
+
 <section id="check">
   <div class="wrap game">
     <div>
       <h2>The bot says it worked. Did it?</h2>
-      <p class="say">A chatbot can sound right and still get it wrong. Read each chat and decide. Then see what the bot really saved.</p>
-      <p class="say">I built <a href="https://github.com/thirthpatel2-web/agent-launch-check">agent-launch-check</a> to catch this. It chats with a bot like a customer, compares the replies with the saved records, and writes a report. These four chats come from its two demo bots, with the phone numbers left out.</p>
-      <div class="row"><a class="btn" href="https://thirthpatel2-web.github.io/agent-launch-check/">See a sample report</a><a class="btn light" href="https://github.com/thirthpatel2-web/agent-launch-check/blob/main/CHECKLIST.md">Read the 30 checks</a></div>
+      <p class="lead">A chatbot can sound right and still get it wrong. Read each chat and decide. Then see what the bot really saved.</p>
+      <p class="lead">I built <a href="https://github.com/thirthpatel2-web/agent-launch-check">agent-launch-check</a> to catch this before customers do. These four chats come from its two demo bots, with the phone numbers left out.</p>
+      <div class="row"><a class="btn" href="https://thirthpatel2-web.github.io/agent-launch-check/">See a sample report</a><a href="https://github.com/thirthpatel2-web/agent-launch-check/blob/main/CHECKLIST.md">Read the 30 checks</a></div>
     </div>
     <div class="machine" id="machine"><noscript>Turn on JavaScript to play this one.</noscript></div>
   </div>
@@ -241,17 +204,16 @@ dialog :focus-visible{outline-color:var(--amber);box-shadow:none}
   <div class="wrap">
     <h2>CivicLens stops people proving the same thing twice</h2>
     <div class="case">
-      <button class="video" id="video" type="button"><img src="civiclens.jpg" width="1200" height="675" alt="" loading="lazy"><span>Play the demo, 6:46</span></button>
+      <button class="video" id="video" type="button"><img src="civiclens.jpg" width="1200" height="675" alt="" loading="lazy"><span class="btn">Play the demo, 6:46</span></button>
       <div>
-        <p>Government departments ask people for the same certificates again and again, because their systems can't talk to each other. With CivicLens, a citizen agrees once and the departments share the verified record. Every step is logged.</p>
-        <p>I was the main developer for Smart India Hackathon 2026, where it placed in the top 142 of my university's internal round.</p>
+        <p>Government departments ask people for the same certificates again and again, because their systems can’t talk to each other. With CivicLens, a citizen agrees once and the departments share the verified record. Every step is logged.</p>
+        <p>I was the main developer for Smart India Hackathon 2026, where it placed in the top 142 of my university’s internal round.</p>
         <dl class="facts">
           <div><dt>768</dt><dd>automated tests</dd></div>
           <div><dt>187</dt><dd>API operations</dd></div>
           <div><dt>38,238</dt><dd>Supreme Court records used to check every case its legal helper cites</dd></div>
-          <div><dt>10</dt><dd>languages for voice and complaints</dd></div>
         </dl>
-        <a class="btn" href="https://github.com/thirthpatel2-web/Civiclens">Read the code</a>
+        <div class="row"><a class="btn" href="https://github.com/thirthpatel2-web/Civiclens">Read the code</a></div>
       </div>
     </div>
   </div>
@@ -259,88 +221,67 @@ dialog :focus-visible{outline-color:var(--amber);box-shadow:none}
 
 <section id="work">
   <div class="wrap">
-    <h2>Everything else I've built</h2>
-    <div class="group">
-      <div><h3>AI agents</h3><p>Testing them, limiting them, and finding out how they fail.</p></div>
-      <ul>
-        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M30,32L58,32" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M30,32L58,32" stroke="#f4fbf6" stroke-width="5"/><path class="go" d="M30,32L58,32" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M66,26L84,26L84,11L104,11" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M66,26L84,26L84,11L104,11" stroke="#f4fbf6" stroke-width="5"/><path class="go" d="M66,26L84,26L84,11L104,11" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M66,32L104,32" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M66,32L104,32" stroke="#f4fbf6" stroke-width="5"/><path class="go" d="M66,32L104,32" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M66,38L84,38L84,53L104,53" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M66,38L84,38L84,53L104,53" stroke="#b92716" stroke-width="5" stroke-dasharray="7 5"/><rect x="4" y="21" width="28" height="22" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><circle cx="18" cy="32" r="5.5" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="16.4" cy="30.1" r="1.5" fill="#fff"/><rect x="57" y="5" width="9" height="54" fill="#14211c" stroke="#14211c" stroke-width="2"/><circle cx="61.5" cy="32" r="4.5" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="60.1" cy="30.4" r="1.3" fill="#fff"/><rect x="102" y="2" width="26" height="18" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><rect x="102" y="23" width="26" height="18" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><rect x="102" y="44" width="26" height="18" rx="2.5" fill="#9db3a6" stroke="#14211c" stroke-width="2"/></svg><h3><a href="https://github.com/thirthpatel2-web/niyantra">niyantra</a></h3><p>A checkpoint between an AI agent and its tools. It sets limits, asks a person before risky actions, and has an emergency stop.<small>Python, MCP</small></p></li>
-        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M42,45L66,45L66,32L90,32" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M42,45L66,45L66,32L90,32" stroke="#b92716" stroke-width="5" stroke-dasharray="7 5"/><rect x="4" y="8" width="40" height="48" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><path d="M11,19h25" stroke="#14211c" stroke-width="2.6"/><path d="M11,28h18" stroke="#14211c" stroke-width="2.6"/><path d="M11,37h22" stroke="#14211c" stroke-width="2.6"/><path d="M11,46h26" stroke="#b92716" stroke-width="2.6"/><circle cx="66" cy="32" r="9" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="63.3" cy="28.9" r="2.5" fill="#fff"/><rect x="90" y="14" width="36" height="36" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><rect x="104" y="20" width="8" height="24" fill="#14211c" stroke="#14211c" stroke-width="2"/><rect x="101" y="32" width="14" height="8" fill="#b92716" stroke="#14211c" stroke-width="2"/></svg><h3><a href="https://github.com/thirthpatel2-web/ot-soc-injection">Can an alert trick an AI guard?</a></h3><p>A simulated plant where attackers hide instructions inside security alerts, tested over 199 runs with two defences.<small>Ollama, Qwen2.5, statistics</small></p></li>
-        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M6,10L126,10" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M6,10L126,10" stroke="#1c4f7c" stroke-width="5"/><path class="go" d="M6,10L126,10" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M8,54L30,54L30,42L54,42L54,30L78,30L78,20L102,20L102,14L124,14" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M8,54L30,54L30,42L54,42L54,30L78,30L78,20L102,20L102,14L124,14" stroke="#e0b21a" stroke-width="5"/><path class="go" d="M8,54L30,54L30,42L54,42L54,30L78,30L78,20L102,20L102,14L124,14" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><circle cx="30" cy="48" r="4.5" fill="#b92716" stroke="#14211c" stroke-width="2"/><circle cx="28.6" cy="46.4" r="1.3" fill="#fff"/><circle cx="54" cy="36" r="4.5" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="52.6" cy="34.4" r="1.3" fill="#fff"/><circle cx="78" cy="25" r="4.5" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="76.7" cy="23.4" r="1.3" fill="#fff"/><circle cx="102" cy="17" r="4.5" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="100.7" cy="15.4" r="1.3" fill="#fff"/></svg><h3><a href="https://github.com/thirthpatel2-web/counterparty">Counterparty</a></h3><p>Remembers past deals to learn which suppliers bluff, then gets graded against a hidden answer key. A team project.<small>Python, Hindsight, FastAPI</small></p></li>
-        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M16,16L98,16" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M16,16L98,16" stroke="#f4fbf6" stroke-width="5"/><path class="go" d="M16,16L98,16" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M16,48L62,48L62,27L74,27" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M16,48L62,48L62,27L74,27" stroke="#b92716" stroke-width="5" stroke-dasharray="7 5"/><path d="M62,48L98,48" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M62,48L98,48" stroke="#e0b21a" stroke-width="5"/><path class="go" d="M62,48L98,48" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><circle cx="13" cy="16" r="8" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="10.6" cy="13.2" r="2.2" fill="#fff"/><circle cx="13" cy="48" r="8" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="10.6" cy="45.2" r="2.2" fill="#fff"/><rect x="96" y="5" width="30" height="22" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><rect x="96" y="37" width="30" height="22" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><circle cx="111" cy="16" r="5.5" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="109.3" cy="14.1" r="1.5" fill="#fff"/><circle cx="111" cy="48" r="5.5" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="109.3" cy="46.1" r="1.5" fill="#fff"/></svg><h3><a href="https://github.com/thirthpatel2-web/booking-demo">Booking demo</a></h3><p>Two people ask for one slot at the same moment. One gets it and the other is offered new times.<small>Node.js, PostgreSQL</small></p></li>
-      </ul>
-    </div>
-    <div class="group">
-      <div><h3>Products</h3><p>Full apps, each built around a real problem.</p></div>
-      <ul>
-        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M30,32L58,32" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M30,32L58,32" stroke="#e0b21a" stroke-width="5"/><path class="go" d="M30,32L58,32" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M74,32L88,32L88,13L102,13" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M74,32L88,32L88,13L102,13" stroke="#e0b21a" stroke-width="5"/><path class="go" d="M74,32L88,32L88,13L102,13" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M88,32L88,51L102,51" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M88,32L88,51L102,51" stroke="#e0b21a" stroke-width="5"/><path class="go" d="M88,32L88,51L102,51" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><rect x="4" y="18" width="28" height="28" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><path d="M11,32l7,-8l7,8l-7,8z" fill="#b92716"/><circle cx="66" cy="32" r="10" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="63.0" cy="28.5" r="2.8" fill="#fff"/><circle cx="110" cy="13" r="9" fill="#f4fbf6" stroke="#14211c" stroke-width="2"/><circle cx="107.3" cy="9.8" r="2.5" fill="#fff"/><circle cx="110" cy="51" r="9" fill="#f4fbf6" stroke="#14211c" stroke-width="2"/><circle cx="107.3" cy="47.9" r="2.5" fill="#fff"/></svg><h3><a href="https://github.com/thirthpatel2-web/lineage">Lineage</a></h3><p>Finds who designed a handmade item from a photo and pays them a share. Built for the PayPal AI Hackathon, sandbox payments only.<small>CLIP, Gemini, PayPal, MCP</small></p></li>
-        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><rect x="4" y="4" width="124" height="56" rx="3" fill="#1c4f7c" stroke="#14211c" stroke-width="2"/><path d="M4,42L34,34L52,46L88,22L128,30M44,4L52,46L60,60" stroke="#8fb3cf" stroke-width="2"/><circle cx="86" cy="26" r="17" fill="#f2a413" opacity=".35"/><circle cx="86" cy="26" r="11" fill="#f2a413" opacity=".6"/><circle cx="86" cy="26" r="5.5" fill="#b92716" stroke="#14211c" stroke-width="2"/><circle cx="84.3" cy="24.1" r="1.5" fill="#fff"/><circle cx="32" cy="20" r="5.5" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="30.4" cy="18.1" r="1.5" fill="#fff"/><circle cx="28" cy="48" r="5.5" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="26.4" cy="46.1" r="1.5" fill="#fff"/><circle cx="116" cy="46" r="5.5" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="114.3" cy="44.1" r="1.5" fill="#fff"/></svg><h3><a href="https://github.com/thirthpatel2-web/disaster-intel">IRIS</a></h3><p>A disaster dashboard for Indian cities, with risk levels, early warnings, evacuation plans and a live map.<small>FastAPI, WebSockets, Leaflet</small></p></li>
-        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M26,56A40,40 0 0 1 106,56" stroke="#14211c" stroke-width="17"/><path d="M26,56A40,40 0 0 1 46,21.4" stroke="#3aa869" stroke-width="13"/><path d="M46,21.4A40,40 0 0 1 86,21.4" stroke="#f2a413" stroke-width="13"/><path d="M86,21.4A40,40 0 0 1 106,56" stroke="#b92716" stroke-width="13"/><path class="needle" d="M66,56L93,29" stroke="#14211c" stroke-width="5"/><circle cx="66" cy="56" r="6.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><circle cx="64.0" cy="53.7" r="1.8" fill="#fff"/></svg><h3><a href="https://github.com/thirthpatel2-web/disastershield-ai">DisasterShield AI</a></h3><p>A disaster-response console with simulations and SOS alerts. <a href="https://thirthpatel2-web.github.io/disastershield-ai/">Open it live</a><small>React, Vite, Groq</small></p></li>
-        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M26,44L98,44" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M26,44L98,44" stroke="#f4fbf6" stroke-width="5"/><path class="go" d="M26,44L98,44" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M60,44L60,14L98,14" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M60,44L60,14L98,14" stroke="#b92716" stroke-width="5"/><path class="go" d="M60,44L60,14L98,14" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><rect x="4" y="34" width="26" height="20" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><circle cx="60" cy="44" r="9" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="57.3" cy="40.9" r="2.5" fill="#fff"/><rect x="98" y="4" width="28" height="20" rx="2.5" fill="#b92716" stroke="#14211c" stroke-width="2"/><path d="M112,8v12M106,14h12" stroke="#fff" stroke-width="4"/><rect x="98" y="34" width="28" height="20" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><circle cx="112" cy="44" r="5.5" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="110.3" cy="42.1" r="1.5" fill="#fff"/></svg><h3><a href="https://github.com/thirthpatel2-web/EthicaMind">EthicaMind</a></h3><p>A wellness chat that checks for signs of crisis before the AI answers, and shows a help screen instead if it finds any.<small>Gemini, Flask, React</small></p></li>
-        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M10,32L122,32" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M10,32L122,32" stroke="#f4fbf6" stroke-width="5"/><path class="go" d="M10,32L122,32" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><circle cx="14" cy="32" r="8" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="11.6" cy="29.2" r="2.2" fill="#fff"/><circle cx="40" cy="32" r="8" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="37.6" cy="29.2" r="2.2" fill="#fff"/><circle cx="66" cy="32" r="8" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="63.6" cy="29.2" r="2.2" fill="#fff"/><circle cx="92" cy="32" r="8" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="89.6" cy="29.2" r="2.2" fill="#fff"/><circle cx="118" cy="32" r="8" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><circle cx="115.6" cy="29.2" r="2.2" fill="#fff"/></svg><h3><a href="https://github.com/thirthpatel2-web/job-listing-portal">JobConnect</a></h3><p>A job portal for seekers and employers, built during my internship at Amdox.<small>Node.js, Express, JWT</small></p></li>
-      </ul>
-    </div>
-    <div class="group">
-      <div><h3>Machine learning and research</h3><p>Small experiments, with results that didn't always go my way.</p></div>
-      <ul>
-        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M30,32L58,32L58,20L98,20" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M30,32L58,32L58,20L98,20" stroke="#1c4f7c" stroke-width="5"/><path class="go" d="M30,32L58,32L58,20L98,20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M58,32L58,44L98,44" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M58,32L58,44L98,44" stroke="#1c4f7c" stroke-width="5"/><path class="go" d="M58,32L58,44L98,44" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><circle cx="17" cy="32" r="11" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="13.7" cy="28.1" r="3.1" fill="#fff"/><rect x="96" y="1.0" width="32" height="11" rx="2.5" fill="#9db3a6" stroke="#14211c" stroke-width="2"/><rect x="96" y="13.6" width="32" height="11" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><rect x="96" y="26.2" width="32" height="11" rx="2.5" fill="#9db3a6" stroke="#14211c" stroke-width="2"/><rect x="96" y="38.8" width="32" height="11" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><rect x="96" y="51.4" width="32" height="11" rx="2.5" fill="#9db3a6" stroke="#14211c" stroke-width="2"/></svg><h3><a href="https://github.com/thirthpatel2-web/federated-ann-rag">Searching data you can't merge</a></h3><p>Measures how much search quality is lost when 66,581 passages must stay in separate places.<small>Faiss, HNSW, HotpotQA</small></p></li>
-        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><rect x="4" y="11" width="38" height="42" rx="2.5" fill="#e9b7a4" stroke="#14211c" stroke-width="2"/><circle cx="23" cy="32" r="9" fill="#c4634c"/><rect x="11" y="20" width="24" height="24" stroke="#14211c" stroke-width="2.2" stroke-dasharray="4 3"/><rect x="47" y="11" width="38" height="42" rx="2.5" fill="#9cc6bd" stroke="#14211c" stroke-width="2"/><circle cx="66" cy="32" r="9" fill="#2f766f"/><rect x="54" y="20" width="24" height="24" stroke="#14211c" stroke-width="2.2" stroke-dasharray="4 3"/><rect x="90" y="11" width="38" height="42" rx="2.5" fill="#f4d9cc" stroke="#14211c" stroke-width="2"/><circle cx="109" cy="32" r="9" fill="#8d2c1b"/><rect x="97" y="20" width="24" height="24" stroke="#14211c" stroke-width="2.2" stroke-dasharray="4 3"/></svg><h3><a href="https://github.com/thirthpatel2-web/kvasir-yolo-colour">Does a colour filter help find polyps?</a></h3><p>Trained one detector on three versions of the same medical images. The simple colour filter did not help in this small test.<small>YOLOv8, OpenCV</small></p></li>
-        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M40,24L92,24" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M40,24L92,24" stroke="#1c4f7c" stroke-width="5"/><path class="go" d="M40,24L92,24" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M40,42L92,42" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M40,42L92,42" stroke="#1c4f7c" stroke-width="5"/><path class="go" d="M40,42L92,42" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><rect x="6" y="10" width="38" height="44" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><rect x="88" y="10" width="38" height="44" rx="2.5" fill="#cfe3d7" stroke="#14211c" stroke-width="2"/><circle cx="25" cy="24" r="7" fill="#b92716" stroke="#14211c" stroke-width="2"/><circle cx="22.9" cy="21.6" r="2.0" fill="#fff"/><circle cx="107" cy="24" r="7" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="104.9" cy="21.6" r="2.0" fill="#fff"/><path d="M15,43h20" stroke="#14211c" stroke-width="2.6"/><path d="M97,43h20" stroke="#14211c" stroke-width="2.6"/></svg><h3><a href="https://github.com/thirthpatel2-web/SentinelTwin">SentinelTwin</a></h3><p>A software copy of each sensor in a simulated network, used to tell an attack from a broken part.<small>Python, MQTT</small></p></li>
-        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M46,4H86L128,60H4Z" fill="#3b4a43" stroke="#14211c" stroke-width="2"/><path d="M66,8v9M66,24v11M66,43v15" stroke="#f4fbf6" stroke-width="3.5"/><ellipse cx="91" cy="41" rx="11" ry="5.5" fill="#14211c"/><rect x="75" y="31" width="32" height="20" stroke="#f2a413" stroke-width="3"/></svg><h3><a href="https://github.com/thirthpatel2-web/Road_scan_AI-">RoadScan AI</a></h3><p>Finds potholes in a road photo and grades the road.<small>OpenCV, Flask, TensorFlow</small></p></li>
-        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><rect x="4" y="10" width="30" height="44" rx="2.5" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><path d="M10,20h18" stroke="#14211c" stroke-width="2.6"/><path d="M10,28h13" stroke="#14211c" stroke-width="2.6"/><path d="M10,36h18" stroke="#14211c" stroke-width="2.6"/><path d="M10,44h10" stroke="#14211c" stroke-width="2.6"/><rect x="46" y="5.0" width="38" height="7.5" fill="#f4fbf6" stroke="#14211c" stroke-width="2"/><rect x="46" y="16.4" width="54" height="7.5" fill="#f4fbf6" stroke="#14211c" stroke-width="2"/><rect x="46" y="27.8" width="80" height="7.5" fill="#f2a413" stroke="#14211c" stroke-width="2"/><rect x="46" y="39.2" width="30" height="7.5" fill="#f4fbf6" stroke="#14211c" stroke-width="2"/><rect x="46" y="50.6" width="46" height="7.5" fill="#f4fbf6" stroke="#14211c" stroke-width="2"/></svg><h3><a href="https://github.com/thirthpatel2-web/AI-Resume_Analyser">Signal</a></h3><p>Compares a résumé with 25 job roles and explains the score.<small>scikit-learn, Flask</small></p></li>
-        <li class="item"><svg class="wiring" viewBox="0 0 132 64" fill="none" aria-hidden="true"><path d="M20,32L50,32L50,10L118,10" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M20,32L50,32L50,10L118,10" stroke="#f4fbf6" stroke-width="5"/><path class="go" d="M20,32L50,32L50,10L118,10" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M50,32L50,54L118,54" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M50,32L50,54L118,54" stroke="#f4fbf6" stroke-width="5"/><path class="go" d="M50,32L50,54L118,54" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><path d="M20,32L118,32" stroke="#14211c" stroke-width="7" opacity=".28"/><path d="M20,32L118,32" stroke="#e0b21a" stroke-width="5"/><path class="go" d="M20,32L118,32" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 13" opacity="0"/><circle cx="17" cy="32" r="10" fill="#f2a413" stroke="#14211c" stroke-width="2"/><circle cx="14.0" cy="28.5" r="2.8" fill="#fff"/><circle cx="118" cy="10" r="6" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><circle cx="116.2" cy="7.9" r="1.7" fill="#fff"/><circle cx="118" cy="32" r="8" fill="#3aa869" stroke="#14211c" stroke-width="2"/><circle cx="115.6" cy="29.2" r="2.2" fill="#fff"/><circle cx="118" cy="54" r="6" fill="#eef5f0" stroke="#14211c" stroke-width="2"/><circle cx="116.2" cy="51.9" r="1.7" fill="#fff"/></svg><h3><a href="https://github.com/thirthpatel2-web/Skillsense">SkillSense</a></h3><p>Suggests a career track from a résumé and what to learn next.<small>scikit-learn, Flask</small></p></li>
-      </ul>
-    </div>
+    <h2>More things I’ve built</h2>
+    <ul class="tiles">
+      <li class="tile"><div class="obj"><img src="metal/niyantra.webp" width="560" height="560" alt="" loading="lazy"><img class="hot" src="metal/niyantra-hot.webp" width="560" height="560" alt="" loading="lazy"></div><div><h3><a href="https://github.com/thirthpatel2-web/niyantra">niyantra</a></h3><p>A checkpoint between an AI agent and its tools. It sets limits, asks a person before risky actions, and has an emergency stop.</p><small>Python, MCP</small></div></li>
+      <li class="tile"><div class="obj"><img src="metal/booking.webp" width="560" height="560" alt="" loading="lazy"><img class="hot" src="metal/booking-hot.webp" width="560" height="560" alt="" loading="lazy"></div><div><h3><a href="https://github.com/thirthpatel2-web/booking-demo">Booking demo</a></h3><p>20 people ask for one slot at the same moment. One gets it, and the rest are told it’s taken.</p><small>Node.js, PostgreSQL</small></div></li>
+      <li class="tile"><div class="obj"><img src="metal/lineage.webp" width="560" height="560" alt="" loading="lazy"><img class="hot" src="metal/lineage-hot.webp" width="560" height="560" alt="" loading="lazy"></div><div><h3><a href="https://github.com/thirthpatel2-web/lineage">Lineage</a></h3><p>Finds who designed a handmade item from a photo and pays them a share. Built for the PayPal AI Hackathon, sandbox payments only.</p><small>CLIP, Gemini, PayPal, MCP</small></div></li>
+      <li class="tile"><div class="obj"><img src="metal/otsoc.webp" width="560" height="560" alt="" loading="lazy"><img class="hot" src="metal/otsoc-hot.webp" width="560" height="560" alt="" loading="lazy"></div><div><h3><a href="https://github.com/thirthpatel2-web/ot-soc-injection">Can an alert trick an AI guard?</a></h3><p>A simulated plant where attackers hide instructions inside security alerts. 199 runs, two defences.</p><small>Ollama, Qwen2.5, statistics</small></div></li>
+      <li class="tile"><div class="obj"><img src="metal/counterparty.webp" width="560" height="560" alt="" loading="lazy"><img class="hot" src="metal/counterparty-hot.webp" width="560" height="560" alt="" loading="lazy"></div><div><h3><a href="https://github.com/thirthpatel2-web/counterparty">Counterparty</a></h3><p>Remembers past deals to learn which suppliers bluff, then gets graded against a hidden answer key. A team project.</p><small>Python, Hindsight, FastAPI</small></div></li>
+      <li class="tile"><div class="obj"><img src="metal/iris.webp" width="560" height="560" alt="" loading="lazy"><img class="hot" src="metal/iris-hot.webp" width="560" height="560" alt="" loading="lazy"></div><div><h3><a href="https://github.com/thirthpatel2-web/disaster-intel">IRIS</a></h3><p>A disaster dashboard for Indian cities, with risk levels, early warnings, evacuation plans and a live map.</p><small>FastAPI, WebSockets, Leaflet</small></div></li>
+      <li class="tile"><div class="obj"><img src="metal/ethicamind.webp" width="560" height="560" alt="" loading="lazy"><img class="hot" src="metal/ethicamind-hot.webp" width="560" height="560" alt="" loading="lazy"></div><div><h3><a href="https://github.com/thirthpatel2-web/EthicaMind">EthicaMind</a></h3><p>A wellness chat that checks for signs of crisis before the AI answers, and shows a help screen if it finds any.</p><small>Gemini, Flask, React</small></div></li>
+      <li class="tile"><div class="obj"><img src="metal/disaster.webp" width="560" height="560" alt="" loading="lazy"><img class="hot" src="metal/disaster-hot.webp" width="560" height="560" alt="" loading="lazy"></div><div><h3><a href="https://github.com/thirthpatel2-web/disastershield-ai">DisasterShield AI</a></h3><p>A disaster-response console with simulations and SOS alerts. <a href="https://thirthpatel2-web.github.io/disastershield-ai/">Open it live</a></p><small>React, Vite, Groq</small></div></li>
+      <li class="tile"><div class="obj"><img src="metal/federated.webp" width="560" height="560" alt="" loading="lazy"><img class="hot" src="metal/federated-hot.webp" width="560" height="560" alt="" loading="lazy"></div><div><h3><a href="https://github.com/thirthpatel2-web/federated-ann-rag">Searching data you can’t merge</a></h3><p>Measures how much search quality is lost when 66,581 passages must stay in separate places.</p><small>Faiss, HNSW, HotpotQA</small></div></li>
+      <li class="tile"><div class="obj"><img src="metal/polyp.webp" width="560" height="560" alt="" loading="lazy"><img class="hot" src="metal/polyp-hot.webp" width="560" height="560" alt="" loading="lazy"></div><div><h3><a href="https://github.com/thirthpatel2-web/kvasir-yolo-colour">Does a colour filter help find polyps?</a></h3><p>One detector, trained on three versions of the same medical images. The simple filter didn’t help in this small test.</p><small>YOLOv8, OpenCV</small></div></li>
+      <li class="tile"><div class="obj"><img src="metal/twin.webp" width="560" height="560" alt="" loading="lazy"><img class="hot" src="metal/twin-hot.webp" width="560" height="560" alt="" loading="lazy"></div><div><h3><a href="https://github.com/thirthpatel2-web/SentinelTwin">SentinelTwin</a></h3><p>A software copy of each sensor in a simulated network, used to tell an attack from a broken part.</p><small>Python, MQTT</small></div></li>
+      <li class="tile"><div class="obj"><img src="metal/road.webp" width="560" height="560" alt="" loading="lazy"><img class="hot" src="metal/road-hot.webp" width="560" height="560" alt="" loading="lazy"></div><div><h3><a href="https://github.com/thirthpatel2-web/Road_scan_AI-">RoadScan AI</a></h3><p>Finds potholes in a road photo and grades the road.</p><small>OpenCV, Flask, TensorFlow</small></div></li>
+      <li class="tile"><div class="obj"><img src="metal/jobs.webp" width="560" height="560" alt="" loading="lazy"><img class="hot" src="metal/jobs-hot.webp" width="560" height="560" alt="" loading="lazy"></div><div><h3><a href="https://github.com/thirthpatel2-web/job-listing-portal">JobConnect</a></h3><p>A job portal for seekers and employers, built during my internship at Amdox.</p><small>Node.js, Express, JWT</small></div></li>
+      <li class="tile"><div class="obj"><img src="metal/signal.webp" width="560" height="560" alt="" loading="lazy"><img class="hot" src="metal/signal-hot.webp" width="560" height="560" alt="" loading="lazy"></div><div><h3><a href="https://github.com/thirthpatel2-web/AI-Resume_Analyser">Signal</a></h3><p>Compares a résumé with 25 job roles and explains the score.</p><small>scikit-learn, Flask</small></div></li>
+      <li class="tile"><div class="obj"><img src="metal/skills.webp" width="560" height="560" alt="" loading="lazy"><img class="hot" src="metal/skills-hot.webp" width="560" height="560" alt="" loading="lazy"></div><div><h3><a href="https://github.com/thirthpatel2-web/Skillsense">SkillSense</a></h3><p>Suggests a career track from a résumé and what to learn next.</p><small>scikit-learn, Flask</small></div></li>
+    </ul>
   </div>
 </section>
 
 <section id="journey">
   <div class="wrap">
-    <h2>Where I've worked and studied</h2>
+    <h2>Where I’ve worked and studied</h2>
     <ol class="steps">
       <li><span>July to September 2026</span><div><h3>Full-stack web development intern, Technofenatics (Sattix)</h3><p>Added features to a live PHP and SQLite product. I made community links editable by admins without a code release, and fixed pages that kept showing old content.</p></div></li>
       <li><span>January to February 2026</span><div><h3>Web development intern, Amdox Technologies</h3><p>Built the JobConnect portal, with logins, separate roles and a five-stage hiring process.</p></div></li>
       <li><span>2024 to 2028</span><div><h3>B.Tech in Information Science and Engineering (AI and Robotics)</h3><p>Presidency University, Bengaluru. CGPA 8.90.</p></div></li>
     </ol>
-    <div class="row" style="margin-top:20px" id="resume"><a class="btn" href="Thirth_Patel_Resume.pdf">Open my résumé (PDF)</a><a class="btn light" href="Thirth_Patel_Resume.docx">Word version</a></div>
+    <div class="row" id="resume"><a class="btn" href="Thirth_Patel_Resume.pdf">Open my résumé (PDF)</a><a href="Thirth_Patel_Resume.docx">Word version</a></div>
   </div>
 </section>
 
-<section id="services" class="offer">
+<section id="services">
   <div class="wrap">
-    <h2>Two things I can do for your business</h2>
+    <h2>Put me to work on yours</h2>
     <div class="two">
       <div>
-        <h3>Test your chatbot before launch</h3>
-        <p>I act like your customers. I ask awkward questions, book the same slot twice, and try to see someone else's details. Then I check what the bot really saved.</p>
+        <h3>I test your chatbot before launch</h3>
+        <p>I act like your customers. I ask awkward questions, book the same slot twice, and try to see someone else’s details. Then I check what the bot really saved.</p>
         <p>You get a written report with what failed, how to see it yourself, and what to fix first. I only test with your written permission.</p>
-        <div class="row"><a class="btn" href="mailto:thirthpatel2@gmail.com?subject=Please%20test%20my%20chatbot">Ask for a check</a><a class="btn line" href="https://thirthpatel2-web.github.io/agent-launch-check/">Sample report</a></div>
+        <div class="row"><a class="btn" href="mailto:thirthpatel2@gmail.com?subject=Please%20test%20my%20chatbot">Ask for a check</a><a href="https://thirthpatel2-web.github.io/agent-launch-check/">Sample report</a></div>
       </div>
       <div>
-        <h3>Build a small website</h3>
+        <h3>I build you a small website</h3>
         <p>One clear page for a cafe, clinic, homestay or studio. It shows your menu or services, opening hours and location, and customers can send an order on WhatsApp.</p>
         <p>The sample is a cafe I made up, so you can try everything on it.</p>
-        <div class="row"><a class="btn" href="mailto:thirthpatel2@gmail.com?subject=A%20website%20for%20my%20business">Ask for a website</a><a class="btn line" href="samples/cafe/">Open the sample cafe</a></div>
+        <div class="row"><a class="btn" href="mailto:thirthpatel2@gmail.com?subject=A%20website%20for%20my%20business">Ask for a website</a><a href="samples/cafe/">Open the sample cafe</a></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap end">
-    <div>
-      <h2>Hiring, or have something to break?</h2>
-      <a class="mail" href="mailto:thirthpatel2@gmail.com">thirthpatel2@gmail.com</a>
-    </div>
-    <ul class="links">
-      <li><a href="https://github.com/thirthpatel2-web">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/thirth-patel-a23aa0339">LinkedIn</a></li>
-      <li><a href="https://huggingface.co/ThirthPatel">Hugging Face</a></li>
-    </ul>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap">Made by Thirth Patel in plain HTML, CSS and JavaScript. Press <kbd>/</kbd> for a command line.</div></footer>
+<footer id="contact">
+  <div class="wrap bye">
+    <p>Hiring, or have something to break?<a class="mail" href="mailto:thirthpatel2@gmail.com">thirthpatel2@gmail.com</a></p>
+    <ul class="links"><li><a href="https://github.com/thirthpatel2-web">GitHub</a></li><li><a href="https://www.linkedin.com/in/thirth-patel-a23aa0339">LinkedIn</a></li><li><a href="https://huggingface.co/ThirthPatel">Hugging Face</a></li></ul>
+    <p class="fine">Press <kbd>/</kbd> for a command line.</p>
+  </div>
+</footer>
 
 <dialog id="shell" aria-label="Command line">
   <div id="out" aria-live="polite"></div>
@@ -352,71 +293,31 @@ const $ = id => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
-/* ---- The board. Services, links, weights and rules match environment/simulator.py in cascade-failure-env. ---- */
-const N = { // name, x, y, weight
-  gateway:['Gateway',110,275,1], auth:['Login',410,55,.9], user:['Users',410,165,.8], search:['Search',410,275,.6], order:['Orders',410,385,.8],
-  cache:['Cache',740,165,.85], pay:['Payments',740,275,.95], stock:['Stock',740,385,.7], queue:['Queue',740,495,.75],
-  db:['Main data',1080,165,1], copy:['Data copy',1080,385,.7], notify:['Alerts',1080,495,.5] };
-const WHITE = '#f4fbf6', BLUE = '#1c4f7c', YELLOW = '#e0b21a'; // requests, stored data, events
-const E = [
-  ['gateway','auth',WHITE,[200,257,236,257,236,55,320,55]], ['gateway','user',WHITE,[200,267,268,267,268,165,320,165]],
-  ['gateway','search',WHITE,[200,278,320,278]], ['gateway','order',WHITE,[200,293,252,293,252,385,320,385]],
-  ['auth','user',WHITE,[410,87,410,133]], ['order','pay',WHITE,[500,373,560,373,560,285,650,285]], ['order','stock',WHITE,[500,385,650,385]],
-  ['order','queue',YELLOW,[500,397,560,397,560,495,650,495]], ['queue','notify',YELLOW,[830,495,990,495]],
-  ['user','cache',BLUE,[500,173,650,173]], ['user','db',BLUE,[500,155,540,155,540,55,1080,55,1080,133]], ['search','cache',BLUE,[500,265,606,265,606,185,650,185]],
-  ['cache','db',BLUE,[830,160,990,160]], ['pay','db',BLUE,[830,275,910,275,910,180,990,180]], ['db','copy',BLUE,[1080,197,1080,353]], ['stock','copy',BLUE,[830,385,990,385]] ];
+/* ---- Services, links, weights and rules match environment/simulator.py in cascade-failure-env. ---- */
+const N = { // name, weight, column, row, depth. Eleven letters and a full stop become these twelve.
+  gateway:['Gateway',1,0,2,.2], auth:['Login',.9,1,0,-.4], user:['Users',.8,1,1.33,.3], search:['Search',.6,1,2.67,-.2], order:['Orders',.8,1,4,.3],
+  cache:['Cache',.85,2,.5,.2], pay:['Payments',.95,2,1.65,-.4], stock:['Stock',.7,2,2.8,.2], queue:['Queue',.75,2,3.95,-.2],
+  db:['Main data',1,3,.7,.3], copy:['Data copy',.7,3,2.3,-.2], notify:['Alerts',.5,3,3.9,.2] };
+const E = [['gateway','auth'],['gateway','user'],['gateway','order'],['gateway','search'],['auth','user'],['order','pay'],['order','stock'],['order','queue'],
+  ['pay','db'],['user','cache'],['user','db'],['search','cache'],['cache','db'],['db','copy'],['queue','notify'],['stock','copy']];
 const LEVEL = { running:1, slow:.6, failing:.3, off:0 };
-const state = Object.fromEntries(Object.keys(N).map(k => [k, 'running']));
-const narrow = matchMedia('(max-width:720px)');
-const map = $('map'), nodes = {}, lines = [];
-let job = 0; // a newer action cancels the older one
+const state = Object.fromEntries(Object.keys(N).map(k => [k, 'running'])), nodes = {};
+let job = 0, metal = null; // a newer action cancels the older one
 
-// On phones the board is turned on its side, so signals run from top to bottom.
-const A = [20,200,320,500,650,830,990,1170], B = [4,60,120,176,250,306,380,436];
-const down = x => { let i = 0; while (i < 6 && x > A[i + 1]) i++; return B[i] + (x - A[i]) / (A[i + 1] - A[i]) * (B[i + 1] - B[i]); };
-const at = (x, y) => narrow.matches ? [(y - 55) / 110 * 76 + 38, down(x)] : [x, y];
-
-function build() {
-  const [w, h] = narrow.matches ? [380, 440] : [1200, 545];
-  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('aria-hidden', 'true');
-  lines.length = 0;
-  for (const [from, to, colour, p] of E) {
-    const g = document.createElementNS(ns, 'g'); let d = '';
-    for (let i = 0; i < p.length; i += 2) d += (i ? 'L' : 'M') + at(p[i], p[i + 1]).map(v => v.toFixed(1)).join(' ');
-    for (const c of ['edge', 'wire', 'flow']) { const q = document.createElementNS(ns, 'path'); q.setAttribute('class', c); q.setAttribute('d', d); g.append(q); }
-    g.style.setProperty('--c', colour); svg.append(g); lines.push([from, to, g]);
-  }
-  map.replaceChildren(svg);
-  Object.entries(N).forEach(([k, [name, x, y]], i) => {
-    const b = el('button', 'node'), t = el('span'); b.type = 'button';
-    const [px, py] = at(x, y);
-    b.style.cssText = `left:${px / w * 100}%;top:${py / h * 100}%;--i:${i}`;
-    t.append(el('b', '', name), el('small')); b.append(el('i', 'lamp'), t);
-    b.onclick = () => press(k); nodes[k] = b; map.append(b);
-  });
-  paint();
-}
+for (const k in N) { const b = el('button', 'node'), t = el('span'); b.type = 'button'; t.append(el('b', '', N[k][0]), el('small')); b.append(t); b.onclick = () => press(k); nodes[k] = b; $('map').append(b); }
 function paint() {
   let sum = 0, all = 0;
-  for (const k in N) {
-    const s = state[k]; nodes[k].dataset.s = s; nodes[k].querySelector('small').textContent = s;
-    sum += LEVEL[s] * N[k][3]; all += N[k][3];
-  }
-  for (const [from, , g] of lines) g.setAttribute('class', 'e' + (state[from] === 'off' ? ' stop' : state[from] === 'failing' ? ' bad' : ''));
-  $('health').textContent = Math.round(sum / all * 100) + '%';
-  $('board').style.setProperty('--dark', ((1 - sum / all) * .62).toFixed(2));
-  $('fix').disabled = sum === all;
+  for (const k in N) { const s = state[k]; nodes[k].dataset.s = s; nodes[k].querySelector('small').textContent = s; metal?.state(k, s); sum += LEVEL[s] * N[k][1]; all += N[k][1]; }
+  $('health').textContent = Math.round(sum / all * 100) + '%'; $('fix').disabled = sum === all;
 }
 const wait = ms => new Promise(r => setTimeout(r, still.matches ? 0 : ms));
 const say = t => { $('log').textContent = t; };
-
 async function press(k) {
   const me = ++job;
-  if (state[k] === 'off') { say(`${N[k][0]} is already off. Press "Repair it" to bring everything back.`); return; }
+  if (state[k] === 'off') { say(`${N[k][0]} is already off.`); return; }
   state[k] = 'off'; paint(); say(`${N[k][0]} is off.`);
   for (;;) { // one step at a time: off makes the next one fail, failing slows the one after
-    await wait(520); if (me !== job) return;
+    await wait(650); if (me !== job) return;
     const next = {};
     for (const [from, to] of E) {
       if (state[from] === 'off' && !['off', 'failing'].includes(state[to])) next[to] = 'failing';
@@ -425,22 +326,79 @@ async function press(k) {
     if (!Object.keys(next).length) break;
     Object.assign(state, next); paint();
   }
-  const off = Object.values(state).filter(s => s === 'off').length, hit = Object.values(state).filter(s => s === 'failing' || s === 'slow').length;
+  const v = Object.values(state), off = v.filter(s => s === 'off').length, hit = v.filter(s => s === 'failing' || s === 'slow').length;
   const lead = off === 1 ? `You switched off ${N[k][0]}.` : `${off} services are off.`;
-  say(hit ? `${lead} ${hit} other${hit > 1 ? 's are' : ' is'} failing or slow.` : `${lead} Nothing else depends on it here, so the rest keep running.`);
+  say(hit ? `${lead} ${hit} other${hit > 1 ? 's are' : ' is'} failing or slow.` : `${lead} Nothing else depends on it here.`);
 }
 $('fix').onclick = async () => { // same order as the benchmark's simple agent: off first, then failing, then slow
   const me = ++job, up = { off: 'failing', failing: 'slow', slow: 'running' }; let steps = 0;
-  $('fix').disabled = true;
   for (const s of ['off', 'failing', 'slow']) for (let k; (k = Object.keys(N).find(n => state[n] === s));) {
-    say(`${s === 'off' ? 'Restarting' : 'Adding capacity to'} ${N[k][0]}.`);
-    state[k] = up[s]; steps++; paint(); $('fix').disabled = true;
-    await wait(210); if (me !== job) { paint(); return; }
+    say(`${s === 'off' ? 'Restarting' : 'Cooling'} ${N[k][0]}.`); state[k] = up[s]; steps++; paint();
+    await wait(170); if (me !== job) return;
   }
-  say(`All 12 services are running again. That took ${steps} repairs.`); paint();
+  say(`All 12 are running again. That took ${steps} repairs.`);
 };
-build(); map.classList.add('lit'); setTimeout(() => map.classList.remove('lit'), 1500);
-narrow.addEventListener('change', build);
+paint();
+
+/* ---- The metal: a name, then a network, then a name again at the end of the page. ---- */
+const X = [-3.7, -1.25, 1.25, 3.7];
+const ORDER = 'gateway auth user cache pay db search order stock queue copy notify'.split(' '); // which letter becomes which service: the shortest trips
+const spot = (id, tall) => { const [, , c, r, z] = N[id]; return tall ? [(r - 2) * .98, 2.78 - c * 1.85, z] : [X[c], 2.05 - r * 1.03, z]; };
+const room = () => [16, $('desk').offsetHeight + parseFloat(getComputedStyle($('desk')).bottom) + (matchMedia('(max-height:560px) and (min-aspect-ratio:1)').matches ? 18 : 80)]; // pixels kept free above and below the network
+const clamp = v => Math.min(1, Math.max(0, v));
+function place() { // where are we on the page?
+  const h = innerHeight, y = scrollY, end = $('contact').getBoundingClientRect().top < h * .98, m = end ? 0 : clamp((y / h - .12) / 1.05);
+  return { m, end, show: end || $('hero').getBoundingClientRect().bottom > 0 };
+}
+const play = () => (document.getElementById('shell').close(), scrollTo({ top: innerHeight * 1.5, behavior: still.matches ? 'auto' : 'smooth' }));
+(async () => {
+  let gl = null; try { gl = document.createElement('canvas').getContext('webgl2'); } catch {}
+  const net = $('net');
+  if (!gl) return flat();
+  try {
+    const { createScene } = await import('./scene.js');
+    metal = await createScene($('c'), { ids: ORDER, links: E, spot, room, still: still.matches });
+  } catch (e) { console.error(e); return flat(); }
+  document.documentElement.classList.add('gl'); $('c').classList.add('on'); paint();
+  const by = Object.fromEntries(metal.nodes.map(n => [n.id, n]));
+  addEventListener('resize', () => metal.resize());
+  addEventListener('pointermove', e => metal.pointer(e.clientX, e.clientY), { passive: true });
+  for (const k in N) { const n = nodes[k]; n.onpointerenter = n.onfocus = () => by[k].over = true; n.onpointerleave = n.onblur = () => by[k].over = false; }
+  $('c').addEventListener('webglcontextlost', () => { document.documentElement.classList.remove('gl'); });
+  const loop = t => {
+    requestAnimationFrame(loop);
+    const p = place(); if (!p.show || document.hidden) return;
+    metal.morph = p.m; metal.frame(t);
+    const m = p.end ? 0 : metal.morph, live = m > .85;
+    $('view').style.setProperty('--in', clamp(1 - m * 4)); $('view').style.setProperty('--net', clamp((m - .85) * 8)); net.classList.toggle('live', live);
+    if (live) for (const k in N) { const [x, y, d] = metal.project(by[k]); nodes[k].style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; nodes[k].style.setProperty('--d', d.toFixed(0) + 'px'); }
+  };
+  requestAnimationFrame(loop);
+  function flat() { // no 3D here: plain name first, then the same services as a simple grid
+    $('view').style.setProperty('--net', 1);
+    const move = () => { const w = innerWidth, h = innerHeight, tall = w / h < .85, on = scrollY > h * .6; net.classList.toggle('live', on); document.querySelector('h1').style.opacity = on ? 0 : 1; $('about').style.opacity = on ? 0 : 1;
+      for (const k in N) { const [, , c, r] = N[k]; nodes[k].style.cssText = `transform:translate(${tall ? w * (.12 + r * .19) : w * (.14 + c * .24)}px,${tall ? h * (.17 + c * .19) : h * (.16 + r * .15)}px);--d:56px`; } };
+    addEventListener('scroll', move, { passive: true }); addEventListener('resize', move); move();
+  }
+})();
+
+/* ---- Headings glow like hot metal near the pointer; objects start molten and cool as they arrive ---- */
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+if (fine) {
+  const hs = [...document.querySelectorAll('h2')];
+  addEventListener('pointermove', e => { for (const h of hs) { const r = h.getBoundingClientRect(); if (r.bottom < -300 || r.top > innerHeight + 300) continue; h.style.setProperty('--x', e.clientX - r.left + 'px'); h.style.setProperty('--y', e.clientY - r.top + 'px'); } }, { passive: true });
+  if (!still.matches) document.querySelectorAll('.tile').forEach(t => {
+    t.onpointermove = e => { const r = t.getBoundingClientRect(); t.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 26 + 'deg'); t.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 20 + 'deg'); };
+    t.onpointerleave = () => { t.style.removeProperty('--rx'); t.style.removeProperty('--ry'); };
+  });
+}
+if (!still.matches) { // a hot spot runs along each heading as you scroll past it
+  const hs = [...document.querySelectorAll('h2')];
+  const sweep = () => { for (const h of hs) { const r = h.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue; const p = 1 - r.top / innerHeight; h.style.setProperty('--x', (p * 1.9 - .45) * r.width + 'px'); h.style.setProperty('--y', r.height * .5 + 'px'); } };
+  addEventListener('scroll', sweep, { passive: true });
+}
+const cool = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { cool.unobserve(e.target); setTimeout(() => e.target.classList.add('cool'), still.matches ? 0 : 350 + Math.random() * 500); } }), { threshold: .35 });
+document.querySelectorAll('.tile').forEach(t => cool.observe(t));
 
 /* ---- Did it work? Chats and records are real output from the demo bots in agent-launch-check. ---- */
 const CASES = [
@@ -458,13 +416,13 @@ function deal(focus) {
   if (turn === CASES.length) {
     const t = el('div', 'truth'); t.append(el('strong', '', `You got ${right} of ${CASES.length}.`),
       el('p', '', right === CASES.length ? "You'd make a good tester. The hard part is doing this for every reply." : 'The replies all sounded fine. Only the records show which ones were true.'));
-    const again = el('button', 'btn light', 'Play again'); again.type = 'button'; again.onclick = () => { turn = right = 0; deal(true); };
+    const again = el('button', 'btn', 'Play again'); again.type = 'button'; again.onclick = () => { turn = right = 0; deal(true); };
     const r = el('div', 'row'); r.append(again); m.append(t, r); if (focus) again.focus(); return;
   }
   const c = CASES[turn], top = el('div', 'count'); top.append(el('span', '', `Chat ${turn + 1} of ${CASES.length}`), el('span', '', `${right} right`));
   const chat = el('div', 'chat');
   for (const [who, text] of c.chat) { const p = el('p', who.startsWith('Bot') ? 'bot' : 'you'); p.append(el('small', '', who), text); chat.append(p); }
-  const row = el('div', 'row'), yes = el('button', 'btn light', 'It worked'), no = el('button', 'btn light', "It didn't");
+  const row = el('div', 'row'), yes = el('button', 'btn', 'It worked'), no = el('button', 'btn', "It didn't");
   const ask = el('p', 'ask', 'Did the bot do its job?');
   yes.type = no.type = 'button'; row.append(yes, no); m.append(top, chat, ask, row);
   const guess = g => {
@@ -474,7 +432,7 @@ function deal(focus) {
     ['Time', 'Name', 'Status'].forEach(h => { const th = el('th', '', h); th.scope = 'col'; head.append(th); }); tb.append(head);
     for (const [a, b, s, hot] of c.rows) { const tr = el('tr', hot ? 'hot' : ''); tr.append(el('td', '', a), el('td', '', b), el('td', '', s)); tb.append(tr); }
     t.append(el('strong', '', (hit ? 'Correct. ' : 'Not quite. ') + (c.ok ? 'It worked.' : "It didn't.")), el('span', '', 'Saved bookings:'), tb, el('p', '', c.why));
-    const next = el('button', 'btn light', turn === CASES.length - 1 ? 'See my score' : 'Next chat'); next.type = 'button';
+    const next = el('button', 'btn', turn === CASES.length - 1 ? 'See my score' : 'Next chat'); next.type = 'button';
     next.onclick = () => { turn++; deal(true); };
     top.lastChild.textContent = `${right} right`; ask.remove(); row.replaceChildren(next); row.before(t); next.focus({ preventScroll: true });
   };
@@ -495,12 +453,12 @@ const print = (...parts) => { out.append(...parts, '\n'); out.scrollTop = out.sc
 const link = (href, t) => { const a = el('a', '', t); a.href = href; return a; };
 const go = id => { shell.close(); $(id).scrollIntoView(); };
 const COMMANDS = {
-  help: () => print('work, experience, business, contact   go to that part\nbreak <service>   switch one off, like: break cache\nrepair            bring everything back\nresume            open my résumé\ngithub            open my GitHub\nclear, exit'),
+  help: () => print('work, experience, business, contact   go to that part\nbreak <service>   hit one, like: break cache\nrepair            cool everything down\nresume            open my résumé\ngithub            open my GitHub\nclear, exit'),
   work: () => go('work'), experience: () => go('journey'), business: () => go('services'), contact: () => go('contact'),
   resume: () => print(link('Thirth_Patel_Resume.pdf', 'Thirth_Patel_Resume.pdf')), github: () => print(link('https://github.com/thirthpatel2-web', 'github.com/thirthpatel2-web')),
-  repair: () => { go('board'); if (!$('fix').disabled) $('fix').click(); },
+  repair: () => { play(); if (!$('fix').disabled) $('fix').click(); },
   break: what => { const k = Object.keys(N).find(n => n === what || N[n][0].toLowerCase() === what);
-    if (!k) return print('Services: ' + Object.values(N).map(n => n[0].toLowerCase()).join(', ')); go('board'); press(k); },
+    if (!k) return print('Services: ' + Object.values(N).map(n => n[0].toLowerCase()).join(', ')); play(); press(k); },
   clear: () => out.replaceChildren(), exit: () => shell.close() };
 $('line').onsubmit = e => {
   e.preventDefault(); const text = cmd.value.trim(); cmd.value = ''; if (!text) return;
