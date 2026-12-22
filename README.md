@@ -10,6 +10,7 @@ My name is modelled in liquid chrome. As you scroll, its eleven letters and full
 | `src/scene.js` | The 3D scene: chrome, melting, lava, sparks. Bundled into `scene.js` with esbuild |
 | `src/letters.py`, `src/icons.py` | Turn flat shapes into the inflated 3D models |
 | `src/film.js`, `src/cards.js` | Film the scene for my GitHub profile |
+| `src/resume.py` | Builds both versions of my résumé as Word files |
 | `samples/cafe/` | A sample one-page website for a cafe I made up |
 
 To run it, start `python -m http.server` in this folder. To rebuild the scene: `npm i three esbuild`, then `npx esbuild src/scene.js --bundle --format=esm --minify --outfile=scene.js`.
