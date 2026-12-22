@@ -128,7 +128,7 @@ section:first-child{padding-bottom:0}.bench{display:grid;grid-template-columns:m
 .steps span{color:var(--dim)}.steps p{color:#c9ced4;max-width:62ch;margin-top:8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,8vw,140px);margin-top:clamp(36px,5vw,72px)}
 .two h3{font-size:clamp(23px,2.2vw,32px);margin-bottom:16px}
-.two p{color:#d5d9de;max-width:48ch}.two p+p{margin-top:12px}
+.two p{color:#d5d9de;max-width:48ch}#stories .two>div{display:flex;flex-direction:column;align-items:start}#stories .row{margin-top:auto;padding-top:34px}.two p+p{margin-top:12px}
 
 #contact{position:relative;height:100vh;height:100svh;min-height:560px;padding:0}
 .bye{position:absolute;left:0;right:0;bottom:clamp(24px,5vh,56px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
@@ -189,6 +189,28 @@ dialog .close{background:#24282d;border:0;border-radius:99px;min-height:44px;pad
   </div>
 </section>
 
+<section id="stories">
+  <div class="wrap">
+    <h2>I tested my own benchmark. It was wrong.</h2>
+    <div class="two">
+      <div>
+        <h3>Three levels, one test</h3>
+        <p>Cascade Failure Env had easy, medium and hard graders. When I checked them, all three were running the easy level.</p>
+        <p>Two starting failures couldn’t be fixed in the time allowed. One leftover command healed any service at once, and typing nonsense scored better than waiting.</p>
+        <p>I fixed all of it. The tests now play every possible start, 298 of them, and each one can be won.</p>
+        <div class="row"><a class="btn" href="https://github.com/thirthpatel2-web/cascade-failure-env#what-i-got-wrong">See what I fixed</a></div>
+      </div>
+      <div>
+        <h3>A rule the agent can’t talk its way past</h3>
+        <p>Telling an AI agent “never refund more than ₹2,000” is only a request. niyantra moves the rule outside the agent, so every tool call has to pass through it.</p>
+        <p>Risky actions wait for a person. One command stops the agent, and it stays stopped after a restart. Every decision goes into a log that shows if someone edits it.</p>
+        <p>It has limits too. It can’t spot a trick hidden inside a tool’s answer, and the README says so.</p>
+        <div class="row"><a class="btn" href="https://github.com/thirthpatel2-web/niyantra">Read about niyantra</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="check">
   <div class="wrap game">
     <div>
@@ -208,7 +230,7 @@ dialog .close{background:#24282d;border:0;border-radius:99px;min-height:44px;pad
       <button class="video" id="video" type="button"><img src="civiclens.jpg" width="1200" height="675" alt="" loading="lazy"><span class="btn">Play the demo, 6:46</span></button>
       <div>
         <p>Government departments ask people for the same certificates again and again, because their systems can’t talk to each other. With CivicLens, a citizen agrees once and the departments share the verified record. Every step is logged.</p>
-        <p>I was the main developer for Smart India Hackathon 2026, where it placed in the top 142 of my university’s internal round.</p>
+        <p>I was the main developer for Smart India Hackathon 2026, where it placed in the top 142 of my university’s internal round. An earlier version, built with a teammate, came 3rd at InnovateX 4.0.</p>
         <dl class="facts">
           <div><dt>768</dt><dd>automated tests</dd></div>
           <div><dt>187</dt><dd>API operations</dd></div>
@@ -251,7 +273,7 @@ dialog .close{background:#24282d;border:0;border-radius:99px;min-height:44px;pad
       <li><span>January to February 2026</span><div><h3>Web development intern, Amdox Technologies</h3><p>Built the JobConnect portal, with logins, separate roles and a five-stage hiring process.</p></div></li>
       <li><span>2024 to 2028</span><div><h3>B.Tech in Information Science and Engineering (AI and Robotics)</h3><p>Presidency University, Bengaluru. CGPA 8.90.</p></div></li>
     </ol>
-    <div class="row" id="resume"><a class="btn" href="Thirth_Patel_Resume.pdf">Open my résumé (PDF)</a><a href="Thirth_Patel_Resume.docx">Word version</a></div>
+    <div class="row" id="resume"><a class="btn" href="Thirth_Patel_Resume.pdf">Open my résumé (PDF)</a><a href="Thirth_Patel_Resume_Full_Stack.pdf">Full-stack version</a><a href="Thirth_Patel_Resume.docx">Word version</a></div>
   </div>
 </section>
 
