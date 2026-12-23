@@ -3,19 +3,31 @@ import sys, pathlib
 here = pathlib.Path(__file__).parent
 sys.path.insert(0, str(here.parent / 'lab-src')); sys.dont_write_bytecode = True
 from content import P, G
-IMG = {'CivicLens':('civiclens',1100,494,'The CivicLens lab turning one department’s raw record into the shared format'),'Booking demo':('booking',1100,616,'Two chats side by side. One customer is booked for 10:00, the other is offered other times'),
- 'agent-launch-check':('agentcheck',1100,360,'A report showing a bot that said a booking was cancelled while it was still saved'),'Lineage':('lineage',1100,762,'A Lineage pattern page crediting two designers'),
- 'Federated search':('federated',1000,760,'Chart: the hit rate drops as data is split into more parts, less so when searches are routed'),'Counterparty':('counterparty',730,370,'Chart: answers about each vendor get more accurate as more deals are seen')}
-SAY = {'niyantra':('1 command','stops the agent, and it stays stopped after a restart'),'Cascade Failure Env':('298 of 298','possible starts are tested, and each one can be won'),'Alert injection':('7 in 20','runs were tricked. With a fixed rule in place, none were'),
- 'SentinelTwin':('1 copy','of every sensor, so an attack looks different from a fault'),'IRIS':('1 live map','for risk levels, early warnings and evacuation plans')}
+IMG = {'CivicLens':('civiclens',1288,578,'The CivicLens lab turning one department’s raw record into the shared format'),'Booking demo':('booking',1800,1008,'Two chats side by side. One customer is booked for 10:00, the other is offered other times'),
+ 'agent-launch-check':('agentcheck',1560,510,'A report showing a bot that said a booking was cancelled while it was still saved'),'Lineage':('lineage',1760,1220,'A Lineage pattern page crediting two designers'),
+ 'Federated search':('federated',975,726,'Chart: the hit rate drops as data is split into more parts, less so when searches are routed'),'Counterparty':('counterparty',1280,706,'Chart: answers about each vendor get more accurate as more deals are seen')}
+# One red room for each project: everything is red except the thing that matters.
+ROOM = {'CivicLens':('civiclens','A red wall of filing drawers. One drawer is open, with a white folder standing in it'),
+ 'niyantra':('niyantra','Red tools locked inside a red mesh cabinet with a white padlock'),
+ 'agent-launch-check':('agentcheck','A red hotel desk with a wall of red keys behind it. One key is white'),
+ 'Cascade Failure Env':('cascade','A row of red slabs like dominoes, with a white one falling onto the next'),
+ 'Booking demo':('booking','Rows of red chairs with a single white chair among them'),
+ 'Lineage':('lineage','A red weaving workshop with one white cloth on the loom'),
+ 'Federated search':('federated','A red library with one white book pulled halfway out'),
+ 'Alert injection':('alert','Shelves of red telephones. One of them is white, with its receiver off the hook'),
+ 'Counterparty':('counterparty','A row of closed red boxes on a red table, with one open white box'),
+ 'SentinelTwin':('sentineltwin','Two identical machines side by side, one red and one white'),
+ 'IRIS':('iris','A red model of a coastal city on a table, with one white lighthouse')}
 ROLE = {'ai':['agent-launch-check','niyantra','Federated search','Alert injection','Counterparty','Lineage','Cascade Failure Env'],'full':['CivicLens','Booking demo','Lineage','IRIS'],'back':['Booking demo','CivicLens','Cascade Failure Env','IRIS'],'sec':['niyantra','Alert injection','SentinelTwin','agent-launch-check']}
 work = ''
 for i, (n, t, d, r, s) in enumerate(P):
     tags = ' '.join(f'data-{k}="{v.index(n)}"' for k, v in ROLE.items() if n in v)
+    room, about = ROOM[n]
+    pic = f'<div class="pic"><img src="r-{room}.webp" srcset="r-{room}-s.webp 800w, r-{room}.webp 1800w" sizes="(max-width:900px) 92vw, 62vw" width="1800" height="1012" alt="{about}" loading="lazy"></div>'
+    real = ''
     if n in IMG:
-        f, w, h, alt = IMG[n]; pic = f'<div class="pic"><img src="{f}.webp" width="{w}" height="{h}" alt="{alt}" loading="lazy"></div>'
-    else: pic = f'<div class="pic say"><b>{SAY[n][0]}</b><span>{SAY[n][1]}</span></div>'
-    work += f'<li class="pr" style="view-transition-name:p{i}" data-i="{i}" {tags}>{pic}<div class="tx"><h3>{t}</h3><p><b>{n}.</b> {d}</p><p class="by">{s}</p><a class="b" href="{G}{r}" aria-label="See the code for {n}">See the code</a></div></li>\n'
+        f, w, h, alt = IMG[n]; real = f'<a class="b real" href="{f}.webp" data-w="{w}" data-h="{h}" data-alt="{alt}" aria-label="See the real screen of {n}">See the real screen</a>'
+    work += f'<li class="pr" style="view-transition-name:p{i}" data-i="{i}" {tags}>{pic}<div class="tx"><h3>{t}</h3><p><b>{n}.</b> {d}</p><p class="by">{s}</p><a class="b" href="{G}{r}" aria-label="See the code for {n}">See the code</a>{real}</div></li>\n'
 use = {}
 for n, _, _, _, s in P:
     for x in s.split(', '): use.setdefault(x, []).append(n)
