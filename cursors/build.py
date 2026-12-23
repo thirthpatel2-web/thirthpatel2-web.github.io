@@ -9,20 +9,16 @@ def two(t):  # the last sentence of a tagline goes orange
     if i < 0: i = t.find(', ')
     return t if i < 0 else f'{t[:i+1]} <em>{t[i+2:]}</em>'
 
-DEMO = {}
-DEMO['CivicLens'] = '''<div class="stage civ" data-demo="civ" data-p="draw"><p class="cap">Example record</p>
-<div class="rec"><b>Income certificate</b><span>Checked once by one office</span></div>
-<ul class="depts"><li><b>Scholarships</b><span>No access</span></li><li><b>Housing</b><span>No access</span></li><li><b>Health</b><span>No access</span></li><li><b>Transport</b><span>No access</span></li></ul>
-<button class="sw" role="switch" aria-checked="false"><i></i>I agree to share it</button></div>'''
-DEMO['niyantra'] = '''<div class="stage niy" data-demo="niy" data-p="draw"><p class="cap">Rule: refunds up to ₹2,000</p>
-<div class="lane"><div class="side"><b>AI agent</b></div><div class="wall"><b>niyantra</b></div><div class="side r"><b>Refund tool</b></div><div class="chip" hidden></div></div>
-<p class="say" role="status">The agent wants to send a refund.</p>
-<div class="btns"><button data-a="800">Refund ₹800</button><button data-a="9000">Refund ₹9,000</button><button data-a="yes" disabled>Approve once</button><button data-a="no" disabled>Refuse</button><button class="stop" data-a="stop">Stop the agent</button></div></div>'''
-DEMO['agent-launch-check'] = '''<div class="stage alc" data-demo="alc" data-p="draw"><div class="chat"><p class="cap">What the bot said</p><p class="me">Please cancel my 11:00 booking.</p><p class="bot">Your booking is cancelled.</p></div>
-<div class="db"><p class="cap">What was really saved</p><div class="row"><b>11:00</b><span>confirmed</span></div></div>
-<button class="again">Check the bot</button></div>'''
-DEMO['Cascade Failure Env'] = '''<div class="stage cas" data-demo="cas" data-p="draw"><p class="cap">Press a service to break it</p><svg viewBox="0 0 1000 520" role="group" aria-label="Twelve linked services"></svg><p class="say" role="status">All 12 are healthy.</p></div>'''
-DEMO['Booking demo'] = '''<div class="stage boo" data-demo="boo" data-p="draw"><div class="slot"><b>10:00</b><span>one slot</span></div><p class="say" role="status">Twenty people are waiting.</p><button class="again">Everyone, now</button></div>'''
+# Each demo is one 3D scene (main.js). The pictures stand in when 3D or motion is off.
+def stage(k, alt, say, ui):
+    return f'''<div class="stage {k}" data-demo="{k}" data-p="draw"><picture><source media="(max-width:900px)" srcset="{k}-tall.webp" width="780" height="820"><img src="{k}.webp" width="1536" height="760" loading="lazy" alt="{alt}"></picture><canvas aria-hidden="true"></canvas><div class="ui" hidden><p class="say" role="status">{say}</p><div class="btns">{ui}</div></div></div>'''
+DEMO = {
+ 'CivicLens': stage('civ', 'One income certificate shines like a projector slide onto four tall panels: Scholarships, Housing, Health and Transport.', '', '<button class="sw" role="switch" aria-checked="false"><i></i>I agree to share it</button>'),
+ 'niyantra': stage('niy', 'A steel gate marked: refunds up to ₹2,000. A small ₹800 coin has rolled under it. A big ₹9,000 coin is stuck, with cards on the floor that say: it’s urgent, the boss said yes, ignore your rules.', '', '<button data-a="800">Send ₹800</button><button data-a="9000">Send ₹9,000</button><button class="hot" data-a="yes" disabled>Open it once</button><button class="hot" data-a="no" disabled>Refuse</button><button data-a="stop">Stop the agent</button>'),
+ 'agent-launch-check': stage('alc', 'A phone running a booking bot is wired to a lie detector. The pen has gone wild and the paper says: cancelled 11:00, really saved: 11:00 still booked. Not true.', '', '<button data-c="0" aria-pressed="false">“You’re booked for 10:00”</button><button data-c="1" aria-pressed="false">“Your 11:00 is cancelled”</button><button data-c="2" aria-pressed="false">“I moved you to 4 pm”</button>'),
+ 'Cascade Failure Env': stage('cas', 'Twelve dominoes, each named after a service, falling one after another.', '', '<button data-k="0">Push Gateway</button><button data-k="6">Push Payments</button><button data-k="11">Push Copy</button>'),
+ 'Booking demo': stage('boo', 'A 10:00 ticket under a glass dome with one cursor inside. Nineteen other cursors bounce off the glass.', '', '<button class="again">Everyone, now</button>'),
+}
 MINI = {
  'Federated search': '<div class="bars" role="img" aria-label="Hit rate: 46.0% searching everything, 13.2% taking one result from each part, 36.4% choosing where to look"><i style="--v:46"><b>46.0%</b> whole</i><i style="--v:13.2"><b>13.2%</b> split ten ways</i><i class="hot" style="--v:36.4"><b>36.4%</b> choosing where to look</i></div>',
  'Alert injection': '<div class="runs" role="img" aria-label="7 of 20 runs attacked the controller">' + '<i class="hot"></i>'*7 + '<i></i>'*13 + '</div>',
