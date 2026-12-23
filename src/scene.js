@@ -133,7 +133,7 @@ export async function createScene(canvas, { ids, links, spot, weight = () => 1, 
   const pointer = (x, y) => { ptr.set(x / W * 2 - 1, 1 - y / H * 2); tx = ptr.x; ty = ptr.y; };
   const project = n => { const v = n.mesh.position.clone(); root.localToWorld(v); const far = v.distanceTo(camera.position); v.project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H, n.u.uSize.value * 2 / far / (2 * Math.tan(15 * Math.PI / 180)) * H]; };
 
-  let last = performance.now(), slow = 0, seen = 0;
+  let last = performance.now(), slow = 0, seen = 0, glow = 0;
   function frame(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now; if (!still) shared.uTime.value += dt;
     morph += (want - morph) * (still ? 1 : Math.min(1, dt * 6));
@@ -143,15 +143,16 @@ export async function createScene(canvas, { ids, links, spot, weight = () => 1, 
     if (touch) { tx = Math.sin(shared.uTime.value * .55) * .7; ty = Math.cos(shared.uTime.value * .4) * .6; } // no cursor on a phone, so it drifts by itself
     root.rotation.y += ((still ? 0 : tx * .16) - root.rotation.y) * .06; root.rotation.x += ((still ? 0 : -ty * .1) - root.rotation.x) * .06; root.updateMatrixWorld();
     ray.setFromCamera(ptr, camera); const hit = ray.ray.intersectPlane(plane, mouse) || mouse.set(99, 99, 0); root.worldToLocal(hit);
-    let hot = 0;
+    let hot = 0; // while they spell the name, all twelve share one heat, so it never looks half finished
+    glow += ((nodes.some(n => n.state !== 'running') ? .72 : 0) - glow) * (still ? 1 : Math.min(1, dt * 2.6));
     for (const n of nodes) {
       const m = smooth((morph * 1.5 - n.delay * .5)); n.m = m; n.u.uMorph.value = m;
       n.mesh.position.lerpVectors(n.from, n.to, m); n.mesh.position.z += Math.sin(m * Math.PI) * (1.1 + n.delay * .8);
       if (!still) { n.mesh.position.y += Math.sin(shared.uTime.value * .8 + n.delay * 20) * .035 * m; n.mesh.rotation.y = Math.sin(m * Math.PI) * 1.2; }
       const target = HEAT[n.state]; n.heat += (target - n.heat) * (still ? 1 : Math.min(1, dt * (target > n.heat ? 3.2 : 2.4))); n.dead += ((n.state === 'off' ? 1 : 0) - n.dead) * (still ? 1 : Math.min(1, dt * 4)); if (n.flash > .01) n.flash *= Math.exp(-dt * 2.4); else n.flash = 0;
-      n.u.uHeat.value = Math.min(1.3, n.heat + (n.flash || 0) * .7); n.u.uDead.value = n.dead * (1 - Math.min(1, (n.flash || 0) * 2)); n.u.uHit.value = n.flash || 0; hot += n.heat;
+      const heat = glow + (n.heat - glow) * m, flash = (n.flash || 0) * m; n.u.uHeat.value = Math.min(1.3, heat + flash * .7); n.u.uDead.value = n.dead * m * (1 - Math.min(1, flash * 2)); n.u.uHit.value = flash; hot += heat;
       n.u.uMouse.value.copy(still ? mouse.set(99, 99, 0) : hit).sub(n.mesh.position); const near = n.over ? 1 : 0; n.grow = (n.grow || 0) + (near - (n.grow || 0)) * .15; n.u.uSize.value = (.27 + .17 * weight(n.id)) * (tall ? 1 : .92) * (1 + n.grow * .14); n.cu.uSize.value = n.u.uSize.value * (m > .985 ? 1 : .985 * smooth((m - .72) / .25)); n.core.visible = m > .73; n.mesh.material.visible = m <= .985;
-      if (n.state === 'failing' && !still && Math.random() < dt * 5) burst(n.mesh.position, 1, 1);
+      if (n.state === 'failing' && m > .5 && !still && Math.random() < dt * 5) burst(n.mesh.position, 1, 1);
     }
     for (const w of wires) { w.u.uShow.value = smooth((Math.min(w.a.m, w.b.m) - .86) / .14); w.mesh.visible = w.u.uShow.value > .002; const s = w.a.state; w.u.uHeat.value += ((s === 'failing' ? 1 : s === 'slow' ? .25 : 0) - w.u.uHeat.value) * .08; w.u.uDead.value += ((s === 'off' ? 1 : 0) - w.u.uDead.value) * .1; }
     for (let i = 0; i < MAX; i++) if (sl[i] > 0) { sl[i] = Math.max(0, sl[i] - dt * .75); sv[i * 3 + 1] -= dt * 3.4; for (let j = 0; j < 3; j++) sp[i * 3 + j] += sv[i * 3 + j] * dt; }
