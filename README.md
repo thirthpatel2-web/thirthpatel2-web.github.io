@@ -2,19 +2,19 @@
 
 My portfolio: **[thirthpatel2-web.github.io](https://thirthpatel2-web.github.io)**
 
-My name is modelled in liquid chrome. As you scroll, its eleven letters and full stop melt into twelve services. Hit one and the failure spreads as heat, following the same links, weights and rules as [Cascade Failure Env](https://github.com/thirthpatel2-web/cascade-failure-env).
+The first thing you see is my ID badge, a real 3D object on a strap. Grab it and throw it at BREAK IT. and the letters scatter. Press FIX IT. and they go back. Below it are eleven projects, three times I was wrong, and where I have worked.
 
-| File | What it does |
+| Where | What it is |
 |---|---|
-| `index.html` | The page, the failure rules, the "did the bot do its job?" game and the command line |
-| `src/scene.js` | The 3D scene: chrome, melting, lava, sparks. Bundled into `scene.js` with esbuild |
-| `src/letters.py`, `src/icons.py` | Turn flat shapes into the inflated 3D models |
-| `src/film.js`, `src/cards.js` | Film the scene for my GitHub profile |
+| `badge/` | The main page. Edit `page.html`, `style.css` or `main.js`, then run `python build.py`, which writes `badge/index.html` and the `index.html` in this folder |
+| `lab-src/content.py` | The project facts every design shares |
+| `chrome/` | The earlier main page: my name in liquid chrome, melting into twelve services. Its scene is `src/scene.js`, bundled into `scene.js` |
+| `stage/`, `race/`, `series/`, `title/`, `drive/`, `fire/`, `cursors/`, `hire/` | Other designs of the same portfolio |
 | `src/resume.py` | Builds both versions of my résumé as Word files |
 | `samples/cafe/` | A sample one-page website for a cafe I made up |
 
-To run it, start `python -m http.server` in this folder. To rebuild the scene: `npm i three esbuild`, then `npx esbuild src/scene.js --bundle --format=esm --minify --outfile=scene.js`.
+To run it, start `python -m http.server` in this folder. To rebuild the 3D badge: `npm i three esbuild`, then in `badge/` run `npx esbuild main.js --bundle --format=esm --minify --outfile=app.js`.
 
-There is a plain version for devices without 3D, a still version for people who prefer less motion, and every service is a real button that works from a keyboard.
+There is a flat badge for devices without 3D and a still version for people who prefer less motion. Everything works from a keyboard.
 
-Built with [three.js](https://threejs.org) (MIT). Fonts: Unbounded and Golos Text (SIL Open Font License).
+Built with [three.js](https://threejs.org) (MIT). Fonts: Archivo and Bodoni Moda (SIL Open Font License). Project pictures made with Gemini.

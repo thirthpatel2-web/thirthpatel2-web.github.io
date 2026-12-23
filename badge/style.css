@@ -23,3 +23,4 @@ footer{background:var(--k);color:#fff;margin-top:clamp(90px,15vh,170px);padding:
 @media(min-width:600px) and (max-width:900px) and (max-height:500px){h1{font-size:19vh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .b[hidden]{display:none}
+#me{position:relative}#journey{position:absolute;top:0}

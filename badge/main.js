@@ -1,6 +1,8 @@
 import * as T from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {QR} from './qr.js';
+// old links to the services section still land there
+if(location.hash==='#services')location.replace(new URL('../chrome/#services',import.meta.url));
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;if(fine)root.classList.add('fine');
 // ---- carousel: native scrolling, plus drag, buttons and arrow keys ----
@@ -22,7 +24,7 @@ const fixB=$('#fix');
 async function badge(){
  const gl=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});
  await Promise.all([document.fonts.load('900 40px Archivo'),document.fonts.load('600 40px Archivo'),document.fonts.load('italic 500 40px Bodoni')]);
- const face=new Image();face.src='face.webp';await face.decode();
+ const face=new Image();face.src=new URL('face.webp',import.meta.url).href;await face.decode();
  const CW=1024,CH=1500,paint=f=>{const c=document.createElement('canvas');c.width=CW;c.height=CH;const g=c.getContext('2d');f(g);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=Math.min(8,gl.capabilities.getMaxAnisotropy());return t},exp=(g,w,s)=>{g.font=`${w} expanded ${s}px Archivo, Arial`;if('letterSpacing'in g)g.letterSpacing=-s*.045+'px'};
  const front=paint(g=>{g.fillStyle='#f7f8f7';g.fillRect(0,0,CW,CH);g.fillStyle='#ff4a14';g.fillRect(64,190,CW-128,810);g.save();g.beginPath();g.rect(64,190,CW-128,810);g.clip();const w=820,h=w*832/768;g.drawImage(face,(CW-w)/2,1000-h+44,w,h);g.restore();g.fillStyle='#101211';exp(g,900,152);g.textBaseline='alphabetic';g.fillText('THIRTH',58,1156);g.fillText('PATEL',58,1294);g.font='600 46px Archivo, Arial';g.letterSpacing='0px';g.fillText('AI and full-stack developer',64,1384);g.fillStyle='#565e5b';g.fillText('Bengaluru',64,1440)});
  const back=paint(g=>{g.fillStyle='#ff4a14';g.fillRect(0,0,CW,CH);g.fillStyle='#101211';g.textBaseline='alphabetic';exp(g,900,134);g.fillText('LET’S',60,322);g.fillText('WORK',60,448);exp(g,900,112);g.fillText('TOGETHER.',60,562);

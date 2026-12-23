@@ -1,4 +1,4 @@
-# Fills page.html with the shared project facts and writes index.html. Run: python build.py
+# Fills page.html with the shared project facts and writes index.html here and the main page one folder up. Run: python build.py
 # The 3D badge is main.js, bundled with: npx esbuild main.js --bundle --format=esm --minify --outfile=app.js  (needs: npm i three esbuild)
 import sys, pathlib
 here = pathlib.Path(__file__).parent
@@ -23,3 +23,7 @@ brk = ''.join(f'<i>{c}</i>' if c != ' ' else ' ' for c in 'BREAK IT.')
 page = (here / 'page.html').read_text(encoding='utf8')
 for k, v in {'%SLIDES%': slides, '%BREAK%': brk, '%N%': str(len(P))}.items(): page = page.replace(k, v)
 (here / 'index.html').write_text(page, encoding='utf8', newline='\n')
+# The same page is the front door of the site, one folder up, so its paths change.
+import re
+root = re.sub(r'((?:href|src)=")(?!https?:|mailto:|#|\.\./)', r'\1badge/', page).replace('="../"', '="./"').replace('="../', '="')
+(here.parent / 'index.html').write_text(root, encoding='utf8', newline='\n')
