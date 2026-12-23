@@ -7,7 +7,7 @@ GH = "github.com/thirthpatel2-web/"
 CIVIC = ("CivicLens", "Python, FastAPI, PostgreSQL, Redis, RAG, Docker, CI", GH + "Civiclens", [
     "Primary developer (all 93 commits) of a consent-based gateway that lets government departments share verified records: 187 REST API operations, identity resolution, an audit log and request tracing.",
     "Built a legal assistant that checks each case it cites against 38,238 Supreme Court citation records and withholds answers it can't verify; pgvector search over 292 full judgments; voice input in 10 Indian languages.",
-    "Wrote 768 automated tests run in GitHub Actions; profiled slow requests and removed ~75 ms of repeated password hashing from each one.",
+    "Wrote 768 automated tests run in GitHub Actions; found a slow password hash being repeated on every request and made it run only once.",
 ])
 CASCADE = ("Cascade Failure Env", "Python, AI Agents, FastAPI, Docker", GH + "cascade-failure-env", [
     "Built a benchmark for the Meta x Hugging Face OpenEnv Hackathon where AI agents repair cascading failures across 12 linked services; live on Hugging Face Spaces.",
@@ -31,14 +31,14 @@ VERSIONS = {
         ("AI: ", "LLM apps, RAG, AI agents, MCP, pgvector, agent testing, scikit-learn, OpenCV, TensorFlow/Keras"),
         ("Web: ", "FastAPI, Flask, Node.js, Express.js, React, REST APIs, WebSockets"),
         ("Databases & DevOps: ", "PostgreSQL, MySQL, MongoDB, Redis, SQLite, Docker, GitHub Actions, Linux, Git, pytest"),
-        ("Core CS: ", "Data Structures & Algorithms, OOP, DBMS, Operating Systems, Computer Networks"),
+        ("Core CS: ", "Data Structures & Algorithms, OOP, DBMS, Computer Networks"),
     ]),
     "Thirth_Patel_Resume_Full_Stack.docx": ([CIVIC, BOOK, LIN, NIY], [
         ("Languages: ", "JavaScript, TypeScript, Python, SQL, PHP, Java, C++, HTML/CSS"),
         ("Web: ", "Node.js, Express.js, React, FastAPI, Flask, REST APIs, WebSockets, JWT, webhooks"),
         ("Databases & DevOps: ", "PostgreSQL, MySQL, MongoDB, Redis, SQLite, Docker, GitHub Actions, Linux, Git, pytest"),
         ("AI: ", "LLM apps, RAG, AI agents, MCP, pgvector, scikit-learn, OpenCV"),
-        ("Core CS: ", "Data Structures & Algorithms, OOP, DBMS, Operating Systems, Computer Networks"),
+        ("Core CS: ", "Data Structures & Algorithms, OOP, DBMS, Computer Networks"),
     ]),
 }
 # Thirth's rule: no placements or awards in applications.
