@@ -41,9 +41,9 @@ VERSIONS = {
         ("Core CS: ", "Data Structures & Algorithms, OOP, DBMS, Operating Systems, Computer Networks"),
     ]),
 }
-ACHIEVEMENTS = [
-    "3rd place, InnovateX 4.0 AppForge, as a team with an earlier version of CivicLens; Top 5 with EthicaMind.",
-    "Hackathons in 2026: Smart India Hackathon (internal round), PayPal AI, Meta x Hugging Face OpenEnv, FusionX.",
+# Thirth's rule: no placements or awards in applications.
+HACKATHONS = [
+    "2026: Smart India Hackathon (internal round), PayPal AI, Meta x Hugging Face OpenEnv, FusionX.",
 ]
 
 
@@ -51,7 +51,10 @@ def build(src, out, projects, skills):
     d = docx.Document(src)
     ps = d.paragraphs
     at = {p.text: i for i, p in enumerate(ps)}
-    a, b, c = at["PROJECTS"], at["TECHNICAL SKILLS"], at["ACHIEVEMENTS"]
+    a, b, c = at["PROJECTS"], at["TECHNICAL SKILLS"], at.get("HACKATHONS", at.get("ACHIEVEMENTS"))
+    ps[c].runs[0].text = "HACKATHONS"
+    course = next(p for p in ps if p.text.startswith("Coursework:"))  # only courses on the grade cards
+    course.runs[-1].text = course.runs[-1].text.replace("Operating Systems", "Machine Learning")
     head, bullet, skill = (copy.deepcopy(ps[i]._p) for i in (a + 1, a + 2, b + 1))
     for p in ps[a + 1:b] + ps[b + 1:c] + ps[c + 1:]:
         p._p.getparent().remove(p._p)
@@ -76,7 +79,7 @@ def build(src, out, projects, skills):
         last, p = add(last, skill)
         p.runs[0].text, p.runs[1].text = k, v
     last = ps[c]._p
-    for t in ACHIEVEMENTS:
+    for t in HACKATHONS:
         last, p = add(last, bullet)
         p.runs[0].text = t
     d.save(out)
